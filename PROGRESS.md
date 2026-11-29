@@ -1,6 +1,6 @@
 # Nice numbers: progress in plain English
 
-Updated September 28, 2026.
+Updated November 29, 2026 (status); the analysis below dates from September 28.
 
 **We have not found a second nice number, and we have not proved that 69
 is the only one.** Nothing in this repository is a solution. What it does
@@ -14,6 +14,29 @@ The target is the trick performed by 69:
 Together these contain every decimal digit exactly once. In another base b,
 the square and cube must together use each of the b digits exactly once, with
 no extra zeros added at the front.
+
+## November 29 update
+
+- **Still no second nice number**, and still no proof either way. The public
+  table has exactly one number with niceness 1: 69 in base 10.
+- **The public search is about 5,000 times faster than in September.** It
+  averaged 2.7×10²⁰ candidates a day in late November.
+  - Every base through 60 is now complete in nice-only mode (57, 58 and 60
+    since September), and base 62 is 48% done.
+  - At this rate base 62 finishes in about 3 weeks, base 64 in about 5
+    months and base 65 in about 3 years.
+  - The chance that a nice number sits in bases 62–65 is about 0.14%. It
+    reaches 13% only by base 100, which is still about 10¹⁹ days away at
+    current methods.
+- **A fresh attempt this session found nothing new that works.** It tried
+  "complement" roots (polynomial relations between n² and n³), rational
+  roots with different denominators at the two ends, and rotation inversion
+  on the cube's middle third. Each reduces to a case already closed. The
+  report also names the most concrete open algorithmic target: listing
+  digit-disjoint pairs in the overlap join.
+  ([report](attack/nov29-review/REPORT.md))
+
+The September picture below is otherwise unchanged.
 
 ## Where things stand
 
