@@ -175,6 +175,16 @@ The search was exhaustive over every n in bases 6–24 (see
 - The (1,2) first pass showed a similar gap that a refined model removed. But
   the obvious refinements here (bottom digits of cubes modulo b⁵, top
   digits) have been applied and change the prediction by only 5%.
+- A subtler candidate does not explain it either. Valid roots force n³ into
+  special residues modulo (b−1)³: in base 24 every valid n is divisible by
+  23, so n³ ≡ 0 (mod 23³). A pandigital string meets that only through
+  weighted digit sums such as Σ i·dᵢ, which the model takes to be uniform
+  over permutations.
+  - A Monte Carlo over 4 million random permutations per base puts the
+    correction at 0.98–1.01 in every base, and at 1.000 ± 0.001 for the odd
+    part of (b+1)² ([cube_model_adic.py](first-pass/cube_model_adic.py)).
+  - So permutations are equidistributed modulo these moduli to within 2%, as
+    C2 predicts.
 - Base 26, with about 382 expected, decides whether the gap persists. Its
   result is recorded [below](#first-pass-data-from-this-session).
 
@@ -230,13 +240,23 @@ and θ₂b^q (q < c) lie in one arc of length c₀/b.
 
 ([script](first-pass/pandigital_fourier.py))
 
-**Difficulty 2. Proof idea:**
-- Average over a random perfect matching of the positions and the 2^{b/2}
-  transpositions it generates. This gives
-  |F(θ)| ≤ 𝔼_σ ∏ |cos(π(σ(q)−σ(p))(w_p − w_q))|, the product over the
-  matched pairs (p, q), where the w are the phases.
-- The product is exponentially small unless most matched pairs have
-  w_p ≈ w_q to within O(1/b).
+**Difficulty 2. Proof sketch** (not yet checked in detail):
+1. **Swap averaging.** Fix any perfect matching of the positions. σ and σ
+   composed with any product of the matched swaps are equally likely, so
+   averaging over the 2^{b/2} swaps gives exactly
+   |F(θ)| ≤ 𝔼_σ ∏ |cos(π(σ(q)−σ(p))(w_p − w_q))|.
+   The product runs over the matched pairs (p, q), and w denotes the phases.
+2. **One pair at a time.** Reveal the value pairs one at a time. The unused
+   values always form a uniformly random set. Hence, outside an event of
+   probability e^{−cb}, each pair with ‖w_p − w_q‖ ≥ c₀/b contributes a factor
+   at most 1 − c₁ in conditional expectation. This needs a short check that
+   the average of |cos(π d δ)| over differences d of random pairs is at most
+   1 − c₁ once ‖δ‖ ≥ c₀/b.
+3. **Matching.** If more than t phases lie outside every arc of length
+   2c₀/b, some perfect matching has at least ct such separated pairs.
+4. **Conclusion.** |F(θ)| ≤ e^{−ct} + e^{−cb}, which is the statement. The
+   leading-digit restrictions change the bound by a constant factor. The arcs then
+   follow from the ×b dynamics of the phases.
 
 **Helpfulness 2.**
 
@@ -531,4 +551,6 @@ as many one-repeat near misses as exact hits.
   for one- and two-repeat near misses.
 - `first-pass/cube_bottom_digits.py`: distinctness factors for the last 2–5
   digits of cubes.
+- `first-pass/cube_model_adic.py`: Monte Carlo correction factors for the
+  (b−1)-adic and (b+1)-adic structure of permutations.
 - `first-pass/pandigital_fourier.py`: the C2 check at b = 10.
