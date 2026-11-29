@@ -342,10 +342,10 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 
 Ten ranked open problems ("nice-number conjectures"), each precisely stated
 with its helpfulness and difficulty, are in [conjectures/](conjectures/README.md).
-The top one is cheap and has a live lead. Exact pandigital cubes (n³ using
-each base-b digit once) come in at 76 against 105 predicted in bases 10–24,
-while their near misses match the model; base 26 decides whether the gap is
-real.
+The top one is cheap: exact pandigital cubes (n³ using each base-b digit
+once) came in at 76 against 105 predicted in bases 10–24, but base 26 gave
+369 against 382, so pooled through base 26 the count is 445 against 487
+(−1.9σ) and the gap looks like a small-base fluctuation.
 
 The September directions are in [attack/directions](attack/directions/README.md).
 Their top item, exact (1,2)-nice hits, has since been resolved in the model's

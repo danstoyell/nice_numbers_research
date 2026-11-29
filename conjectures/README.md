@@ -76,8 +76,9 @@ out.
 
 **How to read it.**
 
-- **Best value per effort: C1 and C2.** C1 has a live lead (a −2.8σ shortfall
-  in the first pass below) and costs only computation. C2 has a clear proof
+- **Best value per effort: C1 and C2.** C1 costs only computation; its first
+  pass showed a −2.8σ shortfall in bases 10–24 that base 26 did not repeat
+  (pooled −1.9σ). C2 has a clear proof
   strategy and would close every congruence- or Fourier-type route to
   uniqueness.
 - **The real levers: C6 and C7** for finding an explicit number, **C4** for
@@ -154,7 +155,8 @@ Call such bases cube-admissible. Compare Wu's condition for squares in C9.
   evidence in this project, and every nice-number estimate would need
   revisiting.
 
-**First pass (this session): a −2.8σ shortfall.**
+**First pass (this session): a −2.8σ shortfall in bases 10–24 that base 26
+does not repeat.**
 
 The search was exhaustive over every n in bases 6–24 (see
 [first-pass data](#first-pass-data-from-this-session)).
@@ -185,8 +187,10 @@ The search was exhaustive over every n in bases 6–24 (see
     part of (b+1)² ([cube_model_adic.py](first-pass/cube_model_adic.py)).
   - So permutations are equidistributed modulo these moduli to within 2%, as
     C2 predicts.
-- Base 26, with about 382 expected, decides whether the gap persists. Its
-  result is recorded [below](#first-pass-data-from-this-session).
+- **Base 26 does not repeat it:** 369 against 382.0 expected (−0.7σ). Pooled
+  over bases 10–26 the count is 445 against 486.8 (ratio 0.91, −1.9σ). The
+  gap now looks like a small-base fluctuation, though one concentrated in
+  the exact hits. Bases 27–30 (wider arithmetic) would close it.
 
 **Difficulty 1.**
 - Exhaustive counting with 128-bit integers covers bases up to 26 (base 24
@@ -194,7 +198,7 @@ The search was exhaustive over every n in bases 6–24 (see
 - Bases 27–30 need wider arithmetic and a prefix–suffix join; the
   [D1 code](../attack/d1-quasi-nice/qn12.c) adapts directly.
 
-**Helpfulness 2, or 3 if the shortfall survives.**
+**Helpfulness 2.**
 
 ### C2. Pandigital splits have no Fourier structure beyond the digit sum
 
@@ -493,8 +497,8 @@ bottom entries in one bucket), all disjoint pairs can be listed in time
   - C2 closes congruence and Fourier obstructions for moduli up to
     exponential size.
   - C1 and C3 are where a hidden obstruction would first show.
-  - A C1 shortfall that survives bases 26–30 would make structure in cube
-    digits worth a direct look, which nothing has so far.
+  - A C1 shortfall that returned in bases 27–30 would make structure in
+    cube digits worth a direct look; base 26 did not show one.
 
 ## First-pass data from this session
 
@@ -522,7 +526,8 @@ bottom entries in one bucket), all disjoint pairs can be listed in time
 | 23 | 21.10 | 20 | 16 | 14,729 |
 | 24 | 30.79 | 18 | 27 | 25,092 |
 | **10–24** | **104.8** | **76** | | |
-| **26** | **382.0** | *running* | | |
+| 26 | 382.0 | 369 | | |
+| **10–26** | **486.8** | **445** | | |
 
 Example: in base 16, 2457690³ has digits 12, 14, 0, 4, 2, 11, 3, 5, 6, 7, 9,
 13, 1, 15, 10, 8.
