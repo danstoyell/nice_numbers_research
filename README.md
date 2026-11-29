@@ -11,6 +11,12 @@ This repository is an attempt to find a second nice number, or to prove that
 almost certainly exists, most likely somewhere above base 100. It also says
 no known search method or proof technique can reach it.
 
+A computer-assisted proof now excludes every root made of a single repeated
+digit, in every base. An exhaustive search of roots using exactly two
+different digits in bases 2 through 128 returned only 69 in base 10.
+[Repdigit proof](research/repdigit-all-bases.md) ·
+[Two-digit search and reproduction](research/two-digit-roots.md)
+
 ## Start here
 
 - [PROGRESS.md](PROGRESS.md): a plain-English summary of results, search
