@@ -129,31 +129,74 @@ buys either 2h bottom-edge digits or at most h middle digits, not both. That
 is a rate of 1 per certified digit, the same as the lattice certificates in
 [p1-algorithm](../p1-algorithm/REPORT.md), and worse than the edges' ½.
 
-### 2d. Where the remaining algorithmic gap sits
+### 2d. Listing only clash-free pairs: worth 2–5 orders of magnitude at most
 
-The overlap join's cost grows like e^{0.81b}, and the ceiling for any
-prefix-and-suffix certificate is e^{0.52b}. The difference is exactly the
-factor for digits being distinct *across* the two lists.
+*Corrected later on November 29.* The first version of this section said that
+a join listing only clash-free pairs would bring base ~100 within reach (about
+10²¹ checks per expected solution). That conflated such a join with the 80%
+ceiling. The model and measurements below show it is wrong.
 
-- At practical bases the optimal join has about one entry per key on each
-  side, so there is nothing to exploit.
-- With larger buckets, listing all cross-compatible pairs is an
-  orthogonal-vectors problem: digit sets of about 0.4b each in a universe of
-  b. No output-sensitive method for it is known.
-- Colour coding, which the earlier work modelled, reaches the ceiling only as
-  b → ∞.
+The overlap join spends most of its work on key-equal pairs whose certified
+digits clash. In the measured nice base-40 run (`attack/p1-algorithm/testbed.json`,
+t = 6, k = 7) there were:
 
-A method that lists disjoint pairs in time close to their number would bring
-base ~100 near reach for the public network (ceiling about 10²¹ checks per
-expected solution there). That is the most concrete open algorithmic target.
-Even the ceiling leaves base 118 at about 10²⁴.
+| Step | Operations |
+|---|---:|
+| top-list steps | 1.9×10⁹ |
+| bottom-list steps | 2.3×10¹⁰ |
+| key-equal matches | 8.3×10¹⁰ |
+| survivors (no clash) | 5.2×10⁸ |
+
+A join that touched only clash-free pairs would do about 2.5×10¹⁰ operations
+there, 4 times fewer. The same arithmetic gives 10 times at base 37.
+
+`clash_free_model.py` re-optimises (t, k) for each join variant within the
+p1-algorithm cost model. Output is in `results/clash_free_model.txt`; values
+are log10 of checks per expected nice number:
+
+| Base | Overlap join | Bitmap join, 512-bit | Ideal clash-free join | 80% ceiling |
+|---:|---:|---:|---:|---:|
+| 40 | 13.3 | 12.4 | 12.2 | 7.9 |
+| 57 | 19.2 | 18.1 | 17.1 | 10.0 |
+| 64 | 21.7 | 20.9 | 19.5 | 12.6 |
+| 80 | 27.7 | 26.8 | 24.7 | 16.6 |
+| 100 | 34.7 | 34.1 | 30.9 | 21.0 |
+| 118 | 41.0 | 40.5 | 36.1 | 23.9 |
+
+- **A perfect clash-free join gains 2–5 orders of magnitude** at bases 57–118,
+  and about 1 at the testbed bases. Once matches cost nothing, the lists
+  become the bottleneck: at its optimum the top list, bottom list and
+  survivors are all about the same size. Base 100 stays near 10³¹, ten
+  orders above the ceiling.
+- **A practical one gains less.** Within a bucket, finding the disjoint pairs
+  is an orthogonal-vectors problem: digit sets of 10–30 values out of b, with
+  one pair in 10² to 10⁵ disjoint, and no known output-sensitive method.
+  - Inverted bitmaps, 512 bits per operation, give 0.5–1 order of magnitude,
+    about one or two bases at the frontier.
+  - Colour coding gives a similar amount (p1-algorithm).
+- **The real wall is list size.**
+  - Each list costs about b^t times the chance that its own certified digits
+    are distinct.
+  - Lists can only be built by depth-first search from one end, because
+    splitting a prefix or suffix makes its certified digits bilinear in the
+    two halves.
+  - Getting near the ceiling would mean discarding most prefixes before
+    building them, using information from the bottom side. Every way of
+    doing that found here reduces to the same orthogonal-vectors query, asked
+    of a whole list instead of a bucket.
+
+So listing only clash-free pairs is a reasonable engineering add-on to the
+overlap join, worth about 3–10 times in practice. It does not change which
+bases are reachable.
 
 ## 3. What would change the picture
 
 The list in [PROGRESS.md](../../PROGRESS.md) is unchanged:
 
-- a certificate for the cube's middle third, or for cross-list disjointness,
-  that costs less than one input digit per output digit;
+- a certificate for the cube's middle third that costs less than one input
+  digit per output digit, or a way to build the top and bottom lists without
+  enumerating every prefix or suffix whose own digits are distinct (2d shows
+  that a faster join alone is not enough);
 - a theorem on digit statistics of cubes at exponential precision;
 - a real shortfall of rare analogue events. None has appeared, including in
   D1's 1,930 exact (1,2)-nice hits.
@@ -164,6 +207,8 @@ The list in [PROGRESS.md](../../PROGRESS.md) is unchanged:
   Output is in `results/odds.txt`.
 - `window_digits_check.py`: the numerical check of the shared digit set in
   section 2b.
+- `clash_free_model.py`: the join-variant cost model of section 2d. Output is
+  in `results/clash_free_model.txt`.
 - `results/public-bases-2026-11-29.json`: per-base range and checked counts.
 - `results/public-search-rate-2026-11-29.json`: daily searched range by user
   and mode.

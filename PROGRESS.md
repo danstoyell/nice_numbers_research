@@ -31,10 +31,13 @@ no extra zeros added at the front.
 - **A fresh attempt this session found nothing new that works.** It tried
   "complement" roots (polynomial relations between n² and n³), rational
   roots with different denominators at the two ends, and rotation inversion
-  on the cube's middle third. Each reduces to a case already closed. The
-  report also names the most concrete open algorithmic target: listing
-  digit-disjoint pairs in the overlap join.
+  on the cube's middle third. Each reduces to a case already closed.
   ([report](attack/nov29-review/REPORT.md))
+- **Listing only clash-free pairs in the overlap join is not a way through.**
+  Even a perfect version gains 2–5 orders of magnitude at bases 57–118, then
+  the list sizes become the bottleneck. Base 100 would still need about 10³¹
+  checks per expected solution. A practical version (bitmaps per bucket)
+  gains 3–10 times, about one or two bases at the frontier.
 
 The September picture below is otherwise unchanged.
 
