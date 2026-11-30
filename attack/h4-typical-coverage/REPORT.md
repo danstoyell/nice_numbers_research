@@ -130,8 +130,13 @@ Each item below was run in this repository's environment.
 
 **Base-24 calibration.** For (n, n²) in base 24, the handoff asks whether the
 pair-balanced roots missing exactly two labels number between 990 and 3,960,
-around the fair-label prediction of 1,980. The run is recorded in
-[results/base24.txt](results/base24.txt).
+around the fair-label prediction of 1,980.
+- `pair_counts 24` scanned all 7,617,937,806 sieve-passing roots in a few
+  minutes on one core.
+- It found Q₀ = 60, agreeing with D1, and Q₁ = 2,040.
+- The normalized ratio m(m−1)Q₀/(4Q₁) is 0.97, inside the conjectured window
+  [½, 2] and close to the fair-label value 1.
+- Output: [results/base24.txt](results/base24.txt).
 
 ## Files
 

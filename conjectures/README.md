@@ -227,7 +227,9 @@ factor m(m−1) that item 1 relies on.
 **Status.**
 - The smaller controls give (Q₀, Q₁) = (0, 9), (0, 9), (9, 127) and (10, 164)
   in bases 12, 14, 18 and 20. The ratios at 18 and 20 are 1.28 and 1.37.
-- Base 24 is being counted exhaustively (7.6×10⁹ sieve-passing roots).
+- **Base 24 passes:** an exhaustive count over all 7.6×10⁹ sieve-passing
+  roots gives Q₀ = 60 and Q₁ = 2,040 (prediction 1,980), a normalized ratio
+  of 0.97. Bases 26 and 30 remain.
 
 ### 9. Pandigital cube counts
 
@@ -373,3 +375,4 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   `cube_bottom_digits.py`, `cube_model_adic.py`: the model computations behind
   item 9.
 - `first-pass/pandigital_fourier.py`: the b = 10 check for item 7.
+- `conjectures.tex`, `conjectures.pdf`: the same twelve conjectures as a LaTeX writeup.

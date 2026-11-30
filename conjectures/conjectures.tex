@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Eexp}{\mathbb{E}}
+
+\title{Nice-number conjectures}
+\author{nice\_numbers\_research}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A positive integer $n$ is \emph{nice} in base $b$ if the base-$b$ digits of
+$n^2$ and $n^3$ together use each of $0,1,\dots,b-1$ exactly once; the only
+known example is $69^2=4761$, $69^3=328509$ in base ten. We state twelve open
+problems, in decreasing order of importance, whose resolution would move the
+question of whether $69$ is the only nice number. Each is precise enough that
+a proof, a counterexample, a finite computation, or an algorithm with a
+proven bound would settle it checkably.
+\end{abstract}
+
+\section{Background and notation}
+
+Direct attack on the problem has stalled for structural reasons.
+\begin{itemize}[nosep]
+\item \textbf{Uniqueness} is almost certainly false: the random-digit model,
+which matches every exact count tested so far, predicts more than $10^{20}$
+nice numbers in base $300$ alone. So uniqueness cannot be proved.
+\item \textbf{An existence proof} would need control of digits of polynomial
+values at exponentially small probabilities, and no current theorem provides
+that.
+\item \textbf{A search} would need about $10^{41}$ checks near base $120$,
+where a second nice number most likely lies. Methods working from the two
+ends of the root cannot see the middle third of the cube's digits.
+\end{itemize}
+
+Write $\ell_b(x)$ for the number of base-$b$ digits of $x$.
+\begin{itemize}[nosep]
+\item $I_b$ is the set of $n$ with $\ell_b(n^2)+\ell_b(n^3)=b$, and
+$A_b\subseteq I_b$ is the subset that also satisfies the digit-sum condition
+\[
+  n^2(n+1)\equiv b(b-1)/2 \pmod{b-1}.
+\]
+\item $L=\lfloor (b+3)/5\rfloor$ is the root length. A base is
+\emph{admissible} if $b\not\equiv 1\pmod 5$ and $b\not\equiv 3\pmod 4$;
+these are the only known exclusions.
+\item $\cB=\{2^k: k\ge 3,\ 4\nmid k\}$, the powers of two that admit roots.
+\item The \emph{middle third} is the set of cube positions $L,\dots,2L-1$,
+counted from $0$ at the units digit.
+\end{itemize}
+
+\paragraph{Pair-balanced roots.}
+For even $b=2m$, group the labels as $(0,1),(2,3),\dots,(b-2,b-1)$. A root is
+\emph{pair-balanced} if each pair supplies exactly two of the $b$ output
+digits. The digit-sum condition then forces exactly $m$ odd digits, so as many
+pairs double their even label as double their odd label. Call this common
+number $j$; exactly $2j$ labels are missing. Let $Q_j(b)$ count such roots in
+$A_b$, so that $Q_0(b)$ counts nice roots. If the two labels of each pair are
+chosen by fair coins, conditioned on $m$ odd digits, then
+\[
+  \frac{Q_{j-1}}{Q_j}\approx R_j=\frac{4j^2}{(m-2j+1)(m-2j+2)} .
+\]
+
+\paragraph{A constraint on every existence proof.}
+There is a probability distribution on legal digit words that gives the
+pandigital outcome probability zero, yet agrees with the uniform model on
+every symmetric polynomial in the digit counts of degree below
+$2\lfloor (b-1)/5\rfloor$ and on the joint law of any fewer than
+$\lfloor(b-1)/5\rfloor$ fixed positions. Hence no argument using only
+low-order digit statistics can prove that a nice number exists; it must use
+the arithmetic of actual powers, including $(n^2)^3=(n^3)^2$. For a uniformly
+random root, by contrast, the fraction of labels used exactly $j$ times tends
+in probability to $\e^{-1}/j!$, so typical coverage is $1-1/\e\approx 63.21\%$.
+
+\section{The conjectures}
+
+\begin{conjecture}[Recover the last two labels]\label{c:last}
+For all sufficiently large $b\in\cB$,
+\[
+  Q_0(b)\ \ge\ \frac{Q_1(b)}{m(m-1)} .
+\]
+\end{conjecture}
+The fair-label ratio is $Q_0/Q_1=4/(m(m-1))$, so this allows a fourfold
+arithmetic penalty for completing a near miss. Together with $Q_1(b)>0$ it
+yields a nice number in base $b$. It is the final step of a descent: if
+pair-balanced roots exist and $Q_{j-1}\ge R_jQ_j/10$ for all $j\ge2$, then
+existence follows in every large base of $\cB$. In base $32$ the six
+pair-balanced roots of the square-and-cube problem sit at levels $3,3,4,4,4,6$
+with levels $1$ and $2$ empty, so the large-$b$ qualifier is essential.
+Conjecture~\ref{c:qn} tests the factor $m(m-1)$ in an easier setting.
+
+\begin{conjecture}[Beat meet-in-the-middle]\label{c:mitm}
+There are $\varepsilon>0$ and an algorithm, with a proven running time, that
+lists every nice number of base $b$ in $b^{(1/2-\varepsilon)L+o(L)}$ bit
+operations.
+\end{conjecture}
+Every known exact method builds prefix or suffix lists of at least half the
+root's length, and so costs at least $b^{L/2}$: about $10^{20}$ at base $100$
+and $10^{25}$ at base $120$. With $\varepsilon\approx0.15$, every base through
+about $125$ could be searched in weeks of the public distributed search's
+current throughput; the random-digit model gives those bases a $98\%$ chance
+of containing a nice number.
+
+\begin{conjecture}[The middle of the cube uses the leftover alphabet]\label{c:middle}
+For every sufficiently large $b\in\cB$, at least $\e^{-0.85b}|A_b|$ roots
+satisfy both of the following: the $b-L$ output digits outside the middle
+third are distinct, and every middle-third digit is one of the $L$ labels
+absent from that exterior (repeats inside the middle third are allowed).
+\end{conjecture}
+Such a root is nice except for repeats within the middle third, precisely
+where every search method fails. Independent uniform digits give probability
+$b!\,L^L/(L!\,b^b)=\e^{-0.8b+o(b)}$.
+
+\begin{conjecture}[A subquadratic join through the middle of the cube]\label{c:join}
+Let $s=\lfloor L/2\rfloor$, $B=b^s$, and write $n=xB+y$ with $0\le y<B$. Given
+lists of at most $M$ distinct prefixes $x$ and $M$ distinct suffixes $y$, call
+a pair \emph{passing} if $n\in A_b$ and the following digits are collectively
+distinct: the bottom $s$ digits of each power (forced by $y$); the common
+leading digits of the endpoint powers of $x$'s interval, capped at $s$; and
+the $s$ cube digits beginning at position $L$. Then for some $\delta>0$ an
+exact algorithm lists all $Z$ passing pairs in
+$O\big(\mathrm{poly}(b)\,(M^{2-\delta}+Z)\big)$ bit operations, including
+preprocessing.
+\end{conjecture}
+For $L=2s$ the middle block is
+$\big(3x^2y+\lfloor 3xy^2/B+y^3/B^2\rfloor\big)\bmod B$. No current method
+shares work across middle-digit windows, and orthogonal-vector speedups do not
+apply. With $M\approx b^{L/2}$, $\delta\gtrsim0.35$ beats the existing overlap
+join near base $120$, and $\delta\to1$ reaches the meet-in-the-middle bound.
+
+\begin{conjecture}[$k$-nice numbers in a fixed base]\label{c:knice}
+For each fixed base $b\ge b_0$ and every sufficiently large $k$ for which the
+length and digit-sum conditions are satisfiable, there is an $n$ such that the
+digits of $n^2$ and $n^3$ together use every label exactly $k$ times.
+\end{conjecture}
+This would be the first existence theorem for the square-and-cube family. Its
+natural route is a local limit theorem for the digit-count vector of
+$(n^2,n^3)$; the one-dimensional analogue for cubes, the local distribution of
+digit sums of polynomial values of degree at least $3$, is itself open
+(Drmota--Mauduit--Rivat).
+
+\begin{conjecture}[Atypically diverse roots]\label{c:diverse}
+There is a fixed $\theta>1-1/\e$ such that, for every sufficiently large
+admissible $b$, some $n\in I_b$ uses at least $\theta b$ distinct labels
+across $n^2$ and $n^3$. In a stronger, constructive form: for $b\in\cB$ a
+deterministic algorithm running in $\mathrm{poly}(b)$ bit operations outputs
+such an $n$ with $\theta=3/4$.
+\end{conjecture}
+Since typical coverage is exactly $1-1/\e$, this asks for the first rigorous
+exponentially rare digit event for squares and cubes in a growing base.
+Rational roots chosen so that the square's digits are distinct should reach
+about $0.67b$, but proving it requires equidistribution along short orbits of
+$b$ modulo $q^3$.
+
+\begin{conjecture}[Pandigital words have no Fourier structure beyond the digit sum]\label{c:fourier}
+For $s+c=b$ let $\cP$ be the set of pairs $(X,Y)$ with $\ell_b(X)=s$,
+$\ell_b(Y)=c$, whose digits together are $0,\dots,b-1$ once, and let
+$F(\theta)=|\cP|^{-1}\sum_{(X,Y)\in\cP}\e^{2\pi i(\theta_1X+\theta_2Y)}$.
+There are absolute constants $c_0,C>0$ such that if
+$|F(\theta)|\ge\e^{-\delta b}$, then all but at most $C\delta b$ of the phases
+$\theta_1 b^p$ $(p<s)$ and $\theta_2 b^q$ $(q<c)$ lie in a single arc of
+length $c_0/b$.
+\end{conjecture}
+Consequently $(X\bmod M,\,Y\bmod M)$ would be equidistributed on the coset
+allowed by the digit sum for every $M$ coprime to $b$ up to $\e^{c_1b}$, so no
+congruence or Fourier argument at that scale can prove uniqueness. A proof
+sketch: averaging over the $2^{b/2}$ swaps of a perfect matching of positions
+gives exactly $|F|\le\Eexp_\sigma\prod|\cos(\pi(\sigma(q)-\sigma(p))(w_p-w_q))|$
+over matched pairs; revealing value pairs one at a time leaves a uniformly
+random set of unused values, so each pair with phases at least $c_0/b$ apart
+costs a constant factor; and spread-out phases admit many such pairs. At
+$b=10$, over all $2{,}903{,}040$ pairs, $|F|=1$ on the characters
+$(j/9,j/9)$, at most $0.0035$ at random points, and at most $0.11$ on $b$-adic
+frequencies.
+
+\begin{conjecture}[The last two labels for $(n,n^2)$]\label{c:qn}
+Define $Q_j^{(1,2)}$ as above for the output pair $(n,n^2)$, using that pair's
+length condition and the digit-sum condition on $n+n^2$. For each
+$b\in\{24,26,30\}$, $Q_1^{(1,2)}(b)>0$ and
+\[
+  \tfrac12\ \le\ \frac{m(m-1)\,Q_0^{(1,2)}(b)}{4\,Q_1^{(1,2)}(b)}\ \le\ 2 .
+\]
+\end{conjecture}
+The exact hits are $Q_0^{(1,2)}=60,91,866$; the fair-label predictions for
+$Q_1^{(1,2)}$ are $1{,}980$, $3{,}549$ and $45{,}465$. Smaller controls give
+$(Q_0,Q_1)=(0,9),(0,9),(9,127),(10,164)$ in bases $12,14,18,20$.
+\textbf{Base $24$ is settled:} an exhaustive count over all
+$7.6\times10^9$ sieve-passing roots gives $Q_1^{(1,2)}=2{,}040$, a normalized
+ratio of $0.97$. Bases $26$ and $30$ remain.
+
+\begin{conjecture}[Pandigital cube counts]\label{c:cubes}
+Let $P_3(b)$ be the number of $n$ for which $n^3$ has exactly $b$ digits, each
+of $0,\dots,b-1$ once. Let $E_3(b)=N(b)(b-1)\,b!\,b^{-b}\beta(b)$, where $N(b)$
+counts the $n$ with $\ell_b(n^3)=b$ and $n^3\equiv b(b-1)/2\pmod{b-1}$, and
+$\beta(b)$ is the share of residues $t\bmod b^3$ whose cube $t^3\bmod b^3$ has
+three distinct digits, divided by $(1-1/b)(1-2/b)$. Then
+\[
+  0.9\ \le\ \frac{P_3(27)+P_3(28)+P_3(30)}{E_3(27)+E_3(28)+E_3(30)}\ \le\ 1.1,
+  \qquad E_3(27)+E_3(28)+E_3(30)=2{,}338.1 .
+\]
+\end{conjecture}
+These are the simplest exact distinct-digit events involving every digit of a
+cube, including its middle third. Pandigital cubes are possible exactly when
+$b$ is even or $v_2(b-1)\equiv1\pmod 3$ (so base $29$ is excluded). Exhaustive
+counts so far: in bases $10$--$24$, $76$ against $104.8$ predicted, while
+near misses with one or two repeated digits match the model; in base $26$,
+$369$ against $384.3$. Table~\ref{t:cubes} gives the details.
+
+\begin{conjecture}[Exact balance between the two alphabet halves]\label{c:half}
+For all sufficiently large $b\in\cB$, at least $c\,|A_b|/\sqrt b$ roots have
+exactly $b/2$ output digits below $b/2$, for an absolute constant $c>0$.
+\end{conjecture}
+This would be the first local (exact-value) result for a digit statistic of
+squares and cubes in a growing base, and it starts the descent behind
+Conjecture~\ref{c:last}. For $b=2^k$ it counts zero high bits in the $k$-bit
+blocks of the two powers; those blocks include the cube's middle third, so a
+proof needs a local limit theorem for cube digits.
+
+\begin{conjecture}[Collision-free endings of the two powers]\label{c:endings}
+For primes $p\equiv13\pmod{20}$ put $k=\lfloor p/5\rfloor$, draw $r$ uniformly
+modulo $p^k$ with $r\equiv2\pmod p$, and let $P_p$ be the probability that the
+bottom $k$ digits of $r^2$ and of $r^3$ (zeros included) are $2k$ distinct
+values. Then
+\[
+  P_p=\frac{(p-2)_{2k-2}}{p^{2k-2}}\,\exp(o(p))\qquad(p\to\infty),
+\]
+where $(x)_t=x(x-1)\cdots(x-t+1)$.
+\end{conjecture}
+Each power's digits are separately uniform, since $r\mapsto r^2$ and
+$r\mapsto r^3$ are bijections on the class $r\equiv2\pmod p$. Appending a
+root digit $t$ produces new digits $x=a+4t$ and $y=c+12t$, so
+$y\equiv3x+\kappa\pmod p$ with $\kappa$ determined by lower digits; the sharp
+exponent depends on the overlap $\#\{u\in U:3u+\kappa\in U\}$ with the set $U$
+of digits already used.
+
+\begin{conjecture}[Roots made of two constant runs]\label{c:runs}
+If the base-$b$ expansion of $n$ is $u\ge1$ copies of a digit $a\neq0$
+followed by $v\ge1$ copies of a digit $c\ne a$, and $n$ is nice in base $b$,
+then $(b,n)=(10,69)$.
+\end{conjecture}
+The starting identity is $(b-1)n=a\,b^{u+v}+(c-a)\,b^v-c$. Roots with a single
+repeated digit are excluded in every base, and every root with exactly two
+distinct digits, in any order, has been checked through base $128$. A proof
+removes an infinite family containing $69$; a counterexample is a second nice
+number.
+
+\section*{Data for Conjecture~\ref{c:cubes}}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & predicted & exact hits & one repeat & two repeats\\
+\midrule
+6--8 & 0.70 & 0 & & \\
+10 & 1.18 & 0 & & \\
+11 & 0.46 & 0 & & \\
+12 & 0.59 & 0 & & \\
+14 & 0.97 & 0 & 2 & 134\\
+15 & 1.25 & 0 & 0 & 228\\
+16 & 1.59 & 1 & 1 & 369\\
+17 & 9.26 & 7 & 10 & 2{,}509\\
+18 & 3.20 & 1 & 3 & 1{,}063\\
+19 & 13.66 & 10 & 14 & 5{,}373\\
+20 & 6.62 & 7 & 7 & 2{,}967\\
+22 & 14.18 & 12 & 18 & 8{,}734\\
+23 & 21.10 & 20 & 16 & 14{,}729\\
+24 & 30.79 & 18 & 27 & 25{,}092\\
+26 & 382.0 & 369 & & \\
+\midrule
+10--26 & 486.8 & 445 & & \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive counts of pandigital cubes and near misses. Predictions
+include a sampled leading-digit factor of about $0.997$. The model predicts as
+many one-repeat near misses as exact hits; after the common bottom-digit
+factor, the observed ratios in bases $14$--$24$ are $0.73$ (exact), $0.94$
+(one repeat) and $1.00$ (two repeats).}
+\label{t:cubes}
+\end{table}
+
+\end{document}
