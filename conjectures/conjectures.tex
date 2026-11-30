@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
@@ -257,6 +258,79 @@ distinct digits, in any order, has been checked through base $128$. A proof
 removes an infinite family containing $69$; a counterexample is a second nice
 number.
 
+\section{Why the hunt is hard, and what each conjecture buys}
+
+Five obstacles explain why years of public interest, a distributed search
+through base $60$, and many structured attacks have produced no second nice
+number and no proof that none exists.
+
+\paragraph{1. The event is exponentially rare.} A random arrangement of $b$
+digits is a permutation with probability $b!/b^b\approx \e^{-b}$, while a base
+offers about $b^{b/5}$ candidate roots. The two balance only near
+$b\approx120$, so the first nice number after $69$ is expected in bases with
+roots of roughly $25$ digits and about $10^{50}$ candidates per base. Below
+that range the expected count per base is a small fraction; above it the
+count explodes but each base is astronomically larger.
+
+\paragraph{2. The middle third of the cube is a wall for search.} Fixing the
+leading digits of $n$ fixes the leading digits of $n^2$ and $n^3$, and fixing
+$n\bmod b^k$ fixes their trailing $k$ digits. Every effective search exploits
+these two ends, but cube positions $L,\dots,2L-1$ depend on all of $n$ from
+either direction. Methods built from prefixes, residues and their joins can
+certify at most $80\%$ of the output digits, which caps them near
+$\e^{0.52b}$ checks per solution, and any method that builds half-length lists
+costs at least $b^{L/2}$, about $10^{25}$ at base $120$. Today's best search
+needs about $10^{41}$ there.
+
+\paragraph{3. No existence theorem reaches exponentially small probabilities.}
+Proving that a nice number exists means showing that an event of probability
+about $\e^{-b}$ actually occurs among values of polynomials. Known theorems
+about digits of squares and cubes control a fixed number of digits, or digit
+sums, at polynomial precision; even the local distribution of digit sums of
+cubes in a fixed base is open. The distribution described in Section~1 shows
+that matching any amount of low-order digit statistics is compatible with zero
+pandigital outcomes, so a proof must use the arithmetic linking $n^2$ and
+$n^3$.
+
+\paragraph{4. Uniqueness is almost certainly false, and no obstruction is
+known.} The only proved obstructions are the length condition, the
+digit-sum congruence modulo $b-1$, and last-digit clashes. Pandigital words
+realize every residue pair the digit sum allows for all tested moduli, and
+structured families (rational, sparse, repdigit, periodic) are either
+excluded or no better than random. A uniqueness proof would need an
+obstruction suppressing more than twenty orders of magnitude at base $300$
+while leaving near-miss rates untouched, which every measurement contradicts.
+
+\paragraph{5. Everything rests on a heuristic model.} The random-digit model
+predicts where nice numbers should be and how much any search costs. It has
+been checked against near misses, exact $(n,n^2)$ hits and repeated-digit
+analogues, but not yet against exact distinct-digit events for cubes, the
+part of the problem that matters most.
+
+\paragraph{How the conjectures address these obstacles.}
+{\small
+\begin{longtable}{@{}p{0.27\textwidth}p{0.13\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Conjecture & Obstacle & What a resolution buys \\
+\midrule
+\endhead
+\ref{c:last} Recover the last two labels & 3 & Turns the existence of near misses into existence of nice numbers; completes a descent proof of infinitely many nice numbers. \\
+\ref{c:mitm} Beat meet-in-the-middle & 1, 2 & Brings every base through about $125$ (a $98\%$ model chance of a hit) within reach of existing compute; a second nice number would very likely follow. \\
+\ref{c:middle} Leftover alphabet & 2, 3 & Shows the middle third can complete the alphabet chosen by the rest of the word, isolating the last step to distinctness within the middle. \\
+\ref{c:join} Subquadratic join & 2 & First method that tests middle-third digits before full enumeration; strong versions make bases up to about $100$ searchable. \\
+\ref{c:knice} $k$-nice in a fixed base & 3 & First existence theorem for the square-and-cube family, and a method for controlling all digit frequencies of a cube. \\
+\ref{c:diverse} Atypically diverse roots & 3 & First proof that an exponentially rare digit event occurs for squares and cubes in a growing base. \\
+\ref{c:fourier} Fourier structure of pandigitals & 3, 4 & Rules out every congruence or Fourier obstruction up to exponential size; supplies the pandigital half of an analytic existence proof. \\
+\ref{c:qn} Last two labels for $(n,n^2)$ & 3, 5 & Tests, where answers are known, the penalty for completing near misses that Conjecture~\ref{c:last} assumes. \\
+\ref{c:cubes} Pandigital cube counts & 5 & First exact test of the model on cube digits including the middle third; a failure would be the first sign of hidden structure. \\
+\ref{c:half} Balance of alphabet halves & 3 & First exact-value (local) theorem for a digit statistic of squares and cubes in a growing base; first step of the descent. \\
+\ref{c:endings} Collision-free endings & 2, 5 & Proves the trailing digits used by every search behave randomly to exponential order, fixing search-cost estimates. \\
+\ref{c:runs} Two constant runs & 4 & Removes an infinite structured family containing $69$; a counterexample is a second nice number. \\
+\bottomrule
+\end{longtable}
+}
+
+\clearpage
 \section*{Data for Conjecture~\ref{c:cubes}}
 
 \begin{table}[h]
