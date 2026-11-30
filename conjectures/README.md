@@ -1,7 +1,7 @@
-# Nice-number conjectures
+# The niceness conjectures
 
-Twelve open problems whose resolution would move the question "is 69 the only
-nice number?", in decreasing order of importance. Each is stated precisely
+Twelve open problems whose resolution would move the question "is 69 the
+only nice number?", in decreasing order of importance. Each is stated precisely
 enough that a proof, a counterexample, a finite computation, or an algorithm
 with a proven bound would settle it checkably.
 

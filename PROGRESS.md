@@ -359,8 +359,8 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 
 ## Where to go next
 
-Twelve open problems, each precisely stated and ordered by importance, are
-in [conjectures/](conjectures/README.md). The most important would settle the
+The niceness conjectures, twelve open problems each precisely stated and
+ordered by importance, are in [conjectures/](conjectures/README.md). The most important would settle the
 question (completing near misses, or a search beating meet-in-the-middle);
 the cheapest are finite calibrations, such as counts of pandigital cubes and
 of near misses for (n, n²).
