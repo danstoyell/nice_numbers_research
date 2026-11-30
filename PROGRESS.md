@@ -39,6 +39,25 @@ no extra zeros added at the front.
   checks per expected solution. A practical version (bitmaps per bucket)
   gains 3–10 times, about one or two bases at the frontier.
 
+## November 30 update
+
+- **H4 is settled.** There is a distribution on legal digit words with no
+  pandigital outcomes that matches the uniform model on every symmetric
+  digit-count statistic of degree below 2⌊(b−1)/5⌋ and on any fewer than
+  ⌊(b−1)/5⌋ positions. So low-order statistics and near-miss rates, however
+  exact, cannot by themselves prove that a nice number exists.
+- **Typical coverage is now a theorem.** A uniformly random root of the right
+  length covers 1 − 1/e ≈ 63.21% of the alphabet. The number of labels used j
+  times is Poisson(1) in the limit, also after the digit-sum sieve.
+- **A residue family is excluded in 19 bases.** These are roots whose square
+  or cube is congruent mod b^L − 1 to a signed sum of at most two powers of
+  b: 49,351,472 roots in bases 10–260. The only hit is 69.
+- **Near misses need not repair downward.** In base 32 the square-and-cube
+  problem has six pair-balanced roots, at levels 3, 3, 4, 4, 4 and 6 (a
+  level j root misses 2j labels), with levels 1 and 2 empty.
+- The proofs, the search program and independent re-checks of the computable
+  claims are in [attack/h4-typical-coverage](attack/h4-typical-coverage/REPORT.md).
+
 The September picture below is otherwise unchanged.
 
 ## Where things stand
@@ -340,12 +359,11 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 
 ## Where to go next
 
-Ten ranked open problems ("nice-number conjectures"), each precisely stated
-with its helpfulness and difficulty, are in [conjectures/](conjectures/README.md).
-The top one is cheap: exact pandigital cubes (n³ using each base-b digit
-once) came in at 76 against 105 predicted in bases 10–24, but base 26 gave
-369 against 382, so pooled through base 26 the count is 445 against 487
-(−1.9σ) and the gap looks like a small-base fluctuation.
+Twelve open problems, each precisely stated and ordered by importance, are
+in [conjectures/](conjectures/README.md). The most important would settle the
+question (completing near misses, or a search beating meet-in-the-middle);
+the cheapest are finite calibrations, such as counts of pandigital cubes and
+of near misses for (n, n²).
 
 The September directions are in [attack/directions](attack/directions/README.md).
 Their top item, exact (1,2)-nice hits, has since been resolved in the model's

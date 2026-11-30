@@ -1,513 +1,335 @@
 # Nice-number conjectures
 
-Ten open problems whose resolution would move the question "is 69 the only
-nice number?", ranked by how much each would help and how hard it looks.
-Written 2026-11-29 as a menu for agents and researchers who want a
-well-defined piece of the problem rather than the whole of it.
+Twelve open problems whose resolution would move the question "is 69 the only
+nice number?", in decreasing order of importance. Each is stated precisely
+enough that a proof, a counterexample, a finite computation, or an algorithm
+with a proven bound would settle it checkably.
 
-The problem has resisted direct attack for a structural reason
-([PROGRESS.md](../PROGRESS.md)). Uniqueness is almost certainly false, so it
-cannot be proved. An existence proof needs control of digits at exponentially
-small probabilities, which no theorem about polynomial values provides. A
-search needs about 10⁴¹ checks where the second nice number most likely sits
-(base ~120), because the middle third of the cube's digits depends on every
-digit of the root. The problems below each isolate one piece of that
-picture. Some would settle a piece outright; others would rule a route in or
-out.
+**Why break the problem up.** It has resisted direct attack for structural
+reasons ([PROGRESS.md](../PROGRESS.md)):
+- Uniqueness is almost certainly false, so it cannot be proved.
+- An existence proof needs control of digits at exponentially small
+  probabilities, and no theorem about polynomial values provides that.
+- A search would need about 10⁴¹ checks near base 120, where a second nice
+  number most likely sits. The middle third of the cube's digits depends on
+  every digit of the root.
+
+Each problem below isolates one piece of that picture.
 
 ## Notation
 
-- **Base and digits.** b ≥ 2 is the base. ℓ(x) is the number of base-b digits
+- **Base and digits.** b is the base, and ℓ(x) is the number of base-b digits
   of x.
-- **Nice.** n is nice in base b if ℓ(n²) + ℓ(n³) = b and the digits of n² and
-  n³ together are 0, 1, …, b−1, each exactly once.
-- **Candidates.** I_b is the interval of n with ℓ(n²) + ℓ(n³) = b. L is the
-  root length (L = ⌊(b+3)/5⌋ for admissible b).
-- **Admissible bases.** b ≢ 1 (mod 5) (length) and b ≢ 3 (mod 4) (digit sum).
-  No other base is known to be excluded.
-- **The model.** E(b) is the refined random-digit expectation of
-  [critique/scripts/reachability.py](../critique/scripts/reachability.py):
-  the candidate count, times the digit-sum classes, times b!/bᵇ, with exact
-  edge corrections. It first exceeds 1 at b = 122.
-- **Edges and the middle third.** Fixing n's top j digits fixes the top ≈ j
-  digits of n² and n³; fixing n mod bʲ fixes their bottom j digits. Together
-  the two ends can certify all of n² and the top and bottom L digits of n³,
-  80% of the output. The **middle third** is the cube's digits at positions
-  L to 2L−1, which depend on every digit of n from either end.
-- **Strictly pandigital.** A number is strictly pandigital in base b if it has
-  exactly b digits, each of 0, …, b−1 once. v₂ is the 2-adic valuation.
+- **Nice.** n is nice if ℓ(n²) + ℓ(n³) = b and the two powers together use
+  0, …, b−1 once each.
+- **Candidate roots.** I_b is the set of roots with the right total length.
+  A_b is the subset that also satisfies the digit-sum condition
+  n²(n+1) ≡ b(b−1)/2 (mod b−1). L = ⌊(b+3)/5⌋ is the root length.
+- **Admissible bases.** b ≢ 1 (mod 5) and b ≢ 3 (mod 4).
+- **The power-of-two family.** ℬ = {2ᵏ : k ≥ 3, 4 ∤ k}, the powers of two that
+  admit roots.
+- **Middle third.** The cube positions L, …, 2L−1, counted from 0 at the units
+  digit. Search methods working from the two ends of the root cannot reach
+  them.
+- **Pair-balanced roots.** For even b = 2m, group the labels as (0,1),
+  (2,3), …, (b−2, b−1). A root is **pair-balanced** if each pair supplies
+  exactly two output digits.
+  - The digit-sum rule then forces exactly m odd digits. So as many pairs
+    double their even label as double their odd label; call that number j.
+    Exactly 2j labels are missing.
+  - Q_j(b) counts these roots in A_b; Q₀ counts nice roots.
+  - Under fair random labels, Q_{j−1}/Q_j = R_j = 4j²/((m−2j+1)(m−2j+2)).
 
-## The ranking
-
-**Helpfulness (H)**, what a resolution would buy:
-
-| H | Meaning |
-|---:|---|
-| 5 | Settles the question, or makes the bases where nice numbers should be searchable |
-| 4 | Brings a substantial share of the model's probability within reach |
-| 3 | First theorem of its kind; a necessary ingredient of a known route |
-| 2 | Tests the model in a new regime, or rigorously closes a route |
-| 1 | A family, a constant factor, or a finite range |
-
-**Difficulty (D):**
-
-| D | Meaning |
-|---:|---|
-| 1 | Days of computation with existing tools |
-| 2 | A focused project with known techniques |
-| 3 | A research problem needing one new idea |
-| 4 | A major open problem; partial results plausible |
-| 5 | Beyond current methods |
-
-**Score = H × (6 − D).** Ties go to the more helpful problem.
-
-| Rank | ID | Conjecture | Kind | H | D | Score |
-|---:|---|---|---|---:|---:|---:|
-| 1 | [C1](#c1-pandigital-cubes-follow-the-random-model) | Pandigital cubes follow the random model | calibration | 2 | 1 | 10 |
-| 2 | [C2](#c2-pandigital-splits-have-no-fourier-structure-beyond-the-digit-sum) | Pandigital splits have no Fourier structure beyond the digit sum | structure theorem | 2 | 2 | 8 |
-| 3 | [C3](#c3-a-local-limit-theorem-for-square-and-cube-digits-in-a-fixed-base) | Local limit theorem for square and cube digits in a fixed base | existence, analogue | 3 | 4 | 6 |
-| 4 | [C4](#c4-large-deviations-of-digit-diversity-in-a-growing-base) | Large deviations of digit diversity in a growing base | existence | 3 | 4 | 6 |
-| 5 | [C5](#c5-the-middle-third-wall-is-a-theorem-for-certificate-algorithms) | The middle-third wall is a theorem for certificate algorithms | lower bound | 2 | 3 | 6 |
-| 6 | [C6](#c6-beating-meet-in-the-middle) | Beating meet-in-the-middle | algorithm | 5 | 5 | 5 |
-| 7 | [C7](#c7-a-middle-third-aware-join) | A middle-third-aware join | algorithm | 4 | 5 | 4 |
-| 8 | [C8](#c8-roots-with-few-distinct-digits) | Roots with few distinct digits | family exclusion | 1 | 2 | 4 |
-| 9 | [C9](#c9-pandigital-squares-and-cubes-exist-in-every-admissible-large-base) | Pandigital squares and cubes exist in every admissible large base | existence, gate | 3 | 5 | 3 |
-| 10 | [C10](#c10-an-output-sensitive-clash-free-join) | An output-sensitive clash-free join | algorithm | 1 | 3 | 3 |
-
-**How to read it.**
-
-- **Best value per effort: C1 and C2.** C1 costs only computation; its first
-  pass showed a −2.8σ shortfall in bases 10–24 that base 26 did not repeat
-  (pooled −1.9σ). C2 has a clear proof
-  strategy and would close every congruence- or Fourier-type route to
-  uniqueness.
-- **The real levers: C6 and C7** for finding an explicit number, **C4** for
-  proving existence. All three are probably out of reach; the ones above them
-  in the table are the steps that make attempting them sensible.
-
-## The target and the frontier
-
-### C0. The master conjecture (target, unranked)
-
-**Statement.** As b → ∞ through admissible bases,
-log N(b) = (1 + o(1)) log E(b) = (1/5 + o(1)) b log b,
-where N(b) is the number of nice numbers in base b. In particular every
-sufficiently large admissible base has a nice number, and there are
-infinitely many.
-
-**Weakest useful form.** N(b) ≥ 1 for some b ≠ 10, that is, 69 is not the
-only nice number.
-
-**Status.**
-- Every test of the model agrees with it: near misses through base 50, 1,930
-  exact (1,2)-nice hits ([D1](../attack/d1-quasi-nice/REPORT.md)), and
-  twice- and thrice-nice counts.
-- Haskin's Lean development proves that one named hypothesis,
-  `ModelPositive`, implies infinitude (Theorems 8–10;
-  [literature survey](../attack/literature/REPORT.md)).
-- The model puts the median first base with a nice number, above the
-  searched range, at about 118. It gives a 98% chance that bases 62–125 hold
-  at least one ([odds](../attack/nov29-review/results/odds.txt)).
-
-### F. The frontier (computational, unranked)
-
-**Statement.** No nice number exists in bases 11–65.
-
-**Status.** The public search is complete through base 60 in nice-only mode
-and 48% through base 62 (2026-11-29). At its late-November rate it reaches
-65 in about three years. The model's chance that F is false is about 0.14%.
-This is a computation in progress, not a research problem.
+**A constraint on every existence proof.**
+- There is a distribution on legal digit words with **no** pandigital
+  outcomes that still matches the uniform model on every symmetric
+  digit-count statistic of degree below 2⌊(b−1)/5⌋, and on the joint law of
+  any fewer than ⌊(b−1)/5⌋ fixed positions
+  ([H4](../attack/h4-typical-coverage/REPORT.md)).
+- So proofs of the existence statements below (1, 3, 5, 6, 10) cannot rest on
+  such statistics alone. They must use the arithmetic of actual powers,
+  including (n²)³ = (n³)².
 
 ## The conjectures
 
-### C1. Pandigital cubes follow the random model
+### 1. Recover the last two labels
 
-**Cube-admissible bases.** A strictly pandigital cube n³ has digit sum
-b(b−1)/2, so n³ ≡ b(b−1)/2 (mod b−1). This is solvable exactly when b is
-even or v₂(b−1) ≡ 1 (mod 3):
-- for odd b the right side has 2-adic valuation v₂(b−1) − 1, which must be a
-  multiple of 3;
-- odd prime powers impose nothing, because the right side is 0 modulo their
-  full power in b−1.
-
-Call such bases cube-admissible. Compare Wu's condition for squares in C9.
-
-**Statement.**
-- Let P₃(b) be the number of strictly pandigital cubes in base b. For
-  cube-admissible b, P₃(b) = (1 + o(1))·E₃(b).
-- Here E₃(b) is the number of n with ℓ(n³) = b in the right residue classes
-  mod b−1, times (b−1)·b!/bᵇ, times the exact distinctness factors for the
-  bottom and top few digits of a cube.
-- **Finite form:** for 10 ≤ b ≤ 30, the pooled exact count lies within 2σ of
-  the pooled expectation, and the near misses with one or two repeated
-  digits match their own predictions.
+**Statement.** For all sufficiently large b ∈ ℬ,
+Q₀(b) ≥ Q₁(b) / (m(m−1)).
 
 **Why it matters.**
-- Pandigital cubes are the simplest exact distinct-digit event that involves
-  every digit of a cube, including the middle third that stops every search
-  method.
-- The model behind C0 has been tested at exact distinct-digit hits only for
-  squares ((1,2)-nice) and only with repeated digits for cubes (twice- and
-  thrice-nice).
-- **If C1 holds,** the model is confirmed exactly where it matters most.
-- **If exact pandigital cubes are systematically rarer than predicted,** cube
-  digits carry structure the model ignores. That would be the first such
-  evidence in this project, and every nice-number estimate would need
-  revisiting.
+- The fair-label value of Q₀/Q₁ is 4/(m(m−1)), so this allows a fourfold
+  arithmetic penalty for completing a one-swap near miss.
+- Together with Q₁(b) > 0 it gives a nice number in base b.
+- It is the decisive step of a descent argument: if pair-balanced roots exist
+  and Q_{j−1} ≥ R_j·Q_j/10 holds at every level j ≥ 2, existence follows in
+  every large base of ℬ.
 
-**First pass (this session): a −2.8σ shortfall in bases 10–24 that base 26
-does not repeat.**
+**Status.**
+- The statement holds trivially at b = 32, where Q₀ = Q₁ = 0.
+- Base 32 also shows the "large b" qualifier is essential. Its six
+  pair-balanced roots sit at levels 3, 3, 4, 4, 4 and 6, with levels 1 and 2
+  empty.
+- It probably fails by chance at moderate b in ℬ: at b = 128 the model
+  expects about 0.4 nice roots against hundreds at level 1.
+- Item 8 calibrates the factor m(m−1) in an easier setting.
 
-The search was exhaustive over every n in bases 6–24 (see
-[first-pass data](#first-pass-data-from-this-session)).
+### 2. Beat meet-in-the-middle
 
-| Count, bases 10–24 | Observed | Predicted | Ratio |
-|---|---:|---:|---:|
-| Exact pandigital cubes | 76 | 104.8 | 0.73 |
-| One repeated digit | 98 | ≈103 | 0.95 |
-| Two repeated digits | 61,198 | ≈61,060 | 1.00 |
-
-- Only the exact hits fall short. The near misses match, including the
-  two-repeat count to 0.2%.
-- The near misses share the exact hits' normalisation and edge factors, so a
-  plain normalisation error is unlikely.
-- The model predicts exactly as many one-repeat near misses as exact hits.
-  Measured against that internal control, the hits are 1.7σ low (76 against
-  98); against the model they are 2.8σ low (p ≈ 0.003).
-- The (1,2) first pass showed a similar gap that a refined model removed. But
-  the obvious refinements here (bottom digits of cubes modulo b⁵, top
-  digits) have been applied and change the prediction by only 5%.
-- A subtler candidate does not explain it either. Valid roots force n³ into
-  special residues modulo (b−1)³: in base 24 every valid n is divisible by
-  23, so n³ ≡ 0 (mod 23³). A pandigital string meets that only through
-  weighted digit sums such as Σ i·dᵢ, which the model takes to be uniform
-  over permutations.
-  - A Monte Carlo over 4 million random permutations per base puts the
-    correction at 0.98–1.01 in every base, and at 1.000 ± 0.001 for the odd
-    part of (b+1)² ([cube_model_adic.py](first-pass/cube_model_adic.py)).
-  - So permutations are equidistributed modulo these moduli to within 2%, as
-    C2 predicts.
-- **Base 26 does not repeat it:** 369 against 382.0 expected (−0.7σ). Pooled
-  over bases 10–26 the count is 445 against 486.8 (ratio 0.91, −1.9σ). The
-  gap now looks like a small-base fluctuation, though one concentrated in
-  the exact hits. Bases 27–30 (wider arithmetic) would close it.
-
-**Difficulty 1.**
-- Exhaustive counting with 128-bit integers covers bases up to 26 (base 24
-  takes about a minute, base 26 about an hour on 4 cores).
-- Bases 27–30 need wider arithmetic and a prefix–suffix join; the
-  [D1 code](../attack/d1-quasi-nice/qn12.c) adapts directly.
-
-**Helpfulness 2.**
-
-### C2. Pandigital splits have no Fourier structure beyond the digit sum
-
-**Setup.**
-- For s + c = b, let 𝒫 be the set of pairs (X, Y): X has exactly s digits, Y
-  has exactly c digits, and their b digits together are 0, …, b−1 once.
-  These are the possible (n², n³) words.
-- For θ = (θ₁, θ₂) in (ℝ/ℤ)², let F(θ) = |𝒫|⁻¹ Σ e(θ₁X + θ₂Y), the sum taken
-  over 𝒫.
-
-**Statement (phase concentration).** There are absolute constants c₀, C > 0
-with the following property, for every b, every split and every δ > 0. If
-|F(θ)| ≥ e^{−δb}, then all but at most Cδb of the b phases θ₁bᵖ (p < s)
-and θ₂b^q (q < c) lie in one arc of length c₀/b.
-
-**Consequences.**
-- By the ×b dynamics of the phases, this happens only when θ₁ and θ₂ both
-  lie near the same digit-sum character j/(b−1), where |F| = 1. The
-  neighbourhoods are widened only by O(δb) active positions at the top
-  (archimedean) or the bottom (b-adic).
-- For every modulus M coprime to b with M ≤ e^{c₁b}, the residues
-  (X mod M, Y mod M) are then equidistributed over 𝒫 on the coset the digit
-  sum allows, with error e^{−c₂b}.
+**Statement.** There are ε > 0 and an algorithm, with a proven running time,
+that lists every nice number of base b in b^{(1/2−ε)L+o(L)} bit operations.
 
 **Why it matters.**
-- This is the "no hidden structure" theorem for the pandigital side.
-- It would prove that no congruence or Fourier argument with modulus up to
-  exponential size can show 69 is unique. That extends the residue covering
-  of [H3](../attack/h3-covering/REPORT.md) (M ≤ b², and M = b+1 in every
-  base) and Haskin's Theorem 5 (M = bʲ − 1).
-- It also supplies the pandigital half of any circle-method attack on C0 or
-  C9.
+- Every known exact method builds half-length prefix or suffix lists, so it
+  costs at least b^{L/2}: about 10²⁰ at base 100 and 10²⁵ at base 120.
+- With ε ≈ 0.15, every base through about 125 could be searched in weeks of
+  the public search's late-2026 throughput. The random-digit model gives
+  bases 62–125 a 98% chance of holding a nice number.
 
-**Evidence.** At b = 10, over all 2,903,040 splits with (s, c) = (4, 6):
-
-| Frequency | \|F\| |
-|---|---|
-| (j/9, j/9) | 1 |
-| Mismatched (1/9, j/9) | ≈ 0 |
-| 300 random θ | ≤ 0.0035 (1/√\|𝒫\| = 0.0006) |
-| Archimedean offsets of width ~b^{−s} | decays from 1 to 0.03 |
-| b-adic frequencies k/b^m | ≤ 0.11 |
-
-([script](first-pass/pandigital_fourier.py))
-
-**Difficulty 2. Proof sketch** (not yet checked in detail):
-1. **Swap averaging.** Fix any perfect matching of the positions. σ and σ
-   composed with any product of the matched swaps are equally likely, so
-   averaging over the 2^{b/2} swaps gives exactly
-   |F(θ)| ≤ 𝔼_σ ∏ |cos(π(σ(q)−σ(p))(w_p − w_q))|.
-   The product runs over the matched pairs (p, q), and w denotes the phases.
-2. **One pair at a time.** Reveal the value pairs one at a time. The unused
-   values always form a uniformly random set. Hence, outside an event of
-   probability e^{−cb}, each pair with ‖w_p − w_q‖ ≥ c₀/b contributes a factor
-   at most 1 − c₁ in conditional expectation. This needs a short check that
-   the average of |cos(π d δ)| over differences d of random pairs is at most
-   1 − c₁ once ‖δ‖ ≥ c₀/b.
-3. **Matching.** If more than t phases lie outside every arc of length
-   2c₀/b, some perfect matching has at least ct such separated pairs.
-4. **Conclusion.** |F(θ)| ≤ e^{−ct} + e^{−cb}, which is the statement. The
-   leading-digit restrictions change the bound by a constant factor. The arcs then
-   follow from the ×b dynamics of the phases.
-
-**Helpfulness 2.**
-
-### C3. A local limit theorem for square and cube digits in a fixed base
-
-**Statement.**
-- Fix b ≥ b₀. For n with ℓ(n²) + ℓ(n³) = kb, let v(n) ∈ ℤᵇ count each digit
-  value across n² and n³.
-- Then v(n) satisfies a local limit theorem, as k → ∞, with the multinomial
-  covariance, on the lattice cut out by the digit-sum congruence. This holds
-  uniformly for ‖v − k·𝟙‖ = O(√k).
-- In particular, for each fixed b ≥ b₀ and every sufficiently large admissible
-  k, k-nice numbers (every digit exactly k times) exist. Their number is about
-  the band size times k^{−(b−1)/2}.
-
-**Why it matters.**
-- It would be the first existence theorem for the (2,3) family.
-- Proving it means controlling the joint distribution of every digit
-  frequency of a cube, the analytic counterpart of getting past the middle
-  third (in a fixed rather than a growing base).
-- This is [direction D3](../attack/directions/D3-existence-llt.md).
-
-**Known.**
-- Digit sums, one projection of v, are equidistributed for squares
-  (Mauduit–Rivat) and for polynomial values in large bases
-  (Drmota–Mauduit–Rivat).
-- The local distribution of the digit sum of P(n) for deg P ≥ 3 is open (DMR
-  Problem 2).
-- The base-10 k-nice sequence ([A364024](https://oeis.org/A364024)) and the
-  repository's twice- and thrice-nice counts match the model.
-
-**Difficulty 4. Helpfulness 3.**
-
-### C4. Large deviations of digit diversity in a growing base
-
-**Statement.**
-- For n ∈ I_b, let D(n) be the number of distinct digit values among n² and
-  n³.
-- Let J(θ) be the large-deviation rate for the number of occupied boxes when
-  b balls fall into b boxes. Typically D ≈ (1 − 1/e)b, and J(1) = 1.
-- Then for every fixed θ in (1 − 1/e, 1),
-  #{n ∈ I_b : D(n) ≥ θb} = |I_b|·e^{−(J(θ)+o(1))b} as admissible b → ∞.
-- θ = 1 is niceness. A version uniform as θ → 1 implies C0.
-
-**Milestones.**
-1. Some fixed θ₀ > 1 − 1/e is attained in every large base. Structured roots
-   should reach about θ = 0.67: the rational "sweet spot" makes the square
-   repeat-free ([p1-structure](../attack/p1-structure/REPORT.md)), and
-   Korobov-type bounds for orbits of b modulo q³ could control the cube.
-2. The 80% edge condition is attained in every large base: all of n² and the
-   top and bottom L digits of n³ are distinct.
-3. The full range.
-
-**Why it matters.**
-- Every route to C0 must handle events of probability e^{−cb} in a growing
-  base, and no theorem of that kind exists for polynomial values.
-- Milestone 1 would be the first. A version uniform up to θ = 1 contains C0.
-
-**Difficulty 4** (milestone 1 perhaps 3). **Helpfulness 3.**
-
-### C5. The middle-third wall is a theorem for certificate algorithms
-
-**Model.**
-- An algorithm examines candidate sets S = J ∩ (r + mℤ) ∩ I_b, where J is an
-  interval and m is any modulus, paying 1 per set.
-- For each set it learns the output positions whose digit is constant on S.
-- It may discard S when two such digits coincide, split S, or check its
-  members one by one at 1 each.
-- Prefix enumeration, suffix enumeration, the overlap join, colour coding and
-  lattice (arithmetic-progression) certificates all fit this model.
-
-**Statement.** Under the random-digit model, every certificate algorithm that
-checks every nice number of base b pays at least e^{(κ−o(1))b} per expected
-solution, with κ = (1 + ln 5)/5 ≈ 0.522. That is the 80% ceiling of
-[p1-algorithm](../attack/p1-algorithm/REPORT.md).
-
-**Why it matters.**
-- It turns the "middle-digit wall" from an observation into a theorem.
-- It tells anyone attempting C6 or C7 what cannot work: a successful
-  algorithm must use information that is not a constant digit on an
-  arithmetic progression.
-
-**Known.**
-- The 80% argument for prefix intervals and residue classes mod bʲ.
-- Heuristics showing lattice certificates cost at least one input digit per
-  certified digit ([middle-digits](../attack/middle-digits/REPORT.md),
-  [nov29-review](../attack/nov29-review/REPORT.md) §2c).
-- Colour coding approaches κ only as b → ∞.
-
-**Difficulty 3** (the work is the lower bound against general m).
-**Helpfulness 2.**
-
-### C6. Beating meet-in-the-middle
-
-**Statement.** There are ε > 0 and an algorithm that lists all nice numbers of
-base b in time b^{(1/2−ε)L+o(L)}.
-
-**Why this threshold.**
-- Every known exact method builds a list of prefixes or suffixes of at least
-  half the root's length, so it costs at least b^{L/2−o(L)}. That is about
-  10²⁰ at base 100 and 10²⁵ at base 120. Near base 120 this equals the 80%
-  ceiling.
-- With ε ≈ 0.15, every base through ~125 could be searched in weeks at the
-  public search's late-2026 throughput (our estimate: 10¹⁷–10¹⁸ checks a day).
-  The model gives those bases a 98% chance of holding a nice number.
-- So a positive answer would very likely produce a second nice number.
-
-**Expected answer.**
-- Probably no: the middle third behaves like a pseudorandom function of the
+**Status.**
+- Open. The cube's middle third behaves like a pseudorandom function of the
   root's two halves.
-- A proof of impossibility in a broad model would be the algorithmic
-  counterpart of C5.
+- A heuristic running-time analysis does not count.
 
-**Difficulty 5. Helpfulness 5.**
+### 3. The middle of the cube uses the leftover alphabet
 
-### C7. A middle-third-aware join
+**Statement.** For every sufficiently large b ∈ ℬ, at least e^{−0.85b}·|A_b|
+roots satisfy both:
+- the b − L output digits outside the middle third are distinct;
+- every middle-third digit is one of the L labels absent from that exterior
+  (repeats inside the middle are allowed).
+
+**Why it matters.**
+- Such a root is nice except for repeats inside the middle third, which is
+  exactly where every search method is stuck.
+- Independent random digits give probability b!·L^L/(L!·bᵇ) = e^{−0.8b+o(b)}.
+
+**Status.** Open. It is an exponential-scale existence statement, so by the
+H4 constraint above it cannot follow from low-order statistics.
+
+### 4. A subquadratic join through the middle of the cube
 
 **Statement.**
-- Inside an overlap-join bucket, the top entries A and bottom entries C share
-  the overlap digits of n.
-- The pairs (A, C) whose root n(A, C) has a middle third completing the
-  certified digits to a permutation can be listed in time
-  Õ(|A| + |C| + output).
-- Equivalently, the problem is a **polynomial-window join**. The map
-  (A, C) ↦ (middle third of n³) has degree 3 in (A, C), with carries. The
-  task is to list the pairs that land in a target set of many windows,
-  faster than handling one window at a time.
+- Set s = ⌊L/2⌋ and B = bˢ, and write n = xB + y with 0 ≤ y < B.
+- The input is lists of at most M distinct prefixes x and M distinct
+  suffixes y.
+- A pair passes when three things hold:
+  - n ∈ A_b;
+  - the digits forced by the ends are collectively distinct. These are the
+    bottom s digits of each power, determined by y, and the common leading
+    digits of the endpoint powers of x's interval, capped at s;
+  - those forced digits are also distinct from the s cube digits starting at
+    position L.
+- **Conjecture:** for some δ > 0, an exact algorithm lists all Z passing pairs
+  in O(poly(b)·(M^{2−δ} + Z)) bit operations, including preprocessing.
 
 **Why it matters.**
-- The join would certify every digit, so the cost falls to the list sizes,
-  about b^{L/2}.
-- That is about 10²⁰ checks for base 100, roughly a year at the public
-  network's throughput. It would bring the 13% of model probability in bases
-  62–100 within reach.
-- It does not reach base 120; that needs C6.
+- No current method shares work across middle-digit windows, and any δ > 0
+  would show it is possible.
+- With M ≈ b^{L/2} (about 10²⁵ at base 120), δ ≳ 0.35 is needed to beat the
+  current overlap join (about 10^{41.6} operations for that base).
+- δ near 1 reaches the meet-in-the-middle line, where bases up to about 100
+  become searchable.
 
-**Known.**
-- For one target window, output-sensitive algorithms exist: Elkies (2000),
-  Stehlé–Lefèvre–Zimmermann (2005), Brisebarre–Hanrot (2026).
-- [nov29-review](../attack/nov29-review/REPORT.md) §2c inverts the rotation
-  part of a middle window inside a batch, at a cost of one input digit per
-  digit.
-- No method shares work across the ~b^w·p_w acceptable windows; the
-  [literature survey](../attack/literature/REPORT.md) §4 found none.
+**Status.**
+- Open.
+- For L = 2s, the middle block is (3x²y + ⌊3xy²/B + y³/B²⌋) mod B.
+- Orthogonal-vector speedups do not apply, because the middle digits are not
+  a coordinatewise test on x and y.
 
-**Difficulty 5. Helpfulness 4.**
+### 5. k-nice numbers in a fixed base
 
-### C8. Roots with few distinct digits
-
-**Statement.** For every r ≥ 2, the only nice number whose root uses at most
-r distinct digit values in its own base is 69 in base 10. No repdigit (r = 1)
-is nice.
-
-**Known.**
-- r = 1 is proved in every base
-  ([repdigit-all-bases](../research/repdigit-all-bases.md)).
-- r = 2 is verified exhaustively for b ≤ 128
-  ([two-digit-roots](../research/two-digit-roots.md)).
+**Statement.** For each fixed base b ≥ b₀ there are k-nice numbers, where n²
+and n³ together use every digit exactly k times. They exist for every
+sufficiently large k whose length and digit-sum conditions are satisfiable.
 
 **Why it matters.**
-- For r < e⁵ ≈ 148 the model's expected count per base, about
-  bʳ·r^{b/5}·e^{−b}, tends to zero, so a proof is structural, not
-  statistical.
-- It would test whether the carry-period methods of the repdigit proof
-  extend.
-- It removes a negligible slice of candidates.
+- It would be the first existence theorem for the square-and-cube family.
+- Its natural route, a local limit theorem for the digit-count vector of
+  (n², n³), means controlling every digit frequency of a cube, including the
+  middle third.
 
-**Difficulty 2** for r = 2 (carry periods plus finite closure), 4 for general
-r. **Helpfulness 1.**
+**Status.**
+- Open. No construction is known.
+- The base-10 sequence [A364024](https://oeis.org/A364024) is computed by
+  search.
+- The one-dimensional analogue for cubes is itself open: the local
+  distribution of digit sums of P(n) for deg P ≥ 3 (Drmota–Mauduit–Rivat,
+  Problem 2).
 
-### C9. Pandigital squares and cubes exist in every admissible large base
+### 6. Atypically diverse roots
 
-**Statement.** For all sufficiently large b:
-- **(a) Wu's Conjecture 1** ([arXiv:2403.20304](https://arxiv.org/abs/2403.20304)):
-  a strictly pandigital square exists iff b is even or v₂(b−1) is odd.
-- **(b) The cube analogue** (derived here; not in Wu's paper): a strictly
-  pandigital cube exists iff b is even or v₂(b−1) ≡ 1 (mod 3).
-- **(c)** A (1,2)-nice number (n and n² together pandigital) exists whenever
-  b ≢ 1 (mod 3) and b ≢ 3 (mod 4).
+**Statement.**
+- There is a fixed θ > 1 − 1/e ≈ 0.632 such that, for every sufficiently large
+  admissible b, some n ∈ I_b uses at least θb distinct digit values across n²
+  and n³.
+- **Stronger, constructive form:** for b ∈ ℬ, a deterministic algorithm
+  running in poly(b) bit operations outputs such an n with θ = 3/4.
+
+**Why it matters.** It would be the first rigorous exponentially rare digit
+event for squares and cubes in a growing base.
+
+**Status.**
+- The baseline is now a theorem
+  ([typical coverage](../attack/h4-typical-coverage/REPORT.md)). For a uniform
+  root, the share of labels occurring exactly j times tends in probability to
+  e^{−1}/j!, so typical coverage is exactly 1 − 1/e.
+- The statement therefore asks for roots beating that by a fixed margin.
+- Rational "sweet-spot" roots should reach about 0.67b. Proving it needs
+  digit equidistribution along orbits of b modulo q³ that standard
+  exponential-sum bounds do not obviously supply.
+
+### 7. Pandigital splits have no Fourier structure beyond the digit sum
+
+**Statement.**
+- For s + c = b, let 𝒫 be the pairs (X, Y) with ℓ(X) = s and ℓ(Y) = c whose
+  digits together are 0, …, b−1 once. These are the possible (n², n³) words.
+- Let F(θ) = |𝒫|⁻¹ Σ e(θ₁X + θ₂Y), the sum taken over 𝒫.
+- **Conjecture:** there are absolute constants c₀, C > 0 such that
+  |F(θ)| ≥ e^{−δb} implies that all but Cδb of the phases θ₁bᵖ (p < s) and
+  θ₂b^q (q < c) lie in one arc of length c₀/b.
+- Consequence: (X mod M, Y mod M) is equidistributed on the coset the digit
+  sum allows, for every M coprime to b up to e^{c₁b}.
 
 **Why it matters.**
-- These are the simplest growing-base pandigital existence problems. A method
-  that proves C0 should settle them first; the literature survey calls (a)
-  the gate to any existence proof.
-- (b) also exercises the cube's middle third.
+- It would prove that no congruence or Fourier argument with modulus up to
+  exponential size can show 69 is unique. The existing results reach only
+  M ≤ b² and M = b+1 ([H3](../attack/h3-covering/REPORT.md)).
+- It supplies the pandigital half of any circle-method attack on existence.
 
-**Known.**
-- (a) is open. Exact counts in [A258103](https://oeis.org/A258103) run
-  through base 19 and match the model within ~6%; the smallest examples by
-  base are [A340501](https://oeis.org/A340501).
-- (b): this session finds pandigital cubes in every cube-admissible base from
-  16 to 24, none below 16, and none in the excluded bases 5, 9, 13 and 21. The
-  condition is proved necessary above.
-- (c): D1 counts 1,930 hits in bases 6–30, at 0.99 of the model.
+**Status and proof sketch.**
+- At b = 10, over all 2,903,040 splits, |F| = 1 exactly on the digit-sum
+  characters (j/9, j/9), is ≤ 0.0035 at 300 random points, and stays ≤ 0.11
+  on b-adic frequencies ([script](first-pass/pandigital_fourier.py)).
+- **Swap averaging.** Fix a perfect matching of positions. Averaging over the
+  2^{b/2} swaps it generates gives exactly
+  |F| ≤ 𝔼_σ ∏ |cos(π(σ(q)−σ(p))(w_p − w_q))|, the product over matched pairs.
+- **Pair-by-pair bound.** Revealing the value pairs one at a time leaves a
+  uniformly random set of unused values. So each pair whose phases differ by
+  at least c₀/b costs a constant factor.
+- **Matching.** Spread-out phases admit many such pairs.
+- The sketch is not yet checked in detail.
 
-**Difficulty 5. Helpfulness 3.**
+### 8. The last two labels for (n, n²)
 
-### C10. An output-sensitive clash-free join
+**Statement.**
+- Define Q_j^{(1,2)} as above, but for the output pair (n, n²), with that
+  pair's length condition and the digit-sum condition on n + n².
+- **Conjecture:** for each b in {24, 26, 30}, Q₁^{(1,2)} > 0 and
+  1/2 ≤ m(m−1)·Q₀^{(1,2)} / (4·Q₁^{(1,2)}) ≤ 2.
+- The exact hits are Q₀ = 60, 91 and 866
+  ([D1](../attack/d1-quasi-nice/REPORT.md)). The fair-label predictions for Q₁
+  are 1,980, 3,549 and 45,465.
 
-**Statement.** Given two families of random subsets of {0, …, b−1}, each of
-size 0.1b to 0.3b (the certified digit sets of the overlap join's top and
-bottom entries in one bucket), all disjoint pairs can be listed in time
-(|𝒜| + |𝒞| + output)·b^{O(1)}.
+**Why it matters.** It calibrates, in a setting with known solutions, the
+factor m(m−1) that item 1 relies on.
 
-**Why it matters, and the cap.**
-- [nov29-review](../attack/nov29-review/REPORT.md) §2d shows that even a
-  perfect clash-free join gains only 2–5 orders of magnitude at bases 57–118,
-  because the list sizes then bind.
-- A practical bitmap version gains 3–10 times. Either is worth one to five
-  bases at the frontier.
+**Status.**
+- The smaller controls give (Q₀, Q₁) = (0, 9), (0, 9), (9, 127) and (10, 164)
+  in bases 12, 14, 18 and 20. The ratios at 18 and 20 are 1.28 and 1.37.
+- Base 24 is being counted exhaustively (7.6×10⁹ sieve-passing roots).
 
-**Known.**
-- This is an orthogonal-vectors instance in dimension about c·log n. No
-  output-sensitive algorithm is known, even for random inputs.
-- Colour coding and bit-parallel inverted indices give constant factors.
+### 9. Pandigital cube counts
 
-**Difficulty 3. Helpfulness 1.**
+**Statement.**
+- Let P₃(b) be the number of n for which n³ has exactly b digits, each of
+  0, …, b−1 once.
+- Let E₃(b) = N(b)·(b−1)·b!/bᵇ·β(b). Here N(b) counts the n with ℓ(n³) = b and
+  n³ ≡ b(b−1)/2 (mod b−1). β(b) is the share of residues t mod b³ whose cube
+  t³ mod b³ has three distinct digits, divided by (1−1/b)(1−2/b).
+- **Conjecture:** P₃(27) + P₃(28) + P₃(30) lies between 0.9 and 1.1 times
+  E₃(27) + E₃(28) + E₃(30) = 112.0 + 1,728.8 + 497.3 = 2,338.1.
 
-## How the pieces fit
+**Why it matters.**
+- These are the simplest exact distinct-digit events that involve every digit
+  of a cube, including the middle third.
+- The random-digit model has been tested at exact hits only for squares, and
+  only with repeated digits for cubes.
 
-- **Existence route.**
-  - C4's uniform version is C0 itself. A circle-method proof would need C2
-    for the pandigital side and equidistribution of (n², n³) at exponential
-    precision for the polynomial side.
-  - C3 and C9 are the natural proving grounds; C4's first milestone is the
-    first rung.
-- **Search route.**
-  - C5 says certificate methods stop at e^{0.522b}.
-  - C7 would reach the meet-in-the-middle line (base ~100, 13% of the model's
-    probability).
-  - Base ~120–125 needs C6.
-  - C10 is the only incremental lever left inside the overlap join.
-- **Nonexistence route.**
-  - C2 closes congruence and Fourier obstructions for moduli up to
-    exponential size.
-  - C1 and C3 are where a hidden obstruction would first show.
-  - A C1 shortfall that returned in bases 27–30 would make structure in
-    cube digits worth a direct look; base 26 did not show one.
+**Status.**
+- Pandigital cubes are possible exactly when b is even or v₂(b−1) ≡ 1
+  (mod 3), so base 29 is excluded. For odd b, the digit sum forces 2-adic
+  valuation v₂(b−1) − 1 on n³, which must be a multiple of 3; odd primes
+  impose nothing.
+- Exhaustive counts are in [Data](#data):
+  - Bases 10–24 come in 27% low (76 against 104.8), while one- and
+    two-repeat near misses match the model.
+  - Base 26 gives 369 against 384.3.
+- Settling the statement needs integer arithmetic beyond 128 bits and a few
+  days of computation.
 
-## First-pass data from this session
+### 10. Exact balance between the two alphabet halves
 
-**Pandigital cubes.**
-- Exhaustive search over every n with ℓ(n³) = b in the cube-admissible
-  residue classes ([code](first-pass/pandigital_cubes.c)).
-- All witnesses below were re-verified in Python.
-- Expectations use the edge-refined model
-  ([cube_model_edges.py](first-pass/cube_model_edges.py)).
+**Statement.** For all sufficiently large b ∈ ℬ, at least c·|A_b|/√b roots
+have exactly b/2 output digits below b/2, for an absolute c > 0.
+
+**Why it matters.**
+- It would be the first local (exact-value) result for a digit statistic of
+  squares and cubes in a growing base.
+- It is the first step of the descent argument in item 1.
+
+**Status.**
+- Open. For b = 2ᵏ it counts the zero high bits of the k-bit blocks of n²
+  and n³.
+- Those blocks include the cube's middle third, so a proof needs a local
+  limit theorem for cube digits. Its fixed-base analogue is the open
+  Drmota–Mauduit–Rivat problem cited in item 5.
+
+### 11. Collision-free endings of the two powers
+
+**Statement.**
+- Take a prime p ≡ 13 (mod 20) and set k = ⌊p/5⌋.
+- Draw r uniformly modulo pᵏ with r ≡ 2 (mod p). Let P_p be the probability
+  that the bottom k digits of r² and of r³ (zeros included) are 2k distinct
+  values.
+- **Conjecture:** P_p = (p−2)_{2k−2}/p^{2k−2}·exp(o(p)), where (x)_t is the
+  falling factorial.
+
+**Why it matters.**
+- It would show that the trailing digits used by every search behave like
+  random digits to first exponential order.
+- That would fix the size of the bottom lists in the search cost models.
+
+**Status.**
+- Each power alone has uniform digits, because r ↦ r² and r ↦ r³ are
+  bijections on the class r ≡ 2 (mod p). So everything rests on the joint
+  law.
+- Appending a root digit t gives new digits x = a + 4t and y = c + 12t, so
+  y ≡ 3x + κ (mod p), with κ set by the lower digits.
+- The union bound gives at least p − 4d − 1 continuations after d levels. The
+  sharp exponent depends on the overlap #{u ∈ U : 3u + κ ∈ U} for the set U of
+  digits used so far.
+
+### 12. Roots made of two constant runs
+
+**Statement.**
+- Suppose the base-b expansion of n is u ≥ 1 copies of a followed by v ≥ 1
+  copies of c, with a ≠ c and a ≠ 0.
+- **Conjecture:** the only nice root of this form is 69 in base 10.
+
+**Why it matters.**
+- A proof eliminates an infinite family that contains 69.
+- A counterexample would be a second nice number.
+
+**Status.**
+- Starting identity: (b−1)n = a·b^{u+v} + (c−a)·bᵛ − c.
+- Single-digit roots (repdigits) are excluded in every base
+  ([proof](../research/repdigit-all-bases.md)). Every root with exactly two
+  distinct digits, in any arrangement, is checked through base 128
+  ([search](../research/two-digit-roots.md)).
+- Long runs should yield to the repdigit carry-period method; short runs are
+  the real work.
+
+## Data
+
+**Pandigital cubes (item 9).**
+- Exhaustive counts over every n with ℓ(n³) = b in the admissible residue
+  classes ([counter](first-pass/pandigital_cubes.c)).
+- Witnesses were re-verified with exact integers, and an independent Python
+  count agrees at bases 16 and 17.
+- The prediction column uses the edge-refined model
+  ([cube_model_edges.py](first-pass/cube_model_edges.py)), which also
+  includes a sampled leading-digit factor of about 0.997.
 
 | b | Predicted | Exact hits | 1 repeat | 2 repeats |
 |---:|---:|---:|---:|---:|
@@ -525,37 +347,29 @@ bottom entries in one bucket), all disjoint pairs can be listed in time
 | 22 | 14.18 | 12 | 18 | 8,734 |
 | 23 | 21.10 | 20 | 16 | 14,729 |
 | 24 | 30.79 | 18 | 27 | 25,092 |
-| **10–24** | **104.8** | **76** | | |
 | 26 | 382.0 | 369 | | |
 | **10–26** | **486.8** | **445** | | |
 
-Example: in base 16, 2457690³ has digits 12, 14, 0, 4, 2, 11, 3, 5, 6, 7, 9,
-13, 1, 15, 10, 8.
-
-**Near misses.** With a digit sum that is still correct, a cube with one
-repeated digit must repeat 0 or b−1 and miss the other. So the model predicts
-as many one-repeat near misses as exact hits.
-- Crude-model ratios (observed ÷ predicted, bases 14–24, before the common
-  ≈0.95 bottom-digit factor): exact 0.70, one repeat 0.90, two repeats 0.95
-  ([cube_model_nearmiss.py](first-pass/cube_model_nearmiss.py)).
-- After the common factor: 0.73, 0.94 and 1.00.
-- The bottom-digit factor is stable from b³ to b⁵
+**Notes on the model.**
+- **Near misses.** With a correct digit sum, a cube with one repeated digit
+  must repeat 0 or b−1 and miss the other. So the model predicts as many
+  one-repeat near misses as exact hits.
+- **Crude-model ratios** in bases 14–24 (observed ÷ predicted) are 0.70 for
+  exact hits, 0.90 for one repeat and 0.95 for two repeats
+  ([cube_model_nearmiss.py](first-pass/cube_model_nearmiss.py)). After the
+  common bottom-digit factor of about 0.95, they become 0.73, 0.94 and 1.00.
+- **Bottom-digit factor.** It is stable from b³ to b⁵
   ([cube_bottom_digits.py](first-pass/cube_bottom_digits.py)).
-
-**Pandigital Fourier check.** The b = 10 numbers in C2 come from
-[pandigital_fourier.py](first-pass/pandigital_fourier.py).
+- **(b−1)-adic and (b+1)-adic structure.** Corrections for the structure of
+  permutations stay within 0.98–1.01
+  ([cube_model_adic.py](first-pass/cube_model_adic.py)).
 
 ## Files
 
-- `README.md`: this document.
 - `first-pass/pandigital_cubes.c`: exhaustive counter of pandigital cubes and
-  their near misses (`clang -O3 -o pc pandigital_cubes.c -lpthread -lm`, then
-  `./pc B THREADS`; B ≤ 26).
-- `first-pass/cube_model_edges.py`: edge-refined model for exact hits.
-- `first-pass/cube_model_nearmiss.py`: exact combinatorial model for hits and
-  for one- and two-repeat near misses.
-- `first-pass/cube_bottom_digits.py`: distinctness factors for the last 2–5
-  digits of cubes.
-- `first-pass/cube_model_adic.py`: Monte Carlo correction factors for the
-  (b−1)-adic and (b+1)-adic structure of permutations.
-- `first-pass/pandigital_fourier.py`: the C2 check at b = 10.
+  their near misses. Build with `clang -O3 -o pc pandigital_cubes.c -lpthread
+  -lm`, then run `./pc B THREADS` with B ≤ 26.
+- `first-pass/cube_model_edges.py`, `cube_model_nearmiss.py`,
+  `cube_bottom_digits.py`, `cube_model_adic.py`: the model computations behind
+  item 9.
+- `first-pass/pandigital_fourier.py`: the b = 10 check for item 7.
