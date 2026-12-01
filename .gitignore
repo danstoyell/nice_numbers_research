@@ -28,3 +28,6 @@ attack/d7-audit/bin/
 
 # Local clone of the public client (upstream: github.com/wasabipesto/nice, commit fe1b0b8)
 attack/d5-client-join/nice-client/
+
+# Lean build output
+.lake/

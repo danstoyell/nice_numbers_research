@@ -360,7 +360,10 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 ## Where to go next
 
 The niceness conjectures, twelve open problems each precisely stated and
-ordered by importance, are in [conjectures/](conjectures/README.md). The most important would settle the
+ordered by importance, are in [conjectures/](conjectures/README.md). All twelve
+are also stated in Lean 4 with Mathlib, with soundness lemmas for the
+definitions and checks against known values
+([conjectures/lean](conjectures/lean/README.md)). The most important would settle the
 question (completing near misses, or a search beating meet-in-the-middle);
 the cheapest are finite calibrations, such as counts of pandigital cubes and
 of near misses for (n, n²).

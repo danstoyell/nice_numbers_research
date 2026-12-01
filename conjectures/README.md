@@ -240,7 +240,7 @@ factor m(m−1) that item 1 relies on.
   n³ ≡ b(b−1)/2 (mod b−1). β(b) is the share of residues t mod b³ whose cube
   t³ mod b³ has three distinct digits, divided by (1−1/b)(1−2/b).
 - **Conjecture:** P₃(27) + P₃(28) + P₃(30) lies between 0.9 and 1.1 times
-  E₃(27) + E₃(28) + E₃(30) = 112.0 + 1,728.8 + 497.3 = 2,338.1.
+  E₃(27) + E₃(28) + E₃(30) = 112.03 + 1,728.83 + 497.29 = 2,338.16.
 
 **Why it matters.**
 - These are the simplest exact distinct-digit events that involve every digit
@@ -376,3 +376,5 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   item 9.
 - `first-pass/pandigital_fourier.py`: the b = 10 check for item 7.
 - `conjectures.tex`, `conjectures.pdf`: the same twelve conjectures as a LaTeX writeup.
+- `lean/`: all twelve stated in Lean 4 with Mathlib, with review notes
+  ([lean/README.md](lean/README.md)).
