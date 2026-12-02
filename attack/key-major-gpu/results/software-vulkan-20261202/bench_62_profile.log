@@ -1,0 +1,10 @@
+b=62 [3226266762397899821056, 12769214149485414002625] L=13 t=9 k=9 j=4 f0=4 o=5 QD=4 keys 916132832 roots [0, 60]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 525555 bottom prefixes 8778101 (host setup 2.60s)
+warm-up group: 62 keys 27.75s
+group 1: klow 7917084 keys 62 28.408s -> 2.273e13 numbers/s
+group 2: klow 4599806 keys 62 27.542s -> 2.345e13 numbers/s
+per key: numbers 1.042e13 tops 89350 bottoms 909226 pairs 2.664e9 AND survivors 5.514e6 candidates 4131.8
+hits: []
+profile (ms per key, each stage synced): parents 0.825 tops 8.862 leaves 8.820 join 432.223 check 0.469
+RESULT b62 (9,9,4) 124 keys 55.95s -> 2.3086e13 numbers/s (451.21 ms/key) on llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)

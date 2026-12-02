@@ -114,6 +114,15 @@ The September picture below is otherwise unchanged.
     - The two candidate lists' digit sets are measured to be as unrelated as
       random draws, so disjoint pairs cannot be found without testing them.
     - Certifying the cube's middle third is already ruled out.
+- **The GPU version of the new search is built and checked, but not yet
+  timed on a GPU.** ([code](attack/key-major-gpu/README.md))
+  - It is written for the same GPU framework as the public client, so it
+    runs on Macs, AMD and NVIDIA cards.
+  - On a software stand-in for a GPU, it finds exactly what brute force
+    finds on small bases, and exactly what a slow reference finds on
+    base-62 keys.
+  - Its speed has to be measured on a real GPU. The public client checks
+    about 8×10¹³ numbers a second at base 62 on an Apple M4.
 
 ## Where things stand
 

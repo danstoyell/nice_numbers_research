@@ -1,0 +1,29 @@
+[package]
+name = "key_major_gpu"
+version = "0.1.0"
+edition = "2024"
+description = "Key-major overlap join for the nice-number search on the GPU (CubeCL 0.10: Metal, Vulkan, CUDA, HIP)"
+
+[dependencies]
+# The public client wasabipesto/nice at 4c4432f (v3.4.9-dev), unmodified: used for the
+# side-by-side benchmark of its own GPU path and for its exact niceness check.
+nice_common = { git = "https://github.com/wasabipesto/nice", rev = "4c4432f", features = ["cubecl"] }
+# Pinned exactly like the client (CubeCL is pre-1.0).
+cubecl = { version = "=0.10.0", features = ["wgpu"] }
+cubecl-common = "0.10"
+anyhow = "1.0"
+
+[features]
+default = []
+cubecl-cuda = ["nice_common/cubecl-cuda", "cubecl/cuda"]
+cubecl-metal = ["nice_common/cubecl-metal", "cubecl/metal"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.dev]
+opt-level = 1
+
+[workspace]
