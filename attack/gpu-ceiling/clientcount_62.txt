@@ -1,0 +1,7 @@
+$ clientcount 62 8436366762397899821056 100000000000000000 14 3 6 1
+  (production field 207116211, the RX 9070 XT's submission of 2026-12-02; client 4c4432f; 3 of 14 slices, 6 partitions each)
+base 62 L 13 jp JoinParams { t: 10, k: 6, p: 2 } f0 3 o 3 k2 8 roots [0, 60] bpre(all) 176671
+slice 2: fc digits 6 bpre kept 97423 of 176671, tops/partition 749257 (candidates 2309069)
+slice 5: fc digits 6 bpre kept 88585 of 176671, tops/partition 707740 (candidates 2181389)
+slice 8: fc digits 6 bpre kept 88585 of 176671, tops/partition 675899 (candidates 2082499)
+per number: tops 3.826e-7 bottom entries 6.167e-7 pairs 2.323e-4 AND survivors 9.760e-6   (15.5s)

@@ -30,13 +30,15 @@
   - The public search is all GPUs. In November every sampled nice-only submission came from a GPU, and CPU-only
     detailed mode covered about a millionth as much range.
   - One of those GPUs, an RX 9070 XT, does about 2.2×10¹⁵ numbers per second, as much as 19 threads of this search.
-  - The 15–24× is mostly a measure of how much weaker the client's CPU path is than its GPU kernel. That kernel
-    already has a bit-sliced AND, fused survivor filtering and on-device certificates.
-  - Ported to the GPU, these ideas would probably gain 1–2×, not 15–24×. That is reasoning, not a measurement.
+  - **Corrected December 2:** this bullet first said a GPU port would gain 1–2×. Counting the client's GPU work on
+    a production field showed that estimate was too low. Its shape, fixed by contiguous fields, does as many pair
+    tests per number as this search, but 18× more survivors and 1,600× more full checks. A port plausibly gains
+    3–15×, which is still an estimate. No overlap join can exceed about 55× the client on that GPU
+    ([GPU ceiling](../gpu-ceiling/REPORT.md)).
 - **Scale of the win, if it did carry over.** By this repository's rule of thumb, cost grows about 0.4 orders of
   magnitude per base ([PROGRESS.md](../../PROGRESS.md#search-improvements)). By that rule:
   - 15–24× would be worth about three bases;
-  - the likely 1–2× on GPUs is worth under one.
+  - a 3–15× GPU port would be worth one to three.
 
   Neither turns the search into a proof. Only a second nice number or a proof that 69 is alone counts.
 
@@ -362,3 +364,13 @@ already has most of what made this search faster than the client's CPU path:
 
 Overall I would expect 1–2× from porting these ideas to the GPU kernel, and 2–3× at best if its time goes mostly
 to the AND and it has shared memory to spare. Profiling the GPU kernel would settle it; I have no GPU here.
+
+**Correction, later on December 2.** The estimate above was too low, because the whole-base split is not minor.
+- I counted the client's GPU work on a production base-62 field with its own code
+  ([GPU ceiling §1](../gpu-ceiling/REPORT.md#1-what-the-gpu-client-does-per-number-at-base-62)).
+- Its shape, (10, 6, 2), does 0.9× this search's pair tests per number. But it does 18× more survivors, 1,600× more
+  full checks, 7× more bottom entries and 29× more top candidates.
+- Its pair tests run at only 3–6% of shared-memory peak, so most of its GPU time is that other work.
+- A port therefore plausibly gains 3–15×. It needs work units that are digit slices of a whole base rather than
+  contiguous fields.
+- Pair tests cap any overlap join at about 55× the client on an RX 9070 XT.

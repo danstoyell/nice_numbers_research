@@ -1,0 +1,14 @@
+optimistic: 2.4e13 B/s LDS, 1 B/pair; 2.4e13 ops/s; top 100, bottom 20, survivor 50 ops
+  (10,10) 7.54e-18 s/number: pairs 3.0e-18 tops 2.2e-18 bottoms 2.3e-18 survivors 4.0e-20 -> 60x the client
+  (10,9) 8.32e-18 s/number: pairs 5.8e-18 tops 2.2e-18 bottoms 7.3e-20 survivors 2.3e-19 -> 55x the client
+  (9,10) 8.34e-18 s/number: pairs 5.7e-18 tops 6.0e-20 bottoms 2.3e-18 survivors 2.6e-19 -> 55x the client
+  (8,10) 1.17e-17 s/number: pairs 8.4e-18 tops 1.5e-21 bottoms 2.2e-18 survivors 1.1e-18 -> 39x the client
+  (9,9) 1.28e-17 s/number: pairs 1.1e-17 tops 6.2e-20 bottoms 7.3e-20 survivors 1.2e-18 -> 36x the client
+  (10,8) 1.38e-17 s/number: pairs 1.1e-17 tops 2.2e-18 bottoms 2.1e-21 survivors 1.1e-18 -> 33x the client
+realistic: 1.2e13 B/s LDS, 1.375 B/pair; 1.2e13 ops/s; top 300, bottom 30, survivor 100 ops
+  (9,10) 2.40e-17 s/number: pairs 1.6e-17 tops 3.6e-19 bottoms 6.9e-18 survivors 1.0e-18 -> 19x the client
+  (10,10) 2.86e-17 s/number: pairs 8.2e-18 tops 1.3e-17 bottoms 6.8e-18 survivors 1.6e-19 -> 16x the client
+  (10,9) 3.04e-17 s/number: pairs 1.6e-17 tops 1.3e-17 bottoms 2.2e-19 survivors 9.3e-19 -> 15x the client
+  (8,10) 3.41e-17 s/number: pairs 2.3e-17 tops 9.1e-21 bottoms 6.6e-18 survivors 4.3e-18 -> 13x the client
+  (9,9) 3.69e-17 s/number: pairs 3.2e-17 tops 3.7e-19 bottoms 2.2e-19 survivors 4.8e-18 -> 12x the client
+  (10,8) 4.64e-17 s/number: pairs 2.9e-17 tops 1.3e-17 bottoms 6.2e-21 survivors 4.2e-18 -> 10x the client

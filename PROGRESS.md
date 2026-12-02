@@ -93,11 +93,27 @@ The September picture below is otherwise unchanged.
     The CPU-only detailed mode covered about a millionth as much. The RX 9070 XT
     alone checks about 2.2×10¹⁵ numbers a second, as much as 19 threads of the
     new program. ([data](attack/key-major-join/fleet_share.log))
-  - The 15–24× mostly shows how much weaker the client's CPU path is than its
-    GPU kernel. That kernel already has a bit-sliced test and fused filtering.
-    Porting the new ideas to it would probably gain 1–2×, worth under one
-    base; this is an estimate from the kernel's source, not a measurement.
-    ([report §7](attack/key-major-join/REPORT.md#7-the-gpu-question))
+  - Porting it to the GPU client would plausibly gain 3–15×, worth one to
+    three bases. That is an estimate; there is no GPU here to measure it.
+    - The client's GPU path does as many pair tests per number as the new
+      program, but 18 times more survivors and 1,600 times more full checks.
+      The new program removes most of that extra work.
+    - It would need a server change: work units would become digit slices of
+      a whole base instead of contiguous fields.
+    - An earlier version of this note said 1–2×; counting the client's own
+      GPU work showed that was too low.
+    ([report](attack/gpu-ceiling/REPORT.md))
+- **No 100× speedup exists for the GPU search in its current design family.**
+  ([report](attack/gpu-ceiling/REPORT.md))
+  - The test of leading-digit against trailing-digit candidates sets a floor:
+    on an RX 9070 XT no version of the overlap join can be more than about 55
+    times faster than the client, even if all its other steps were free.
+  - Going further would need new mathematics, and each candidate is closed:
+    - The digit-sum class is provably the only congruence that niceness
+      imposes on the digits as a set.
+    - The two candidate lists' digit sets are measured to be as unrelated as
+      random draws, so disjoint pairs cannot be found without testing them.
+    - Certifying the cube's middle third is already ruled out.
 
 ## Where things stand
 
