@@ -22,9 +22,7 @@ different digits in bases 2 through 128 returned only 69 in base 10.
 - [PROGRESS.md](PROGRESS.md): a plain-English summary of results, search
   improvements and dead ends.
 - [conjectures/](conjectures/README.md): the niceness conjectures, twelve open
-  problems that break the question into pieces, in order of importance. Also at
-  [niceness.sidequests.space](https://niceness.sidequests.space/), with a page
-  per conjecture and a form for submitting solutions.
+  problems that break the question into pieces, in order of importance.
 - [critique/](critique/README.md): an independent review of the first phase,
   with the random-digit model and the odds.
 - [attack/](attack/README.md): a parallel test of five hypotheses plus a
