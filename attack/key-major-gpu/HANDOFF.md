@@ -12,7 +12,8 @@ how fast it is. Three things to establish, all on the same Mac:
 
 ## Steps
 
-You need Rust 1.85 or newer (`rustup update`), git, and about 3 GB of free memory.
+You need a recent Rust (it was built with 1.97; run `rustup update` first), git, and about 3 GB of
+free memory.
 
 ```sh
 git clone -b claude/key-major-join https://github.com/danstoyell/nice_numbers_research
