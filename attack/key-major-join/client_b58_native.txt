@@ -1,0 +1,17 @@
+field 56508: slices 1 parts/slice 3364 est 354.38s -> 2.822e12 n/s
+field 68082: slices 1 parts/slice 3364 est 1330.52s -> 7.516e11 n/s
+field 69934: slices 1 parts/slice 3364 est 1155.07s -> 8.657e11 n/s
+field 60858: slices 1 parts/slice 3364 est 809.17s -> 1.236e12 n/s
+field 27242: slices 1 parts/slice 3364 est 0.01s -> 7.714e16 n/s
+field 3891: slices 1 parts/slice 3364 est 0.01s -> 8.347e16 n/s
+field 90431: slices 1 parts/slice 3364 est 1279.22s -> 7.817e11 n/s
+field 44165: slices 1 parts/slice 3364 est 1352.65s -> 7.393e11 n/s
+field 46338: slices 1 parts/slice 3364 est 1439.28s -> 6.948e11 n/s
+field 43505: slices 1 parts/slice 3364 est 1418.37s -> 7.050e11 n/s
+field 63689: slices 1 parts/slice 3364 est 1362.75s -> 7.338e11 n/s
+field 73087: slices 1 parts/slice 3364 est 1450.29s -> 6.895e11 n/s
+field 18457: slices 1 parts/slice 3364 est 1596.26s -> 6.265e11 n/s
+field 82991: slices 1 parts/slice 3364 est 1276.76s -> 7.832e11 n/s
+field 33191: slices 1 parts/slice 3364 est 1608.54s -> 6.217e11 n/s
+field 34008: slices 1 parts/slice 3364 est 0.02s -> 5.604e16 n/s
+BASE 58 average over 16 fields: 9.7363e11 n/s (1 thread)

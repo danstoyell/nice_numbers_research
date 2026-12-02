@@ -1,6 +1,6 @@
 # Nice numbers: progress in plain English
 
-Updated November 29, 2026 (status); the analysis below dates from September 28.
+Updated December 2, 2026 (status); the analysis below dates from September 28.
 
 **We have not found a second nice number, and we have not proved that 69
 is the only one.** Nothing in this repository is a solution. What it does
@@ -59,6 +59,33 @@ no extra zeros added at the front.
   claims are in [attack/h4-typical-coverage](attack/h4-typical-coverage/REPORT.md).
 
 The September picture below is otherwise unchanged.
+
+## December 2 update
+
+- **A faster CPU search, but not the 100× that was asked for.** A new
+  program, the key-major join, checks the same numbers as the public client's
+  CPU path 24, 22 and 15.5 times faster per thread at bases 62, 60 and 58.
+  Both ran on the same machine.
+  ([report](attack/key-major-join/REPORT.md))
+  - It keeps the client's idea of matching leading-digit and trailing-digit
+    lists on shared digits. What changes is the matching itself: it compares
+    one trailing-digit candidate with 512 leading-digit candidates at once,
+    using lookup tables that fit in the processor's fastest cache. It also
+    picks the split of the digits for the whole base instead of per work unit.
+  - It is exact. Its survivors equal brute force on six ranges in bases 28–38,
+    and every fast shortcut matches slow reference code. It found no nice
+    number in the 1,268 keys (about 10¹⁶ numbers) it timed.
+  - 100× is out of reach for this design. At base 62 the number of
+    (leading, trailing) pairs it must test per candidate is fixed by how many
+    digits each side certifies. Even the table-based test of those pairs costs
+    more than a 100× budget allows.
+  - Changing how many digits each side certifies does not help. One more
+    certified digit halves the pairs but shrinks the other list below what the
+    512-wide test needs; measured, that ran 9 times slower. One fewer doubles
+    the pairs and ran at half the speed.
+  - By the rule of thumb below, 15–24× is worth about three bases. That holds
+    only if the GPU side, which does most of the public search, gains as much.
+    That is untested: the program is CPU-only and this machine has no GPU.
 
 ## Where things stand
 

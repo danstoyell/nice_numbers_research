@@ -1,0 +1,73 @@
+== brute force (survivor sets and prefilter counts), small bases
+avg |TLC| = 55
+b=28 L=6 s2=11 s3=17 t=5 k=4 f0=1 o=3 j=2 keys=21952 |bpre|=22 |TL|=64 roots=4 setup 0.00s
+range [52260824, 91068683] tops 539761 bottoms 169201 pairs 615863 survivors 31569 cross1 6081 prefilter 839 full 839 hits 0  0.142s
+brute: predicate 31569, join 31569, nice 0, mismatches 0 -> OK
+avg |TLC| = 495
+b=30 L=6 s2=12 s3=18 t=5 k=4 f0=1 o=3 j=2 keys=27000 |bpre|=22 |TL|=586 roots=2 setup 0.00s
+range [234613950, 728999999] tops 5869720 bottoms 227536 pairs 3411597 survivors 188230 cross1 38885 prefilter 5934 full 5934 hits 0  0.240s
+brute: predicate 188230, join 188230, nice 0, mismatches 0 -> OK
+avg |TLC| = 55
+b=32 L=7 s2=13 s3=19 t=6 k=5 f0=1 o=4 j=2 keys=1048576 |bpre|=27 |TL|=62 roots=2 setup 0.00s
+range [1073741824, 3408917791] tops 17245497 bottoms 5886638 pairs 6248458 survivors 102728 cross1 15807 prefilter 1729 full 1729 hits 0  2.948s
+brute: predicate 102728, join 102728, nice 0, mismatches 0 -> OK
+avg |TLC| = 74
+b=33 L=7 s2=13 s3=20 t=5 k=5 f0=2 o=3 j=2 keys=35937 |bpre|=813 |TL|=85 roots=5 setup 0.01s
+range [4142428587, 7418918132] tops 1335532 bottoms 7772682 pairs 45137384 survivors 1947880 cross1 406658 prefilter 64355 full 64355 hits 0  0.712s
+brute: predicate 1947880, join 1947880, nice 0, mismatches 0 -> OK
+avg |TLC| = 127
+b=34 L=7 s2=14 s3=20 t=5 k=5 f0=2 o=3 j=2 keys=39304 |bpre|=890 |TL|=151 roots=4 setup 0.00s
+range [9007680316, 16212852603] tops 2362979 bottoms 9662240 pairs 70405547 survivors 2694935 cross1 563887 prefilter 90351 full 90351 hits 0  0.707s
+brute: predicate 2694935, join 2694935, nice 0, mismatches 0 -> OK
+avg |TLC| = 13
+b=38 L=8 s2=15 s3=23 t=6 k=5 f0=2 o=3 j=3 keys=54872 |bpre|=1128 |TL|=16 roots=2 setup 0.00s
+range [384662376028, 386162374347] tops 288724 bottoms 19924273 pairs 5672366 survivors 170651 cross1 37602 prefilter 895 full 895 hits 0  0.202s
+brute: predicate 170651, join 170651, nice 0, mismatches 0 -> OK
+== top certificates, one at a time (2,000,000 random P each, plus the range edges)
+avg |TLC| = 428438
+b=62 L=13 s2=25 s3=37 t=9 k=9 f0=4 o=5 j=4 keys=916132832 |bpre|=8778101 |TL|=525556 roots=2 setup 1.59s
+certtest: 2000000 samples, 253310 pass, 0 differ -> OK (fastcert=1 vcert=1)
+avg |TLC| = 122012
+b=60 L=12 s2=24 s3=36 t=8 k=9 f0=4 o=5 j=3 keys=777600000 |bpre|=6572620 |TL|=143655 roots=2 setup 0.93s
+certtest: 2000000 samples, 368739 pass, 0 differ -> OK (fastcert=1 vcert=1)
+avg |TLC| = 460112
+b=58 L=12 s2=23 s3=35 t=8 k=8 f0=4 o=4 j=4 keys=11316496 |bpre|=6506900 |TL|=578264 roots=4 setup 1.29s
+certtest: 2000000 samples, 390278 pass, 0 differ -> OK (fastcert=1 vcert=1)
+avg |TLC| = 13
+b=38 L=8 s2=15 s3=23 t=6 k=5 f0=2 o=3 j=3 keys=54872 |bpre|=1128 |TL|=16 roots=2 setup 0.00s
+certtest: 2000000 samples, 556056 pass, 0 differ -> OK (fastcert=1 vcert=1)
+avg |TLC| = 127
+b=34 L=7 s2=14 s3=20 t=5 k=5 f0=2 o=3 j=2 keys=39304 |bpre|=890 |TL|=151 roots=4 setup 0.00s
+certtest: 2000000 samples, 757205 pass, 0 differ -> OK (fastcert=1 vcert=1)
+avg |TLC| = 55
+b=32 L=7 s2=13 s3=19 t=6 k=5 f0=1 o=4 j=2 keys=1048576 |bpre|=27 |TL|=62 roots=2 setup 0.00s
+certtest: 2000000 samples, 472111 pass, 0 differ -> OK (fastcert=1 vcert=1)
+== vectorized tops of whole keys vs the reference certificate
+avg |TLC| = 428438
+b=62 L=13 s2=25 s3=37 t=9 k=9 f0=4 o=5 j=4 keys=916132832 |bpre|=8778101 |TL|=525556 roots=2 setup 1.44s
+toptest: 200 keys, 17869982 tops, 0 differ -> OK (vtops=1)
+avg |TLC| = 122012
+b=60 L=12 s2=24 s3=36 t=8 k=9 f0=4 o=5 j=3 keys=777600000 |bpre|=6572620 |TL|=143655 roots=2 setup 0.92s
+toptest: 300 keys, 8874989 tops, 0 differ -> OK (vtops=1)
+avg |TLC| = 460112
+b=58 L=12 s2=23 s3=35 t=8 k=8 f0=4 o=4 j=4 keys=11316496 |bpre|=6506900 |TL|=578264 roots=4 setup 1.29s
+toptest: 300 keys, 42845049 tops, 0 differ -> OK (vtops=1)
+avg |TLC| = 460112
+b=58 L=12 s2=23 s3=35 t=9 k=8 f0=3 o=5 j=3 keys=656356768 |bpre|=142260 |TL|=578264 roots=4 setup 0.53s
+toptest: 100 keys, 8133580 tops, 0 differ -> OK (vtops=1)
+avg |TLC| = 13
+b=38 L=8 s2=15 s3=23 t=6 k=5 f0=2 o=3 j=3 keys=54872 |bpre|=1128 |TL|=16 roots=2 setup 0.00s
+toptest: 300 keys, 1574 tops, 0 differ -> OK (vtops=1)
+avg |TLC| = 55
+b=32 L=7 s2=13 s3=19 t=6 k=5 f0=1 o=4 j=2 keys=1048576 |bpre|=27 |TL|=62 roots=2 setup 0.00s
+toptest: 300 keys, 4912 tops, 0 differ -> OK (vtops=1)
+== exact niceness check vs a plain digit loop, and 69 in base 10
+avg |TLC| = 428438
+b=62 L=13 s2=25 s3=37 t=9 k=9 f0=4 o=5 j=4 keys=916132832 |bpre|=8778101 |TL|=525556 roots=2 setup 1.54s
+nicetest: 1000000 random n, 0 differ; base 10: is_nice(69)=1 is_nice(68)=0 -> OK
+avg |TLC| = 122012
+b=60 L=12 s2=24 s3=36 t=8 k=9 f0=4 o=5 j=3 keys=777600000 |bpre|=6572620 |TL|=143655 roots=2 setup 1.00s
+nicetest: 1000000 random n, 0 differ; base 10: is_nice(69)=1 is_nice(68)=0 -> OK
+avg |TLC| = 460112
+b=58 L=12 s2=23 s3=35 t=8 k=8 f0=4 o=4 j=4 keys=11316496 |bpre|=6506900 |TL|=578264 roots=4 setup 1.28s
+nicetest: 1000000 random n, 0 differ; base 10: is_nice(69)=1 is_nice(68)=0 -> OK

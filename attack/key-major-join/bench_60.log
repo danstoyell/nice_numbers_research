@@ -1,0 +1,21 @@
+avg |TLC| = 122012
+b=60 L=12 s2=24 s3=36 t=8 k=9 f0=4 o=5 j=3 keys=777600000 |bpre|=6572620 |TL|=143655 roots=2 setup 1.46s
+tsc per key: build 1.38 drain 11.9 stage2 10.9 (Mcyc); words/key 1.65e+06 entries/key 9.7e+05 stageA-pass/key 3.83e+05 [st2 5.61 nice 5.28 p1 0.0104 p2 3.92]
+per key: tops 0.00330 bottoms 0.00810 join 0.02181 | leafpar/b 0.00100 lastlevel/b 0.00148 -> 0.03570 s/key (1 thread)
+keys 72: tops/key 29651 bottoms/key 624027 pairs/key 6.27e+08 surv/key 1.82e+06 cross2/key 3.83e+05 pre/key 1.07e+04 hits 0 wall 6.51s
+numbers/key 2.084e+12 -> 5.838e+13 numbers/s per thread
+wall throughput (all threads, keys x numbers/key / wall, path builds included): 2.306e+13 numbers/s with 1 threads
+avg |TLC| = 122012
+b=60 L=12 s2=24 s3=36 t=8 k=9 f0=4 o=5 j=3 keys=777600000 |bpre|=6572620 |TL|=143655 roots=2 setup 1.50s
+tsc per key: build 1.29 drain 11.8 stage2 10.6 (Mcyc); words/key 1.65e+06 entries/key 9.69e+05 stageA-pass/key 3.83e+05 [st2 5.42 nice 5.15 p1 0.00973 p2 3.85]
+per key: tops 0.00333 bottoms 0.00773 join 0.02100 | leafpar/b 0.00090 lastlevel/b 0.00143 -> 0.03439 s/key (1 thread)
+keys 72: tops/key 29636 bottoms/key 623961 pairs/key 6.27e+08 surv/key 1.82e+06 cross2/key 3.83e+05 pre/key 1.06e+04 hits 0 wall 6.40s
+numbers/key 2.084e+12 -> 6.06e+13 numbers/s per thread
+wall throughput (all threads, keys x numbers/key / wall, path builds included): 2.345e+13 numbers/s with 1 threads
+avg |TLC| = 122012
+b=60 L=12 s2=24 s3=36 t=8 k=9 f0=4 o=5 j=3 keys=777600000 |bpre|=6572620 |TL|=143655 roots=2 setup 1.48s
+tsc per key: build 1.56 drain 12.8 stage2 11.5 (Mcyc); words/key 1.65e+06 entries/key 9.7e+05 stageA-pass/key 3.83e+05 [st2 6 nice 5.47 p1 0.0138 p2 4.25]
+per key: tops 0.00350 bottoms 0.00816 join 0.02412 | leafpar/b 0.00100 lastlevel/b 0.00145 -> 0.03823 s/key (1 thread)
+keys 72: tops/key 29646 bottoms/key 624314 pairs/key 6.27e+08 surv/key 1.82e+06 cross2/key 3.83e+05 pre/key 1.07e+04 hits 0 wall 6.65s
+numbers/key 2.084e+12 -> 5.451e+13 numbers/s per thread
+wall throughput (all threads, keys x numbers/key / wall, path builds included): 2.255e+13 numbers/s with 1 threads

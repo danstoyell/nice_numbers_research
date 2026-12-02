@@ -1,0 +1,17 @@
+avg |TLC| = 428438
+b=62 L=13 s2=25 s3=37 t=9 k=9 f0=4 o=5 j=4 keys=916132832 |bpre|=8778101 |TL|=525556 roots=2 setup 2.94s
+tsc per key: build 4.31 drain 34.6 stage2 16.4 (Mcyc); words/key 4.99e+06 entries/key 3.33e+06 stageA-pass/key 1.14e+06 [st2 13.9 nice 2.44 p1 0.0255 p2 11.1]
+per key: tops 0.00904 bottoms 0.01044 join 0.05830 | leafpar/b 0.00154 lastlevel/b 0.00198 -> 0.08129 s/key (1 thread)
+keys 124: tops/key 89360 bottoms/key 908141 pairs/key 2.66e+09 surv/key 5.51e+06 cross2/key 1.14e+06 pre/key 4.13e+03 hits 0 wall 11.55s
+numbers/key 1.042e+13 -> 1.281e+14 numbers/s per thread
+wall throughput (all threads, keys x numbers/key / wall, path builds included): 1.119e+14 numbers/s with 1 threads
+avg |TLC| = 428438
+b=62 L=13 s2=25 s3=37 t=9 k=9 f0=4 o=5 j=4 keys=916132832 |bpre|=8778101 |TL|=525556 roots=2 setup 1.65s
+tsc per key: build 4.82 drain 37.2 stage2 18 (Mcyc); words/key 4.99e+06 entries/key 3.33e+06 stageA-pass/key 1.14e+06 [st2 15.3 nice 2.64 p1 0.0304 p2 12.1]
+tsc per key: build 4.41 drain 35.2 stage2 16.9 (Mcyc); words/key 4.99e+06 entries/key 3.33e+06 stageA-pass/key 1.14e+06 [st2 14.3 nice 2.5 p1 0.027 p2 11.3]
+tsc per key: build 4.34 drain 34.5 stage2 16.4 (Mcyc); words/key 4.99e+06 entries/key 3.33e+06 stageA-pass/key 1.14e+06 [st2 13.9 nice 2.42 p1 0.027 p2 11.1]
+tsc per key: build 4.42 drain 35.8 stage2 16.8 (Mcyc); words/key 4.99e+06 entries/key 3.33e+06 stageA-pass/key 1.14e+06 [st2 14.3 nice 2.49 p1 0.0268 p2 11.7]
+per key: tops 0.00959 bottoms 0.01323 join 0.06145 | leafpar/b 0.00294 lastlevel/b 0.00252 -> 0.08974 s/key (1 thread)
+keys 496: tops/key 89326 bottoms/key 908276 pairs/key 2.66e+09 surv/key 5.51e+06 cross2/key 1.14e+06 pre/key 4.13e+03 hits 0 wall 13.65s
+numbers/key 1.042e+13 -> 1.161e+14 numbers/s per thread
+wall throughput (all threads, keys x numbers/key / wall, path builds included): 3.784e+14 numbers/s with 4 threads
