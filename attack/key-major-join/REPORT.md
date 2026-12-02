@@ -1,4 +1,4 @@
-# Key-major join: a CPU search 15–24× faster than the client, short of the 100× goal
+# Key-major join: a CPU search 15–24× faster than the client's CPU path, short of the 100× goal
 
 ## Verdict
 
@@ -26,12 +26,19 @@
   - A longer certificate halves the pairs per number. But it shrinks the other side's list per key to a few
     percent of a 512-lane block, and the measured shape ran 9× slower.
   - A shorter one doubles the pairs, and ran at half the speed (§4).
-- **Scale of the win.**
-  - By this repository's rule of thumb, cost grows about 0.4 orders of magnitude per base
-    ([PROGRESS.md](../../PROGRESS.md#search-improvements)). By that rule, 15–24× is worth about three bases of reach.
-  - That holds only if the GPU side gains as much. That is untested: this search is CPU-only, the public search's
-    throughput is mostly GPUs, and this machine has none.
-  - It cannot turn the search into a proof. Only a second nice number or a proof that 69 is alone counts.
+- **It does not speed up the public search as it runs today (§7).**
+  - The public search is all GPUs. In November every sampled nice-only submission came from a GPU, and CPU-only
+    detailed mode covered about a millionth as much range.
+  - One of those GPUs, an RX 9070 XT, does about 2.2×10¹⁵ numbers per second, as much as 19 threads of this search.
+  - The 15–24× is mostly a measure of how much weaker the client's CPU path is than its GPU kernel. That kernel
+    already has a bit-sliced AND, fused survivor filtering and on-device certificates.
+  - Ported to the GPU, these ideas would probably gain 1–2×, not 15–24×. That is reasoning, not a measurement.
+- **Scale of the win, if it did carry over.** By this repository's rule of thumb, cost grows about 0.4 orders of
+  magnitude per base ([PROGRESS.md](../../PROGRESS.md#search-improvements)). By that rule:
+  - 15–24× would be worth about three bases;
+  - the likely 1–2× on GPUs is worth under one.
+
+  Neither turns the search into a proof. Only a second nice number or a proof that 69 is alone counts.
 
 ## 1. What the client does, and what changes
 
@@ -299,3 +306,59 @@ python3 summarize.py
   not measured the cost.
 - **Other bases.** The shapes were tuned at the three bases measured. A new base needs its own short sweep with
   `sample`.
+
+## 7. The GPU question
+
+**Who does the public search.** The numbers below come from the public data API at
+[data.nicenumbers.net](https://data.nicenumbers.net/):
+- the per-user daily totals in `cache_search_rate_daily`;
+- the `telemetry` each submission carries, which includes `config.gpu` and the device model.
+
+[`fleet_share.py`](fleet_share.py) reproduces them, and its output is [`fleet_share.log`](fleet_share.log).
+- **November 1 – December 2:**
+  - Nice-only mode checked 6.1×10²¹ numbers. Detailed mode, the only one run on CPUs, checked 2.9×10¹⁶, about
+    5×10⁻⁶ as much.
+  - Three users did all the nice-only work:
+
+  | User | Share | Hardware in their most recent nice-only submissions |
+  |---|---|---|
+  | demoux | 78% | AMD RX 9070 XT (Vulkan), all 3,000 sampled |
+  | wp-vast-fleet | 20% | NVIDIA, all 3,000 sampled: RTX 3060 (57% of range), RTX 5060 (39%), others |
+  | mayalaran | 1.4% | Apple M4 GPU (Metal), all 500 sampled |
+
+- **Last 24 hours, to 11:00 US Eastern on December 2.**
+  - All 1,863 nice-only submissions came from the single RX 9070 XT. Each was a base-62 field of 10¹⁷ numbers.
+  - Together they cover 1.9×10²⁰ numbers, about 2.2×10¹⁵ per second.
+  - That is about 450 single threads of the client's CPU path, or 19 threads of this search.
+- No sampled nice-only submission ran on a CPU. These are samples: the most recent 3,000 or 500 per user, plus every
+  submission of one day. They are not every submission of the month.
+
+**What the GPU kernel already does.** The client's GPU join is
+[`cubecl_join.rs`](https://github.com/wasabipesto/nice/blob/4c4432f/common/src/cubecl_join.rs), lines 1–40. It is
+ported from an earlier design in this repository ([`overlap-join/gpu`](../../overlap-join/gpu/README.md)). It
+already has most of what made this search faster than the client's CPU path:
+- a branch-free AND over 32 tops at a time. It uses a digit-major copy of the tops' masks with one OR per digit of
+  the bottom, as in this search's first prototype (3× on the CPU);
+- tops in shared memory and bottoms in registers. The GPU's threads give it the parallelism that AVX-512 gave
+  this search;
+- the middle-digit prefilter fused into the walk over the AND's result, with survivors staged in shared memory;
+- top certification on the device.
+
+**What might carry over, and how much.** I estimated this from the kernel's source; I did not measure it.
+- **Four-Russians tables.**
+  - Per 32 tops and one bottom, the kernel loops over the bottom's roughly 18 digits (find, load, OR): about 70
+    operations.
+  - Tables need 11 lookups and about 5 three-input ORs: about 40.
+  - So the AND gets at most about 2× faster.
+  - But a 32-top chunk takes 704 words of tables against 62 words of digit planes, 11 times the shared memory. The
+    kernel's comments say shared memory already limits how many blocks run at once (18.1 KiB of arrays), so the
+    gain could vanish.
+- **Amdahl.** On the CPU the AND was 41% of the time, with survivor handling close behind. The GPU already handles
+  survivors well, so even a 2× faster AND gives well under 2× overall.
+- **One digit split for the whole base.** The GPU picks its split per field. If that leaves its lists badly sized
+  for the blocks, a whole-base split could help. This is the first thing I would measure.
+- **IFMA tops and the affine bottom step.** These are minor. Tops were 11% of the CPU time, and GPUs have no 52-bit
+  integer multiply.
+
+Overall I would expect 1–2× from porting these ideas to the GPU kernel, and 2–3× at best if its time goes mostly
+to the AND and it has shared memory to spare. Profiling the GPU kernel would settle it; I have no GPU here.

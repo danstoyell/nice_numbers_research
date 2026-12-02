@@ -83,9 +83,21 @@ The September picture below is otherwise unchanged.
     certified digit halves the pairs but shrinks the other list below what the
     512-wide test needs; measured, that ran 9 times slower. One fewer doubles
     the pairs and ran at half the speed.
-  - By the rule of thumb below, 15–24× is worth about three bases. That holds
-    only if the GPU side, which does most of the public search, gains as much.
-    That is untested: the program is CPU-only and this machine has no GPU.
+  - **It does not speed up the public search as it runs today.** That search
+    is all GPUs. In November three users did all of the nice-only search, all
+    on GPUs:
+    - one AMD RX 9070 XT, 78%;
+    - a fleet of NVIDIA cards, 20%;
+    - an Apple M4, 1.4%.
+
+    The CPU-only detailed mode covered about a millionth as much. The RX 9070 XT
+    alone checks about 2.2×10¹⁵ numbers a second, as much as 19 threads of the
+    new program. ([data](attack/key-major-join/fleet_share.log))
+  - The 15–24× mostly shows how much weaker the client's CPU path is than its
+    GPU kernel. That kernel already has a bit-sliced test and fused filtering.
+    Porting the new ideas to it would probably gain 1–2×, worth under one
+    base; this is an estimate from the kernel's source, not a measurement.
+    ([report §7](attack/key-major-join/REPORT.md#7-the-gpu-question))
 
 ## Where things stand
 
