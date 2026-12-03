@@ -11,7 +11,12 @@ Apple GPUs emulate 64-bit ones.
   - A CPU join agrees on two base-62 keys, count for count. For example, one key has 88,749 tops, 907,103 bottoms,
     2,639,456,028 pairs, 5,473,250 AND survivors and 4,016 candidates.
   - The exact check accepts 69 in base 10 and agrees with the host on 100,000 base-62 numbers.
-- **Not yet measured on a real GPU.** [HANDOFF.md](HANDOFF.md) has the steps for a Mac.
+- **Measured on an Apple M4 (Metal), December 2** ([results](results/Dans-MacBook-Air-20261202-1807)).
+  - Every exactness check above also passes on Metal.
+  - Base 62 runs at 6.31×10¹⁴ numbers per second, 16.5 ms per key, unchanged over 10 minutes.
+  - That is about 2.7× the client's whole-base rate on the same Mac (2.4–3.2× with field-to-field spread), below the
+    3–15× estimate. The client's own RESULT line from the handoff over-counts; the results README explains the
+    baseline.
 - **The estimate it has to beat.** The [GPU ceiling](../gpu-ceiling/REPORT.md) estimates 3–15× over the client's GPU
   path, and at most about 55× for any overlap join.
 

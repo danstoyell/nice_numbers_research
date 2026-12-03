@@ -1,0 +1,4 @@
+device: Apple M4 (Metal, wgpu<wgsl>)
+base 10 nice two-digit numbers on the GPU: [69]
+base 62: 100000 random n agree with the host check
+nicetest: OK

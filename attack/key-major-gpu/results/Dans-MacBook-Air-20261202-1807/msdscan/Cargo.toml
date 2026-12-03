@@ -1,0 +1,9 @@
+[package]
+name = "msdscan"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+nice_common = { git = "https://github.com/wasabipesto/nice", rev = "4c4432f" }
+[profile.release]
+opt-level = 3
+[workspace]

@@ -1,0 +1,19 @@
+b=62 [3226266762397899821056, 12769214149485414002625] L=13 t=9 k=9 j=4 f0=4 o=5 QD=4 keys 916132832 roots [0, 60]
+device: Apple M4 (Metal, wgpu<wgsl>)
+prefix list 525555 bottom prefixes 8778101 (host setup 0.64s)
+warm-up group: 62 keys 1.26s
+group 1: klow 7917084 keys 62 1.015s -> 6.365e14 numbers/s
+group 2: klow 4599806 keys 62 1.018s -> 6.347e14 numbers/s
+group 3: klow 9932741 keys 62 1.009s -> 6.398e14 numbers/s
+group 4: klow 825359 keys 62 1.023s -> 6.315e14 numbers/s
+group 5: klow 12449672 keys 62 1.026s -> 6.297e14 numbers/s
+group 6: klow 2000529 keys 62 1.027s -> 6.286e14 numbers/s
+group 7: klow 1820402 keys 62 1.029s -> 6.275e14 numbers/s
+group 8: klow 5070263 keys 62 1.037s -> 6.230e14 numbers/s
+group 9: klow 14684029 keys 62 1.024s -> 6.307e14 numbers/s
+group 10: klow 137785 keys 62 1.006s -> 6.420e14 numbers/s
+group 11: klow 12081505 keys 62 1.028s -> 6.280e14 numbers/s
+group 12: klow 7409910 keys 62 1.028s -> 6.280e14 numbers/s
+per key: numbers 1.042e13 tops 89324 bottoms 908407 pairs 2.660e9 AND survivors 5.508e6 candidates 4128.7
+hits: []
+RESULT b62 (9,9,4) 744 keys 12.27s -> 6.3162e14 numbers/s (16.49 ms/key) on Apple M4 (Metal, wgpu<wgsl>)
