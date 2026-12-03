@@ -261,7 +261,8 @@ fn client(a: &[String]) -> Result<()> {
     let mut rng = Rng(seed);
     let nfields = r.size().div_ceil(fsz);
     let (mut nums, mut secs) = (0f64, 0f64);
-    for fi in 0..=nf {
+    // Every field is counted: a field takes minutes, so shader compilation in the first is noise.
+    for _ in 0..nf {
         let idx = u128::from(rng.next()) % nfields;
         let s = r.start() + idx * fsz;
         let e = (s + fsz).min(r.start() + r.size());
@@ -273,10 +274,6 @@ fn client(a: &[String]) -> Result<()> {
         };
         let dt = t0.elapsed().as_secs_f64();
         let n = (e - s) as f64;
-        if fi == 0 && nf > 1 {
-            println!("warm-up field {idx}: {dt:.2}s -> {:.3e} numbers/s (not counted)", n / dt);
-            continue;
-        }
         nums += n;
         secs += dt;
         println!("field {idx} [{s}, {e}): {dt:.3}s -> {:.3e} numbers/s", n / dt);

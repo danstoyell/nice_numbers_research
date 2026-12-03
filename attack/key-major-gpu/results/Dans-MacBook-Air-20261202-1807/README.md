@@ -29,7 +29,7 @@ rate on the same Mac, 2.4–3.2× allowing for field-to-field spread.** That is 
 
 **`client_62.log`'s RESULT line (3.91×10¹⁴) over-counts.** `client 62 1e17 1 1` loops over `0..=nf` but skips the
 warm-up only when nf > 1 ([src/main.rs](../../src/main.rs), `fn client`). So it timed two fields and labelled them
-one. Field 27596 took 511 s (1.96×10¹⁴). Field 795 is rejected by the client's leading-digit filter and took 10 ms.
+one (fixed after this run: it now times exactly nf fields). Field 27596 took 511 s (1.96×10¹⁴). Field 795 is rejected by the client's leading-digit filter and took 10 ms.
 
 **The fair baseline is a whole-base average, because the port's is one.** Each group spans every leading digit of the
 base, so the port's rate already includes regions the leading digits rule out. The client gets those regions as
