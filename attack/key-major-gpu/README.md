@@ -20,6 +20,27 @@ Apple GPUs emulate 64-bit ones.
 - **The estimate it has to beat.** The [GPU ceiling](../gpu-ceiling/REPORT.md) estimates 3–15× over the client's GPU
   path, and at most about 55× for any overlap join.
 
+## Round 2 (December 3): squeezing the join
+
+The M4 run (6.3×10¹⁴ numbers per second, 2.7× the client) spent 14.6 of 16.5 ms per key in the join. That is about
+10 GPU operations per pair test, where the instruction count says about 1.2. Changes, all exact on the software
+driver ([logs](results/software-vulkan-20261203)):
+
+- **Bank conflicts.** Digit plane d of word w was at d·32 + w, so every lane of a SIMD group reading the same word
+  of different digits hit one bank. The planes are now padded to 33 words. Tops stay in global memory, and shared
+  memory holds 12.5 KB per workgroup instead of 20 KB.
+- **Accumulators in registers.** The join's eight word accumulators were an array indexed at run time; they are
+  now plain variables.
+- **Cross digits.** A bottom's cross data is loaded once, on its first passing pair. The check stops at the first
+  failing digit.
+- **Tops on two-digit limbs.** With f0 even, as at base 62, P², P³ and the block's other end are computed in radix
+  b²: a quarter of the multiplications. On the software driver, tops are 1.5× faster.
+- **Two four-Russians join variants** (`KMG_JOIN=4r5` / `4r6`). They read 13 or 11 table rows per word instead of
+  the 2k = 18 digit planes, 256 tops per pass.
+- **The exact check reads the candidate count on the device**, which removes one wait per batch of keys.
+
+`./bench_matrix.sh` times every variant on a real GPU ([HANDOFF.md](HANDOFF.md), round 2).
+
 ## Why it should be faster than the client's GPU join
 
 Per number at base 62, counted with the client's own code on a production field (see the GPU ceiling, §1):

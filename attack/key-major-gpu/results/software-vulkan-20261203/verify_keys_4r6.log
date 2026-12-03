@@ -1,0 +1,6 @@
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 525555 bottom prefixes 8778101 (setup 2.31s)
+gpu run 1.2s
+key 4242424: gpu tops 88749 bottoms 907103 pairs 2639456028 and 5473250 cands 4016 | cpu 88749 907103 2639456028 5473250 4016 (9.1s) -> OK
+key 462308840: gpu tops 89535 bottoms 908296 pairs 2666384353 and 5520941 cands 4129 | cpu 89535 908296 2666384353 5520941 4129 (15.3s) -> OK
+verify-keys: OK

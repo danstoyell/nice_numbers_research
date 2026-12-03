@@ -1,0 +1,9 @@
+per key: numbers 1.042e13 tops 89300 bottoms 909744 pairs 2.664e9 AND survivors 5.514e6 candidates 4146.4
+profile (ms per key, each stage synced): parents 2.418 tops 5.982 leaves 8.346 join 353.107 check 0.474
+RESULT b62 (9,9,4) 16 keys 5.93s -> 2.8124e13 numbers/s (370.38 ms/key) on llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+per key: numbers 1.042e13 tops 89300 bottoms 909744 pairs 2.664e9 AND survivors 5.514e6 candidates 4146.4
+profile (ms per key, each stage synced): parents 3.119 tops 6.368 leaves 8.416 join 337.559 check 0.484
+RESULT b62 (9,9,4) 16 keys 5.70s -> 2.9260e13 numbers/s (356.00 ms/key) on llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+per key: numbers 1.042e13 tops 89300 bottoms 909744 pairs 2.664e9 AND survivors 5.514e6 candidates 4146.4
+profile (ms per key, each stage synced): parents 2.479 tops 5.976 leaves 9.056 join 328.152 check 0.542
+RESULT b62 (9,9,4) 16 keys 5.54s -> 3.0084e13 numbers/s (346.25 ms/key) on llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)

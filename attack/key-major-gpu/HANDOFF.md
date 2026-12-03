@@ -64,3 +64,35 @@ submissions API. Your own client run is the fairer comparison, since it is the s
   will reach. Base 63 is excluded by the digit-sum condition.
 - `./target/release/key_major_gpu client 62 100000000000000000 2 1`: two more client fields, for a
   steadier client rate.
+
+## Round 2 (December 3): the join variants
+
+The M4 profile showed the join taking 85% of the time, at about 10 GPU operations per pair test where about 1.2
+would be expected. These changes went in, and every variant is exact on the software driver and on two base-62 keys:
+
+- **Bank-conflict-free digit planes.** The planes are padded to 33 words. In the first version, every lane of a SIMD
+  group read the same bank, so its 32 reads were served one after another.
+- **Accumulators in registers.** The join's 8 word accumulators are now plain variables. Before, an array indexed at
+  run time could live in slow per-thread memory.
+- **Lighter cross-digit work.** A bottom's cross data is loaded once, on its first passing pair, and the cross-digit
+  check stops at its first failing digit.
+- **Cheaper tops.** Top certificates run on two-digit limbs (radix b²) when f0 is even, as at base 62. That is
+  about a quarter of the multiplications.
+- **A selectable join variant** (`KMG_JOIN`):
+  - `planes`, the default: 2k plane loads per word;
+  - `4r5` and `4r6`: four-Russians tables, 13 or 11 loads per word, 256 tops per pass.
+
+**Steps.**
+
+```sh
+git pull                      # in nice_numbers_research
+cd attack/key-major-gpu
+cargo build --release
+./verify.sh                   # every variant against brute force; all lines `verify: OK`
+./bench_matrix.sh             # ~10 min: verify-keys for each variant, then 6 timed runs and 3 profiles
+```
+
+`bench_matrix.sh` writes `results/<host>-<date>-matrix/` and ends with a summary of RESULT and profile lines. Please
+push that folder, or paste the summary, with the `verify.log` verdict lines.
+
+**Comparison point.** Round 1 ran at 6.32×10¹⁴ numbers per second, 16.5 ms per key, of which the join took 14.6 ms.

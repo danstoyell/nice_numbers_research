@@ -11,7 +11,7 @@ mod host;
 mod kernels;
 mod reference;
 
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, ensure};
 use cubecl::prelude::*;
 use gpu::{Gpu, Options};
 use host::Shape;
@@ -64,44 +64,55 @@ fn verify(a: &[String]) -> Result<()> {
     let (client, name) = device();
     println!("device: {name}");
     let opt = Options { kb, pfrac: 1.0, bfrac: 1.0, ccap: 1 << 22, read_cands: true };
-    let g = Gpu::new(client, sh.clone(), opt, threads())?;
+    let mut g = Gpu::new(client, sh.clone(), opt, threads())?;
     println!("prefix list {} bottom prefixes {} (setup {:.2}s)", g.ntl_total, g.nbp_total, g.setup_secs);
-    let t0 = Instant::now();
-    let hu = u32::try_from(u128::from(b).pow(sh.o - 1))?;
-    let mut tops = 0u64;
-    let mut pairs = 0u64;
-    let mut and_s = 0u64;
-    let mut cands: Vec<u128> = Vec::new();
-    let mut hits: Vec<u128> = Vec::new();
-    let dts: Vec<u32> = (0..b).filter(|&d| u128::from(d) * u128::from(hu) < sh.bo).collect();
-    for klow in 0..hu {
-        let r = g.run_group(klow, &dts)?;
-        for ks in &r.keys {
-            tops += ks.tops;
-            pairs += ks.pairs;
-            and_s += ks.and_surv;
-        }
-        cands.extend(r.cand_list.iter().map(|&(key, q, rp)| g.n_of(key, q, rp)));
-        hits.extend(r.hits.iter().map(|&(key, q, rp)| g.n_of(key, q, rp)));
-    }
-    cands.sort_unstable();
-    hits.sort_unstable();
-    let gsecs = t0.elapsed().as_secs_f64();
     let t1 = Instant::now();
     let rf = reference::brute(&sh, threads());
     let rsecs = t1.elapsed().as_secs_f64();
-    println!("gpu : tops {tops} pairs {pairs} and {and_s} cands {} hits {:?}  ({gsecs:.2}s)", cands.len(), hits);
-    println!("ref : tops {} pairs {} and {} cands {} hits {:?}  ({rsecs:.2}s)", rf.tops, rf.pairs, rf.and_surv, rf.cands.len(), rf.hits);
-    let same = tops == rf.tops && pairs == rf.pairs && and_s == rf.and_surv && cands == rf.cands && hits == rf.hits;
-    println!("verify: {}", if same { "OK" } else { "MISMATCH" });
-    if !same {
-        let a: std::collections::BTreeSet<_> = cands.iter().collect();
-        let bset: std::collections::BTreeSet<_> = rf.cands.iter().collect();
-        let only_gpu: Vec<_> = a.difference(&bset).take(5).collect();
-        let only_ref: Vec<_> = bset.difference(&a).take(5).collect();
-        println!("  candidates only on the GPU: {only_gpu:?}; only in the reference: {only_ref:?}");
-        bail!("mismatch");
+    println!("ref       : tops {} pairs {} and {} cands {} hits {:?}  ({rsecs:.2}s)", rf.tops, rf.pairs, rf.and_surv, rf.cands.len(), rf.hits);
+    let hu = u32::try_from(u128::from(b).pow(sh.o - 1))?;
+    let dts: Vec<u32> = (0..b).filter(|&d| u128::from(d) * u128::from(hu) < sh.bo).collect();
+    // every join variant against the same reference: digit planes, four-Russians 5 and 6
+    let mut all_same = true;
+    for (gw, label) in [(0u32, "planes"), (5, "4r5"), (6, "4r6")] {
+        g.gw = gw;
+        let t0 = Instant::now();
+        let mut tops = 0u64;
+        let mut pairs = 0u64;
+        let mut and_s = 0u64;
+        let mut cands: Vec<u128> = Vec::new();
+        let mut hits: Vec<u128> = Vec::new();
+        for klow in 0..hu {
+            let r = g.run_group(klow, &dts)?;
+            for ks in &r.keys {
+                tops += ks.tops;
+                pairs += ks.pairs;
+                and_s += ks.and_surv;
+            }
+            cands.extend(r.cand_list.iter().map(|&(key, q, rp)| g.n_of(key, q, rp)));
+            hits.extend(r.hits.iter().map(|&(key, q, rp)| g.n_of(key, q, rp)));
+        }
+        cands.sort_unstable();
+        hits.sort_unstable();
+        let gsecs = t0.elapsed().as_secs_f64();
+        let same = tops == rf.tops && pairs == rf.pairs && and_s == rf.and_surv && cands == rf.cands && hits == rf.hits;
+        println!(
+            "gpu {label:<6}: tops {tops} pairs {pairs} and {and_s} cands {} hits {:?}  ({gsecs:.2}s) {}",
+            cands.len(),
+            hits,
+            if same { "same" } else { "DIFFERENT" }
+        );
+        if !same {
+            let a: std::collections::BTreeSet<_> = cands.iter().collect();
+            let bset: std::collections::BTreeSet<_> = rf.cands.iter().collect();
+            let only_gpu: Vec<_> = a.difference(&bset).take(5).collect();
+            let only_ref: Vec<_> = bset.difference(&a).take(5).collect();
+            println!("  candidates only on the GPU: {only_gpu:?}; only in the reference: {only_ref:?}");
+        }
+        all_same &= same;
     }
+    println!("verify: {}", if all_same { "OK" } else { "MISMATCH" });
+    ensure!(all_same, "mismatch");
     Ok(())
 }
 

@@ -1,0 +1,1 @@
+Mesa llvmpipe (software Vulkan) on 4 vCPUs of a 2.1 GHz Xeon; no GPU. Timings say nothing about a real GPU; shared-memory bank conflicts do not exist here.

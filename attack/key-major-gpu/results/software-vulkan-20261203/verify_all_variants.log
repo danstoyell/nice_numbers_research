@@ -1,0 +1,61 @@
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+base 10 nice two-digit numbers on the GPU: [69]
+base 62: 100000 random n agree with the host check
+nicetest: OK
+b=28 L=6 t=5 k=4 j=2 f0=1 o=3 QD=2 blocks P in [1866458, 3252452] roots [0, 9, 18, 26]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 64 bottom prefixes 22 (setup 0.00s)
+ref       : tops 537422 pairs 613173 and 31128 cands 820 hits []  (1.70s)
+gpu planes: tops 537422 pairs 613173 and 31128 cands 820 hits []  (40.79s) same
+gpu 4r5   : tops 537422 pairs 613173 and 31128 cands 820 hits []  (41.26s) same
+gpu 4r6   : tops 537422 pairs 613173 and 31128 cands 820 hits []  (43.26s) same
+verify: OK
+b=30 L=6 t=5 k=4 j=2 f0=1 o=3 QD=2 blocks P in [7820465, 24299999] roots [0, 28]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 585 bottom prefixes 22 (setup 0.00s)
+ref       : tops 5839047 pairs 3393863 and 186264 cands 5830 hits []  (17.37s)
+gpu planes: tops 5839047 pairs 3393863 and 186264 cands 5830 hits []  (87.54s) same
+gpu 4r5   : tops 5839047 pairs 3393863 and 186264 cands 5830 hits []  (81.66s) same
+gpu 4r6   : tops 5839047 pairs 3393863 and 186264 cands 5830 hits []  (84.23s) same
+verify: OK
+b=40 L=8 t=6 k=4 j=3 f0=2 o=2 QD=4 blocks P in [1875000000, 1875624999] roots [0, 12, 26, 38]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 326 bottom prefixes 1156 (setup 0.00s)
+ref       : tops 219079 pairs 14214587 and 971887 cands 12235 hits []  (15.30s)
+gpu planes: tops 219079 pairs 14214587 and 971887 cands 12235 hits []  (6.99s) same
+gpu 4r5   : tops 219079 pairs 14214587 and 971887 cands 12235 hits []  (6.16s) same
+gpu 4r6   : tops 219079 pairs 14214587 and 971887 cands 12235 hits []  (6.38s) same
+verify: OK
+b=42 L=9 t=6 k=5 j=4 f0=3 o=2 QD=4 blocks P in [419180812, 419194308] roots [0, 40]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 9 bottom prefixes 42059 (setup 0.00s)
+ref       : tops 7417 pairs 6921437 and 505032 cands 1141 hits []  (14.81s)
+gpu planes: tops 7417 pairs 6921437 and 505032 cands 1141 hits []  (6.89s) same
+gpu 4r5   : tops 7417 pairs 6921437 and 505032 cands 1141 hits []  (6.18s) same
+gpu 4r6   : tops 7417 pairs 6921437 and 505032 cands 1141 hits []  (5.82s) same
+verify: OK
+b=44 L=9 t=5 k=6 j=3 f0=4 o=2 QD=3 blocks P in [39116733, 39116998] roots [0, 42]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 2 bottom prefixes 1644400 (setup 0.24s)
+ref       : tops 134 pairs 3864541 and 137804 cands 1863 hits []  (20.81s)
+gpu planes: tops 134 pairs 3864541 and 137804 cands 1863 hits []  (13.72s) same
+gpu 4r5   : tops 134 pairs 3864541 and 137804 cands 1863 hits []  (13.87s) same
+gpu 4r6   : tops 134 pairs 3864541 and 137804 cands 1863 hits []  (13.79s) same
+verify: OK
+b=45 L=9 t=5 k=5 j=4 f0=4 o=1 QD=4 blocks P in [60542807, 60543049] roots [21, 33]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 7 bottom prefixes 1769029 (setup 0.28s)
+ref       : tops 200 pairs 10576858 and 741465 cands 3160 hits []  (5.40s)
+gpu planes: tops 200 pairs 10576858 and 741465 cands 3160 hits []  (1.81s) same
+gpu 4r5   : tops 200 pairs 10576858 and 741465 cands 3160 hits []  (1.43s) same
+gpu 4r6   : tops 200 pairs 10576858 and 741465 cands 3160 hits []  (1.42s) same
+verify: OK
+b=45 L=9 t=6 k=6 j=3 f0=3 o=3 QD=3 blocks P in [4679721062, 4679732034] roots [21, 33]
+device: llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, wgpu<wgsl>)
+prefix list 2 bottom prefixes 53662 (setup 0.01s)
+ref       : tops 6809 pairs 4705147 and 172152 cands 1562 hits []  (26.80s)
+gpu planes: tops 6809 pairs 4705147 and 172152 cands 1562 hits []  (100.76s) same
+gpu 4r5   : tops 6809 pairs 4705147 and 172152 cands 1562 hits []  (102.20s) same
+gpu 4r6   : tops 6809 pairs 4705147 and 172152 cands 1562 hits []  (103.20s) same
+verify: OK
+verify-finished

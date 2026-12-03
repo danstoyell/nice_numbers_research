@@ -76,6 +76,11 @@ pub struct Gpu<R: Runtime> {
     cand: Handle,
     hits: Handle,
     pub ntl_total: usize,
+    /// Tops per pass of the join (multiple of 256): KMG_TCAP, default 1024.
+    pub tcap: u32,
+    /// Join variant: 0 = digit planes (default); 5 or 6 = four-Russians tables of that many
+    /// digits per group (KMG_JOIN=4r5 or 4r6).
+    pub gw: u32,
     plen: usize,
     blen: usize,
     tlen: usize,
@@ -162,6 +167,12 @@ impl<R: Runtime> Gpu<R> {
             cand: c.empty(opt.ccap as usize * 3 * 4),
             hits: c.empty(1024 * 3 * 4),
             ntl,
+            tcap: std::env::var("KMG_TCAP").ok().and_then(|v| v.parse().ok()).filter(|v: &u32| *v >= 256 && v % 256 == 0).unwrap_or(TOP_CAP),
+            gw: match std::env::var("KMG_JOIN").as_deref() {
+                Ok("4r5") => 5,
+                Ok("4r6") => 6,
+                _ => 0,
+            },
             plen: (poff[m1] as usize).max(1) * 7,
             blen: (bstride as usize * kb as usize).max(1) * 5,
             tlen: (ntl as usize * kb as usize).max(1) * 3,
@@ -279,6 +290,7 @@ impl<R: Runtime> Gpu<R> {
             }
             stage(&mut res, 2);
             unsafe {
+                if self.gw == 0 {
                 kernels::join_kernel::launch_unchecked::<R>(
                     c,
                     CubeCount::Static(m1, ns, 1),
@@ -303,30 +315,57 @@ impl<R: Runtime> Gpu<R> {
                     k,
                     j,
                     m1,
+                    self.tcap,
                 );
-            }
-            stage(&mut res, 3);
-            let ncand = read(c, &ccnt)[0];
-            ensure!(ncand <= self.opt.ccap, "candidate list overflow ({ncand}); raise --ccap");
-            if ncand > 0 {
-                unsafe {
-                    kernels::check_kernel::launch_unchecked::<R>(
-                        c,
-                        CubeCount::Static(ncand.div_ceil(WG), 1, 1),
-                        CubeDim::new_1d(WG),
-                        ArrayArg::from_raw_parts(self.cand.clone(), 3 * ncand as usize),
-                        ncand,
-                        ArrayArg::from_raw_parts(keys.clone(), 3 * ns as usize),
-                        ArrayArg::from_raw_parts(self.hits.clone(), 1024 * 3),
-                        ArrayArg::from_raw_parts(hcnt.clone(), 1),
-                        b,
-                        f0,
-                        o,
-                        qd,
-                    );
+                } else {
+                kernels::join4r_kernel::launch_unchecked::<R>(
+                    c,
+                    CubeCount::Static(m1, ns, 1),
+                    CubeDim::new_1d(WG),
+                    ArrayArg::from_raw_parts(self.tout.clone(), self.tlen),
+                    ArrayArg::from_raw_parts(tcnt.clone(), (ns * m1) as usize),
+                    ArrayArg::from_raw_parts(self.tseg.clone(), m1 as usize + 1),
+                    ArrayArg::from_raw_parts(self.bout.clone(), self.blen),
+                    ArrayArg::from_raw_parts(bcnt.clone(), (ns * m1) as usize),
+                    ArrayArg::from_raw_parts(self.boff.clone(), m1 as usize + 1),
+                    ArrayArg::from_raw_parts(self.pout.clone(), self.plen),
+                    ArrayArg::from_raw_parts(keys.clone(), 3 * ns as usize),
+                    ArrayArg::from_raw_parts(self.roots.clone(), sh.roots.len()),
+                    ArrayArg::from_raw_parts(self.cand.clone(), 3 * self.opt.ccap as usize),
+                    ArrayArg::from_raw_parts(ccnt.clone(), 1),
+                    ArrayArg::from_raw_parts(stats.clone(), ns as usize),
+                    self.ntl,
+                    sh.roots.len() as u32,
+                    self.bstride,
+                    self.opt.ccap,
+                    b,
+                    j,
+                    m1,
+                    self.gw,
+                );
                 }
             }
+            stage(&mut res, 3);
+            unsafe {
+                kernels::check_kernel::launch_unchecked::<R>(
+                    c,
+                    CubeCount::Static(64, 1, 1),
+                    CubeDim::new_1d(WG),
+                    ArrayArg::from_raw_parts(self.cand.clone(), 3 * self.opt.ccap as usize),
+                    ArrayArg::from_raw_parts(ccnt.clone(), 1),
+                    self.opt.ccap,
+                    ArrayArg::from_raw_parts(keys.clone(), 3 * ns as usize),
+                    ArrayArg::from_raw_parts(self.hits.clone(), 1024 * 3),
+                    ArrayArg::from_raw_parts(hcnt.clone(), 1),
+                    b,
+                    f0,
+                    o,
+                    qd,
+                );
+            }
             stage(&mut res, 4);
+            let ncand = read(c, &ccnt)[0];
+            ensure!(ncand <= self.opt.ccap, "candidate list overflow ({ncand}); raise --ccap");
             let tc = read(c, &tcnt);
             let bc = read(c, &bcnt);
             let st = read(c, &stats);
@@ -378,7 +417,6 @@ impl<R: Runtime> Gpu<R> {
             }
         }
         res.secs = t0.elapsed().as_secs_f64();
-        let _ = TOP_CAP;
         Ok(res)
     }
 
