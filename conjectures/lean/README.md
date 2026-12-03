@@ -2,8 +2,9 @@
 
 All twelve conjectures of [../README.md](../README.md) stated in Lean 4 with
 Mathlib. Each is a `Prop`-valued definition `Niceness.conjN`, so settling
-conjecture N means proving `conjN` or `¬ conjN`. Nothing is proved about the
-conjectures themselves, and there is no `sorry` anywhere.
+conjecture N means proving `conjN` or `¬ conjN`. There is no `sorry` anywhere.
+Two have since been proved elsewhere and checked against these unmodified
+files: `conj7` and `conj11`, by zeolite on 2 December 2026 (see the table).
 
 ## Build
 
@@ -36,11 +37,11 @@ Pinned to Lean v4.36.0 and Mathlib v4.36.0. This is separate from
 | 4 | Subquadratic join | `conj4` | Uses the cost model; `JoinPasses`, `JoinInput` |
 | 5 | k-nice numbers in a fixed base | `conj5` | `KNice`, `KFeasible` |
 | 6 | Atypically diverse roots | `conj6`, `conj6constructive` | |
-| 7 | Pandigital Fourier structure | `conj7` | `splits`, `splitFourier`, `phasesOutside` |
+| 7 | Pandigital Fourier structure | `conj7` | `splits`, `splitFourier`, `phasesOutside`. **Proved**: [zeolite311/Nice7-proof](https://github.com/zeolite311/Nice7-proof) |
 | 8 | Last two labels for (n, n²) | `conj8` | The same `Q` with exponents (1, 2) |
 | 9 | Pandigital cube counts | `conj9` | E₃ as an exact rational |
 | 10 | Balance of the alphabet halves | `conj10` | |
-| 11 | Collision-free endings | `conj11` | exp(o(p)) as ε-bounds on both sides |
+| 11 | Collision-free endings | `conj11` | exp(o(p)) as ε-bounds on both sides. **Proved**: [zeolite311/Nice11-proof](https://github.com/zeolite311/Nice11-proof) |
 | 12 | Two constant runs | `conj12` | |
 
 ## What the definitions are checked against

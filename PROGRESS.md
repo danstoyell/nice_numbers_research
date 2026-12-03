@@ -423,8 +423,10 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 
 ## Where to go next
 
-The niceness conjectures, twelve open problems each precisely stated and
-ordered by importance, are in [conjectures/](conjectures/README.md). All twelve
+The niceness conjectures, twelve problems each precisely stated and ordered by
+importance, are in [conjectures/](conjectures/README.md). Two are settled:
+7 (pandigital Fourier structure) and 11 (collision-free endings) were proved
+by zeolite on 2 December 2026 and checked in Lean. All twelve
 are also stated in Lean 4 with Mathlib, with soundness lemmas for the
 definitions and checks against known values
 ([conjectures/lean](conjectures/lean/README.md)). The most important would settle the
