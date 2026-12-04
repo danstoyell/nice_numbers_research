@@ -371,6 +371,10 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   the real work.
 - D. Zelenskii (1 December 2026) reports a brute-force search finding no nice
   root of this form in any base up to 256, nor in base 512.
+- D. Zelenskii (3 December 2026), with Gemini: two quick filters on the final
+  digit c. The square and cube must end in different digits, so b ∤ c²(c−1).
+  And if v ≥ 2 and c² = qb + r with q + r = b, the square ends in two equal
+  digits.
 
 ## Data
 
