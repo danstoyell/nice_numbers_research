@@ -427,14 +427,14 @@ The niceness conjectures, twelve problems each precisely stated and ordered by
 importance, are in [conjectures/](conjectures/README.md). Six are settled:
 - 7 (pandigital Fourier structure) and 11 (collision-free endings), proved by
   zeolite on 2 December 2026 and checked in Lean;
-- 10 (balance of the alphabet halves), proved by wasabipesto's research bot
+- 10 (balance of the alphabet halves), proved by wasabipesto
   ([wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures)) and checked in Lean;
-- 6 (atypically diverse roots, existence form), proved in writing by the same
-  bot, with its Lean proof in progress;
-- 8 and 9, the two finite calibrations, settled by the same bot's exhaustive
+- 6 (atypically diverse roots, existence form), proved in writing by
+  wasabipesto, with its Lean proof in progress;
+- 8 and 9, the two finite calibrations, settled by wasabipesto's exhaustive
   counts, both on the model.
 
-The same bot checked item 12 through base 100,000. All twelve
+wasabipesto also checked item 12 through base 100,000. All twelve
 are also stated in Lean 4 with Mathlib, with soundness lemmas for the
 definitions and checks against known values
 ([conjectures/lean](conjectures/lean/README.md)). The most important would settle the

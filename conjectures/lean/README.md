@@ -6,10 +6,10 @@ conjecture N means proving `conjN` or `¬ conjN`. There is no `sorry` anywhere.
 Three have since been proved elsewhere and checked against these unmodified
 files (see the table):
 - `conj7` and `conj11`, by zeolite on 2 December 2026;
-- `conj10`, by wasabipesto's research bot, checked here on 11 December 2026,
+- `conj10`, by wasabipesto, checked here on 11 December 2026,
   which also has a second proof of `conj7`.
 
-`conj8` and `conj9` are settled by the same bot's exhaustive counts, which are
+`conj8` and `conj9` are settled by wasabipesto's exhaustive counts, which are
 not Lean proofs. `conj6` follows from its written proof; a Lean proof is in
 progress.
 

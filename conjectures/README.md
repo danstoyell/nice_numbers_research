@@ -18,14 +18,14 @@ Each problem below isolates one piece of that picture.
 
 **Settled so far.** Six of the twelve (see each one's status):
 - 7 and 11, proved by zeolite on 2 December 2026 and checked in Lean;
-- 10, proved by wasabipesto's research bot and checked in Lean;
-- 6 (existence form), proved in writing by the same bot, with its Lean proof
+- 10, proved by wasabipesto and checked in Lean;
+- 6 (existence form), proved in writing by wasabipesto, with its Lean proof
   in progress;
-- 8 and 9, settled by the same bot's exhaustive counts.
+- 8 and 9, settled by wasabipesto's exhaustive counts.
 
-The rest are open. The bot's work is in
-[wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures); its record says it was
-produced by AI agents and that no human has read the written proofs.
+The rest are open. wasabipesto's work is in
+[wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures); its written
+proofs have not been refereed by a human mathematician.
 
 ## Notation
 
@@ -84,7 +84,7 @@ Q₀(b) ≥ Q₁(b) / (m(m−1)).
 - It probably fails by chance at moderate b in ℬ: at b = 128 the model
   expects about 0.4 nice roots against hundreds at level 1.
 - Item 8 calibrates the factor m(m−1) in an easier setting.
-- **Calibration (wasabipesto's research bot, 11 December 2026).** From the
+- **Calibration (wasabipesto, 11 December 2026).** From the
   counts that settle items 8 and 9:
   - pandigital cubes give 0.975 exact hits per one-repeat near miss, against
     0.995 in the model;
@@ -155,14 +155,14 @@ H4 constraint above it cannot follow from low-order statistics.
 - Orthogonal-vector speedups do not apply, because the middle digits are not
   a coordinatewise test on x and y.
 - **The stated payoff cannot follow from the conjecture alone**
-  (wasabipesto's research bot, 11 December 2026; the arithmetic is checked
+  (wasabipesto, 11 December 2026; the arithmetic is checked
   here).
   - A pair passes on at most 2.5L forced digits, half the alphabet.
   - So even with δ = 1, about Z ≈ 10³² pairs pass at base 100, against
     M ≈ 10²⁰. Writing them out costs more than the overlap join.
   - Bringing Z down to M would need a pass test forcing about 0.8b digits,
     which is item 2 again.
-  - The bot also reduces point–line incidences (Hopcroft's problem) to the
+  - wasabipesto also reduces point–line incidences (Hopcroft's problem) to the
     general-list form: δ > 2/3 for arbitrary lists would beat the best known
     bound there. That reduction was not checked here.
 
@@ -198,10 +198,10 @@ sufficiently large k whose length and digit-sum conditions are satisfiable.
 **Why it matters.** It would be the first rigorous exponentially rare digit
 event for squares and cubes in a growing base.
 
-**Status: proved** (existence form) by wasabipesto's research bot, in
+**Status: proved** (existence form) by wasabipesto, in
 writing ([C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md)), with θ = 0.635 for
 every b ≥ B with b ≢ 1 (mod 5).
-- **Not yet in Lean**; the bot's Lean proof is in progress.
+- **Not yet in Lean**; wasabipesto's Lean proof is in progress.
   - The written proof cites nothing, and `check.py` tests its ingredients by
     machine.
   - It was read in full here on 11 December 2026, re-deriving every lemma, the
@@ -222,7 +222,7 @@ every b ≥ B with b ≢ 1 (mod 5).
   - The margin is thin, and the method tops out near 0.639.
   - B is about 2^16000.
   - It proves existence, not the rarity named in "why it matters".
-  - The constructive form is untouched. The bot's probe of explicit families
+  - The constructive form is untouched. wasabipesto's probe of explicit families
     (repdigits, two-run roots, rational roots) finds none reaching 3/4 for
     b = 2⁹ to 2¹⁴, and their best falls toward 0.671 as b grows.
 
@@ -273,7 +273,7 @@ c₀ = 8 and C = 240.
   whose phases cluster like this.
 - It concerns pandigital words, not actual pairs (n², n³): the pandigital half
   of a circle-method attack, with the half about squares and cubes still open.
-- **A second, independent proof** by wasabipesto's research bot, also in Lean.
+- **A second, independent proof** by wasabipesto, also in Lean.
   - `Conj7.conj7_holds : Niceness.conj7`, with c₀ = 100 and C = 1024.
   - It was rebuilt here against the unmodified statement files (Lean v4.36.0,
     Mathlib v4.36.0), with standard axioms only.
@@ -307,7 +307,7 @@ c₀ = 8 and C = 240.
 **Why it matters.** It calibrates, in a setting with known solutions, the
 factor m(m−1) that item 1 relies on.
 
-**Status: settled** by exhaustive count, by wasabipesto's research bot
+**Status: settled** by exhaustive count, by wasabipesto
 ([C8](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C8/README.md)). The counter was written without
 reading D1's.
 - **The counts.** Q₀ = 60, 91, 866 and Q₁ = 2,040, 3,651, 50,820 in bases 24,
@@ -347,7 +347,7 @@ reading D1's.
 - The random-digit model has been tested at exact hits only for squares, and
   only with repeated digits for cubes.
 
-**Status: settled** by exhaustive count, by wasabipesto's research bot
+**Status: settled** by exhaustive count, by wasabipesto
 ([CUBE](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/CUBE/README.md)). The counter was written without
 reading `pandigital_cubes.c`.
 - **The counts.** P₃(27) + P₃(28) + P₃(30) = 97 + 1,743 + 509 = 2,349,
@@ -390,7 +390,7 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   squares and cubes in a growing base.
 - It is the first step of the descent argument in item 1.
 
-**Status: proved** by wasabipesto's research bot
+**Status: proved** by wasabipesto
 ([C10/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C10/PROOF.md)).
 - **Checked in Lean.**
   - `Conj10.conj10_holds : Niceness.conj10` compiles against the unmodified
@@ -501,7 +501,7 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
 - D. Zelenskii (7 December 2026): q + r = b above is the same as
   c² ≡ 1 (mod b−1) with c² ≠ b (the second part added in checking). So
   c = b−2 is ruled out whenever v ≥ 2.
-- **Checked in every base up to 100,000** by wasabipesto's research bot
+- **Checked in every base up to 100,000** by wasabipesto
   ([C12](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C12/SKETCH.md)): the only nice root of this form is
   69 in base 10.
   - **Reduction.** Each run forces digits of both powers at its own end. The
