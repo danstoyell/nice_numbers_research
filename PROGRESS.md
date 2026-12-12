@@ -1,6 +1,6 @@
 # Nice numbers: progress in plain English
 
-Updated December 11, 2026 (status); the analysis below dates from September 28.
+Updated December 12, 2026 (status); the analysis below dates from September 28.
 
 **We have not found a second nice number, and we have not proved that 69
 is the only one.** Nothing in this repository is a solution. What it does
@@ -424,13 +424,13 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 ## Where to go next
 
 The niceness conjectures, twelve problems each precisely stated and ordered by
-importance, are in [conjectures/](conjectures/README.md). Six are settled:
+importance, are in [conjectures/](conjectures/README.md). Seven are settled:
 - 7 (pandigital Fourier structure) and 11 (collision-free endings), proved by
   zeolite on 2 December 2026 and checked in Lean;
-- 10 (balance of the alphabet halves), proved by wasabipesto
+- 5 (k-nice numbers exist in every base from 4096 for all large feasible k),
+  6 (atypically diverse roots, existence form) and 10 (balance of the
+  alphabet halves), proved by wasabipesto
   ([wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures)) and checked in Lean;
-- 6 (atypically diverse roots, existence form), proved in writing by
-  wasabipesto, with its Lean proof in progress;
 - 8 and 9, the two finite calibrations, settled by wasabipesto's exhaustive
   counts, both on the model.
 

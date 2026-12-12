@@ -16,11 +16,9 @@ reasons ([PROGRESS.md](../PROGRESS.md)):
 
 Each problem below isolates one piece of that picture.
 
-**Settled so far.** Six of the twelve (see each one's status):
+**Settled so far.** Seven of the twelve (see each one's status):
 - 7 and 11, proved by zeolite on 2 December 2026 and checked in Lean;
-- 10, proved by wasabipesto and checked in Lean;
-- 6 (existence form), proved in writing by wasabipesto, with its Lean proof
-  in progress;
+- 5, 6 (existence form) and 10, proved by wasabipesto and checked in Lean;
 - 8 and 9, settled by wasabipesto's exhaustive counts.
 
 The rest are open. wasabipesto's work is in
@@ -179,8 +177,42 @@ sufficiently large k whose length and digit-sum conditions are satisfiable.
   (n², n³), means controlling every digit frequency of a cube, including the
   middle third.
 
-**Status.**
-- Open. No construction is known.
+**Status: proved** by wasabipesto, 12 December 2026
+([F5/conj5](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/F5/conj5)), with b₀ = 4096.
+- **Checked in Lean.**
+  - `Conj5.conj5_holds : Niceness.conj5` compiles against the unmodified
+    statement files.
+  - Checked here on 12 December 2026 with Lean v4.36.0 and Mathlib v4.36.0:
+    `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
+  - The definitions match the statement. `KNice` asks for every digit exactly
+    k times among the digits of n² and n³, and `KFeasible` is exactly "the
+    length and digit-sum conditions can be met".
+  - A written proof extends the result to every b ≥ 216; it has been refereed
+    only by AI models.
+- **Method: a construction, not a local limit theorem.**
+  - The root is (b^V − 1)(1 + b^{mV}), divided by b − 1 or 2(b − 1), plus
+    sparse correction terms.
+  - In the long gaps between those terms, the digits of n² and n³ are digits
+    of fractions whose denominators divide (b − 1)³.
+  - Each gap of the square shows a constant digit that can be prescribed. The
+    gaps of the cube show periodic strings whose digit counts do not depend on
+    those choices.
+  - So every digit count is an exactly affine function of the parameters, and
+    the system is solved to within a bounded error.
+  - "Switches" in the high part move single counts by one to remove the
+    error, and the length and the residue mod b − 1 are matched to the given
+    feasible k.
+- **What it does not give.**
+  - No actual k-nice number. The threshold on k is never computed, and its
+    logarithm grows exponentially in b. Even in base 6 the corrections alone
+    need a root of more than 10^1,300,000 digits.
+  - Nothing about k = 1 (nice numbers) or any small k.
+  - No general control of cube digit frequencies. That control comes from the
+    special roots. A local limit theorem for a typical (n², n³) is still open:
+    wasabipesto's analytic attempt reduces it to one explicit estimate,
+    checked in Lean, which remains unproved.
+
+**Earlier observations.**
 - The base-10 sequence [A364024](https://oeis.org/A364024) is computed by
   search.
 - The one-dimensional analogue for cubes is itself open: the local
@@ -199,16 +231,21 @@ sufficiently large k whose length and digit-sum conditions are satisfiable.
 **Why it matters.** It would be the first rigorous exponentially rare digit
 event for squares and cubes in a growing base.
 
-**Status: proved** (existence form) by wasabipesto, in
-writing ([C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md)), with θ = 0.635 for
-every b ≥ B with b ≢ 1 (mod 5).
-- **Not yet in Lean**; wasabipesto's Lean proof is in progress.
-  - The written proof cites nothing, and `check.py` tests its ingredients by
-    machine.
-  - It was read in full here on 11 December 2026, re-deriving every lemma, the
-    three cases of the exponential-sum bound and the parameter chain. No error
-    was found.
-  - It implies `conj6` as stated. No human mathematician has refereed it.
+**Status: proved** (existence form) by wasabipesto
+([LEAN610/conj6](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN610/conj6),
+[C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md)).
+- **Checked in Lean.**
+  - `Conj6.conj6_holds : Niceness.conj6` compiles against the unmodified
+    statement files, with θ = 0.633 for every b ≥ 2^100 with b ≢ 1 (mod 5).
+  - Checked here on 12 December 2026 with Lean v4.36.0 and Mathlib v4.36.0:
+    `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
+- **The written proof** gives θ = 0.635 from about 2^16000. It cites nothing,
+  and `check.py` tests its ingredients by machine. It was read in full here on
+  11 December 2026, re-deriving every lemma, the three cases of the
+  exponential-sum bound and the parameter chain. No error was found.
+- **The Lean route** keeps the written proof's first half. Its
+  equidistribution step is a different exponential-sum argument with no
+  divisor bound, which lowers the threshold to 2^100.
 - **Method.**
   - Write n = x·bˢ + a with s ≈ b/10.
   - Build a one digit at a time, last digit b − 1, so that the low s digits of
@@ -220,8 +257,10 @@ every b ≥ B with b ≢ 1 (mod 5).
   - An order-4 Bonferroni bound gives an average of at least 0.6378b distinct
     values.
 - **What it does not give.**
-  - The margin is thin, and the method tops out near 0.639.
-  - B is about 2^16000.
+  - The margin is thin: 0.633 in Lean, 0.635 in writing. A further Lean
+    package of wasabipesto's reaches 0.6405 (not checked here), and these
+    methods top out near 0.64.
+  - The threshold, 2^100, is still far beyond any searchable base.
   - It proves existence, not the rarity named in "why it matters".
   - The constructive form is untouched. wasabipesto's probe of explicit families
     (repdigits, two-run roots, rational roots) finds none reaching 3/4 for

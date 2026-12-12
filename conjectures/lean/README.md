@@ -3,15 +3,14 @@
 All twelve conjectures of [../README.md](../README.md) stated in Lean 4 with
 Mathlib. Each is a `Prop`-valued definition `Niceness.conjN`, so settling
 conjecture N means proving `conjN` or `¬ conjN`. There is no `sorry` anywhere.
-Three have since been proved elsewhere and checked against these unmodified
+Five have since been proved elsewhere and checked against these unmodified
 files (see the table):
 - `conj7` and `conj11`, by zeolite on 2 December 2026;
-- `conj10`, by wasabipesto, checked here on 11 December 2026,
-  which also has a second proof of `conj7`.
+- `conj10`, by wasabipesto, checked here on 11 December 2026;
+- `conj5` and `conj6`, by wasabipesto, checked here on 12 December 2026.
 
-`conj8` and `conj9` are settled by wasabipesto's exhaustive counts, which are
-not Lean proofs. `conj6` follows from its written proof; a Lean proof is in
-progress.
+wasabipesto also has a second proof of `conj7`. `conj8` and `conj9` are
+settled by wasabipesto's exhaustive counts, which are not Lean proofs.
 
 ## Build
 
@@ -42,8 +41,8 @@ Pinned to Lean v4.36.0 and Mathlib v4.36.0. This is separate from
 | 2 | Beat meet-in-the-middle | `conj2` | Uses the cost model |
 | 3 | Middle uses the leftover alphabet | `conj3` | `MiddleUsesLeftover` |
 | 4 | Subquadratic join | `conj4` | Uses the cost model; `JoinPasses`, `JoinInput` |
-| 5 | k-nice numbers in a fixed base | `conj5` | `KNice`, `KFeasible` |
-| 6 | Atypically diverse roots | `conj6`, `conj6constructive` | `conj6` proved in writing, not yet in Lean: [C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md). `conj6constructive` open |
+| 5 | k-nice numbers in a fixed base | `conj5` | `KNice`, `KFeasible`. **Proved**: `Conj5.conj5_holds` in [F5/conj5](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/F5/conj5), with b₀ = 4096 |
+| 6 | Atypically diverse roots | `conj6`, `conj6constructive` | **`conj6` proved**: `Conj6.conj6_holds` in [LEAN610/conj6](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN610/conj6), with θ = 0.633 and b ≥ 2^100. `conj6constructive` open |
 | 7 | Pandigital Fourier structure | `conj7` | `splits`, `splitFourier`, `phasesOutside`. **Proved**: [zeolite311/Nice7-proof](https://github.com/zeolite311/Nice7-proof); also [LEAN7/pkg](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN7/pkg) |
 | 8 | Last two labels for (n, n²) | `conj8` | The same `Q` with exponents (1, 2). True by exhaustive count, not a Lean proof: [C8](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C8/README.md) |
 | 9 | Pandigital cube counts | `conj9` | E₃ as an exact rational. True by exhaustive count, not a Lean proof: [CUBE](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/CUBE/README.md) |
