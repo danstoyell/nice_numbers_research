@@ -78,7 +78,7 @@ instance (b e₁ e₂ : ℕ) : DecidablePred (DigitSumOK b e₁ e₂) := fun _ =
 def sieveRoots (b e₁ e₂ : ℕ) : Finset ℕ :=
   (lengthRoots b e₁ e₂).filter (DigitSumOK b e₁ e₂)
 
-/-- I_b: roots of the square-and-cube problem with the right total length. -/
+/-- I_b: roots whose square and cube have `b` digits in total, `ℓ(n²) + ℓ(n³) = b`. -/
 abbrev I (b : ℕ) : Finset ℕ := lengthRoots b 2 3
 
 /-- A_b: the roots in I_b that also pass the digit-sum sieve. -/

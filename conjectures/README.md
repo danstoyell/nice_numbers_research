@@ -33,7 +33,8 @@ proofs have not been refereed by a human mathematician.
   of x.
 - **Nice.** n is nice if ℓ(n²) + ℓ(n³) = b and the two powers together use
   0, …, b−1 once each.
-- **Candidate roots.** I_b is the set of roots with the right total length.
+- **Candidate roots.** I_b is the set of roots n with ℓ(n²) + ℓ(n³) = b.
+  Every such root has L digits, but not every L-digit root is in I_b.
   A_b is the subset that also satisfies the digit-sum condition
   n²(n+1) ≡ b(b−1)/2 (mod b−1). L = ⌊(b+3)/5⌋ is the root length.
 - **Admissible bases.** b ≢ 1 (mod 5) and b ≢ 3 (mod 4).
@@ -112,7 +113,7 @@ that lists every nice number of base b in b^{(1/2−ε)L+o(L)} bit operations.
 ### 3. The middle of the cube uses the leftover alphabet
 
 **Statement.** For every sufficiently large b ∈ ℬ, at least e^{−0.85b}·|A_b|
-roots satisfy both:
+roots in A_b satisfy both:
 - the b − L output digits outside the middle third are distinct;
 - every middle-third digit is one of the L labels absent from that exterior
   (repeats inside the middle are allowed).
@@ -337,7 +338,7 @@ reading D1's.
   0, …, b−1 once.
 - Let E₃(b) = N(b)·(b−1)·b!/bᵇ·β(b). Here N(b) counts the n with ℓ(n³) = b and
   n³ ≡ b(b−1)/2 (mod b−1). β(b) is the share of residues t mod b³ whose cube
-  t³ mod b³ has three distinct digits, divided by (1−1/b)(1−2/b).
+  has distinct bottom three digits (zeros included), divided by (1−1/b)(1−2/b).
 - **Conjecture:** P₃(27) + P₃(28) + P₃(30) lies between 0.9 and 1.1 times
   E₃(27) + E₃(28) + E₃(30) = 112.03 + 1,728.83 + 497.29 = 2,338.16.
 
@@ -383,7 +384,7 @@ reading `pandigital_cubes.c`.
 ### 10. Exact balance between the two alphabet halves
 
 **Statement.** For all sufficiently large b ∈ ℬ, at least c·|A_b|/√b roots
-have exactly b/2 output digits below b/2, for an absolute c > 0.
+in A_b have exactly b/2 output digits below b/2, for an absolute c > 0.
 
 **Why it matters.**
 - It would be the first local (exact-value) result for a digit statistic of
@@ -423,6 +424,11 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
 - Those blocks include the cube's middle third, so a proof seemed to need a
   local limit theorem for cube digits. Its fixed-base analogue is the open
   Drmota–Mauduit–Rivat problem cited in item 5.
+- D. Zelenskii (12 December 2026) pointed out that this README described I_b
+  as “the set of roots with the right total length”, which can be read as the
+  roots with L digits. The definition in the PDF and in Lean, which the proof
+  uses, is ℓ(n²) + ℓ(n³) = b, a smaller set. The notation now says so, and
+  this statement now says it counts roots in A_b.
 
 ### 11. Collision-free endings of the two powers
 
@@ -499,8 +505,9 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   once v > (b−1)/gcd(c², b−1) + 2. It was submitted with −2; the +2 form is
   the one that holds, checked for every base below 400.
 - D. Zelenskii (7 December 2026): q + r = b above is the same as
-  c² ≡ 1 (mod b−1) with c² ≠ b (the second part added in checking). So
-  c = b−2 is ruled out whenever v ≥ 2.
+  c² ≡ 1 (mod b−1) with c² ≠ b and c ≠ 1 (both exceptions added in
+  checking; c = 1 is already ruled out by the first filter). So c = b−2 is
+  ruled out whenever v ≥ 2.
 - **Checked in every base up to 100,000** by wasabipesto
   ([C12](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C12/SKETCH.md)): the only nice root of this form is
   69 in base 10.
