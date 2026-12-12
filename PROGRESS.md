@@ -1,6 +1,6 @@
 # Nice numbers: progress in plain English
 
-Updated December 2, 2026 (status); the analysis below dates from September 28.
+Updated December 11, 2026 (status); the analysis below dates from September 28.
 
 **We have not found a second nice number, and we have not proved that 69
 is the only one.** Nothing in this repository is a solution. What it does
