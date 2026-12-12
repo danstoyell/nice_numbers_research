@@ -16,8 +16,16 @@ reasons ([PROGRESS.md](../PROGRESS.md)):
 
 Each problem below isolates one piece of that picture.
 
-**Settled so far.** Conjectures 7 and 11, both proved by zeolite on
-2 December 2026 and checked in Lean (see each one's status). The rest are open.
+**Settled so far.** Six of the twelve (see each one's status):
+- 7 and 11, proved by zeolite on 2 December 2026 and checked in Lean;
+- 10, proved by wasabipesto's research bot and checked in Lean;
+- 6 (existence form), proved in writing by the same bot, with its Lean proof
+  in progress;
+- 8 and 9, settled by the same bot's exhaustive counts.
+
+The rest are open. The bot's work is in
+[wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures); its record says it was
+produced by AI agents and that no human has read the written proofs.
 
 ## Notation
 
@@ -76,6 +84,13 @@ Q₀(b) ≥ Q₁(b) / (m(m−1)).
 - It probably fails by chance at moderate b in ℬ: at b = 128 the model
   expects about 0.4 nice roots against hundreds at level 1.
 - Item 8 calibrates the factor m(m−1) in an easier setting.
+- **Calibration (wasabipesto's research bot, 11 December 2026).** From the
+  counts that settle items 8 and 9:
+  - pandigital cubes give 0.975 exact hits per one-repeat near miss, against
+    0.995 in the model;
+  - for (n, n²) at base 30 the last step runs at 0.895 ± 0.031 of the fair
+    rate, against 0.960 from a model with the true edge digits.
+  - Neither is near the fourfold allowance, but both are small bases.
 
 ### 2. Beat meet-in-the-middle
 
@@ -139,6 +154,17 @@ H4 constraint above it cannot follow from low-order statistics.
 - For L = 2s, the middle block is (3x²y + ⌊3xy²/B + y³/B²⌋) mod B.
 - Orthogonal-vector speedups do not apply, because the middle digits are not
   a coordinatewise test on x and y.
+- **The stated payoff cannot follow from the conjecture alone**
+  (wasabipesto's research bot, 11 December 2026; the arithmetic is checked
+  here).
+  - A pair passes on at most 2.5L forced digits, half the alphabet.
+  - So even with δ = 1, about Z ≈ 10³² pairs pass at base 100, against
+    M ≈ 10²⁰. Writing them out costs more than the overlap join.
+  - Bringing Z down to M would need a pass test forcing about 0.8b digits,
+    which is item 2 again.
+  - The bot also reduces point–line incidences (Hopcroft's problem) to the
+    general-list form: δ > 2/3 for arbitrary lists would beat the best known
+    bound there. That reduction was not checked here.
 
 ### 5. k-nice numbers in a fixed base
 
@@ -172,15 +198,42 @@ sufficiently large k whose length and digit-sum conditions are satisfiable.
 **Why it matters.** It would be the first rigorous exponentially rare digit
 event for squares and cubes in a growing base.
 
-**Status.**
-- The baseline is now a theorem
+**Status: proved** (existence form) by wasabipesto's research bot, in
+writing ([C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md)), with θ = 0.635 for
+every b ≥ B with b ≢ 1 (mod 5).
+- **Not yet in Lean**; the bot's Lean proof is in progress.
+  - The written proof cites nothing, and `check.py` tests its ingredients by
+    machine.
+  - It was read in full here on 11 December 2026, re-deriving every lemma, the
+    three cases of the exponential-sum bound and the parameter chain. No error
+    was found.
+  - It implies `conj6` as stated. No human mathematician has refereed it.
+- **Method.**
+  - Write n = x·bˢ + a with s ≈ b/10.
+  - Build a one digit at a time, last digit b − 1, so that the low s digits of
+    n² and n³ are 2s distinct values.
+  - Choose a to avoid finitely many resonances, such as a ≈ 2/3 modulo a power
+    of b.
+  - Weyl differencing with exact rational coefficients makes almost every
+    other digit position jointly equidistributed in x, four at a time.
+  - An order-4 Bonferroni bound gives an average of at least 0.6378b distinct
+    values.
+- **What it does not give.**
+  - The margin is thin, and the method tops out near 0.639.
+  - B is about 2^16000.
+  - It proves existence, not the rarity named in "why it matters".
+  - The constructive form is untouched. The bot's probe of explicit families
+    (repdigits, two-run roots, rational roots) finds none reaching 3/4 for
+    b = 2⁹ to 2¹⁴, and their best falls toward 0.671 as b grows.
+
+**Earlier observations.**
+- The baseline is a theorem
   ([typical coverage](../attack/h4-typical-coverage/REPORT.md)). For a uniform
   root, the share of labels occurring exactly j times tends in probability to
   e^{−1}/j!, so typical coverage is exactly 1 − 1/e.
 - The statement therefore asks for roots beating that by a fixed margin.
-- Rational "sweet-spot" roots should reach about 0.67b. Proving it needs
-  digit equidistribution along orbits of b modulo q³ that standard
-  exponential-sum bounds do not obviously supply.
+- Rational "sweet-spot" roots should reach about 0.67b. The proof above avoids
+  rational roots: it prescribes low digits and leaves the rest free.
 
 ### 7. Pandigital splits have no Fourier structure beyond the digit sum
 
@@ -220,6 +273,12 @@ c₀ = 8 and C = 240.
   whose phases cluster like this.
 - It concerns pandigital words, not actual pairs (n², n³): the pandigital half
   of a circle-method attack, with the half about squares and cubes still open.
+- **A second, independent proof** by wasabipesto's research bot, also in Lean.
+  - `Conj7.conj7_holds : Niceness.conj7`, with c₀ = 100 and C = 1024.
+  - It was rebuilt here against the unmodified statement files (Lean v4.36.0,
+    Mathlib v4.36.0), with standard axioms only.
+  - Its written version gives c₀ = 2 and C = 87 for every b ≥ 3, and shows
+    that c₀ = 1 fails at b = 3.
 
 **History and the original sketch.**
 - At b = 10, over all 2,903,040 splits, |F| = 1 exactly on the digit-sum
@@ -248,12 +307,28 @@ c₀ = 8 and C = 240.
 **Why it matters.** It calibrates, in a setting with known solutions, the
 factor m(m−1) that item 1 relies on.
 
-**Status.**
-- The smaller controls give (Q₀, Q₁) = (0, 9), (0, 9), (9, 127) and (10, 164)
-  in bases 12, 14, 18 and 20. The ratios at 18 and 20 are 1.28 and 1.37.
-- **Base 24 passes:** an exhaustive count over all 7.6×10⁹ sieve-passing
-  roots gives Q₀ = 60 and Q₁ = 2,040 (prediction 1,980), a normalized ratio
-  of 0.97. Bases 26 and 30 remain.
+**Status: settled** by exhaustive count, by wasabipesto's research bot
+([C8](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C8/README.md)). The counter was written without
+reading D1's.
+- **The counts.** Q₀ = 60, 91, 866 and Q₁ = 2,040, 3,651, 50,820 in bases 24,
+  26 and 30, so the normalized ratio is 0.971, 0.972 and 0.895, all inside
+  [½, 2].
+- **Checked here.**
+  - Every listed level-0 and level-1 root was re-verified with exact integers,
+    against code written from the Lean definitions.
+  - Q₀ agrees with D1's independent count, so the ratio is at most 2 for
+    certain. It could fall below ½ only if the counter had missed at least 44%
+    of the level-1 roots.
+  - The counter reproduces D1's (Q₀, Q₁) in bases 12, 14, 18, 20 and 24.
+  - The count itself (about 3 × 10¹³ candidates) was not re-run, and it is not
+    a Lean proof.
+- **What it shows.** The last step costs about the fair rate, nothing near
+  the fourfold allowance of item 1. Base 30 is 2.1σ low on that step (0.895 ±
+  0.031 against 0.960 from a model with the true edge digits): the whole gap
+  is Q₀ = 866 against 926.9, as in D1.
+- **Earlier.** The smaller controls give (Q₀, Q₁) = (0, 9), (0, 9), (9, 127)
+  and (10, 164) in bases 12, 14, 18 and 20; the ratios at 18 and 20 are 1.28
+  and 1.37. Base 24 was first counted here (7.6×10⁹ sieve-passing roots).
 
 ### 9. Pandigital cube counts
 
@@ -272,7 +347,27 @@ factor m(m−1) that item 1 relies on.
 - The random-digit model has been tested at exact hits only for squares, and
   only with repeated digits for cubes.
 
-**Status.**
+**Status: settled** by exhaustive count, by wasabipesto's research bot
+([CUBE](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/CUBE/README.md)). The counter was written without
+reading `pandigital_cubes.c`.
+- **The counts.** P₃(27) + P₃(28) + P₃(30) = 97 + 1,743 + 509 = 2,349,
+  against 2,338.16 predicted: a ratio of 1.005, inside [0.9, 1.1].
+- **Checked here.**
+  - Every listed cube was re-verified with exact integers, against code
+    written from the Lean definitions. So the total is at least 2,349, above
+    the lower limit of 2,104.
+  - It could pass the upper limit of 2,572 only if the counter had missed at
+    least 223 pandigital cubes.
+  - The counter reproduces the published counts in bases 24 and 26 (18 and
+    369).
+  - The count itself (about 2 × 10¹³ candidates) was not re-run, and it is
+    not a Lean proof.
+- **What it shows.** The 27% shortfall of bases 10–24 does not continue, so
+  the model holds for exact distinct-digit events across a whole cube. Near
+  misses come in at its rate too: 0.975 hits per one-repeat near miss, against
+  0.995.
+
+**Earlier observations.**
 - Pandigital cubes are possible exactly when b is even or v₂(b−1) ≡ 1
   (mod 3), so base 29 is excluded. For odd b, the digit sum forces 2-adic
   valuation v₂(b−1) − 1 on n³, which must be a multiple of 3; odd primes
@@ -281,8 +376,6 @@ factor m(m−1) that item 1 relies on.
   - Bases 10–24 come in 27% low (76 against 104.8), while one- and
     two-repeat near misses match the model.
   - Base 26 gives 369 against 384.3.
-- Settling the statement needs integer arithmetic beyond 128 bits and a few
-  days of computation.
 - D. Zelenskii (2 December 2026) gives the exact values β(27) = 35/39,
   β(28) = 2117/2184 and β(30) = 7827/8120, which fix the prediction at
   E₃(27) + E₃(28) + E₃(30) = 2,338.157.
@@ -297,11 +390,38 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   squares and cubes in a growing base.
 - It is the first step of the descent argument in item 1.
 
-**Status.**
-- Open. For b = 2ᵏ it counts the zero high bits of the k-bit blocks of n²
-  and n³.
-- Those blocks include the cube's middle third, so a proof needs a local
-  limit theorem for cube digits. Its fixed-base analogue is the open
+**Status: proved** by wasabipesto's research bot
+([C10/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C10/PROOF.md)).
+- **Checked in Lean.**
+  - `Conj10.conj10_holds : Niceness.conj10` compiles against the unmodified
+    statement files, with c = 1/8 and every b = 2ᵏ ≥ 2^80000, 4 ∤ k.
+  - Checked here on 11 December 2026 with Lean v4.36.0 and Mathlib v4.36.0:
+    `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
+  - The written proof, with c = 0.79 from k ≥ 36369, has been read only by AI
+    agents.
+- **Method.**
+  - Balance is a product condition over digit positions, so its Fourier
+    transform is a product over the digits of the frequency.
+  - That product carries little mass where the Weyl sum of n², n³ is large.
+  - An inverse theorem for cubic Weyl sums, proved with explicit constants,
+    puts every large sum near a rational with small denominator.
+  - Near dyadic rationals the middle digits act as fair bits; near the others
+    the product is exponentially small.
+  - What is left is a binomial count, shifted by the 2,820 edge digits. This
+    avoids the local limit theorem for cube digits anticipated below.
+- **What it gives.**
+  - The first exact-value result for a digit statistic of squares and cubes
+    in a growing base.
+  - The rate √(2/(πb))(1 + o(1)) of fair coin flips.
+- **What it does not give.**
+  - Anything below b = 2^36369 (2^80000 in Lean), or outside powers of two.
+  - More than the first step of the descent in item 1: pair-balance and the
+    level-by-level inequalities are untouched.
+
+**Earlier observations.**
+- For b = 2ᵏ it counts the zero high bits of the k-bit blocks of n² and n³.
+- Those blocks include the cube's middle third, so a proof seemed to need a
+  local limit theorem for cube digits. Its fixed-base analogue is the open
   Drmota–Mauduit–Rivat problem cited in item 5.
 
 ### 11. Collision-free endings of the two powers
@@ -375,6 +495,25 @@ have exactly b/2 output digits below b/2, for an absolute c > 0.
   digit c. The square and cube must end in different digits, so b ∤ c²(c−1).
   And if v ≥ 2 and c² = qb + r with q + r = b, the square ends in two equal
   digits.
+- D. Zelenskii (6 December 2026), with Gemini: the low digits of n² repeat
+  once v > (b−1)/gcd(c², b−1) + 2. It was submitted with −2; the +2 form is
+  the one that holds, checked for every base below 400.
+- D. Zelenskii (7 December 2026): q + r = b above is the same as
+  c² ≡ 1 (mod b−1) with c² ≠ b (the second part added in checking). So
+  c = b−2 is ruled out whenever v ≥ 2.
+- **Checked in every base up to 100,000** by wasabipesto's research bot
+  ([C12](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C12/SKETCH.md)): the only nice root of this form is
+  69 in base 10.
+  - **Reduction.** Each run forces digits of both powers at its own end. The
+    low v digits depend only on c, and the leading digits follow those of
+    (a/(b−1))² and (a/(b−1))³. That leaves 30,157 candidates for an exact
+    check.
+  - **Checked here.** The program was rerun, and the candidate list came out
+    identical. An independent checker written here confirmed that only 69 is
+    nice.
+  - **The hard cases** are final digits whose cube is nearly a simple fraction
+    of b−1, such as c = b−3. So a proof for every base needs more than a lemma
+    about each digit on its own.
 
 ## Data
 

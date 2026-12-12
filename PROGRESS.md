@@ -424,15 +424,22 @@ Proofs and scope are in [RESEARCH_LOG.md](RESEARCH_LOG.md) and
 ## Where to go next
 
 The niceness conjectures, twelve problems each precisely stated and ordered by
-importance, are in [conjectures/](conjectures/README.md). Two are settled:
-7 (pandigital Fourier structure) and 11 (collision-free endings) were proved
-by zeolite on 2 December 2026 and checked in Lean. All twelve
+importance, are in [conjectures/](conjectures/README.md). Six are settled:
+- 7 (pandigital Fourier structure) and 11 (collision-free endings), proved by
+  zeolite on 2 December 2026 and checked in Lean;
+- 10 (balance of the alphabet halves), proved by wasabipesto's research bot
+  ([wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures)) and checked in Lean;
+- 6 (atypically diverse roots, existence form), proved in writing by the same
+  bot, with its Lean proof in progress;
+- 8 and 9, the two finite calibrations, settled by the same bot's exhaustive
+  counts, both on the model.
+
+The same bot checked item 12 through base 100,000. All twelve
 are also stated in Lean 4 with Mathlib, with soundness lemmas for the
 definitions and checks against known values
 ([conjectures/lean](conjectures/lean/README.md)). The most important would settle the
 question (completing near misses, or a search beating meet-in-the-middle);
-the cheapest are finite calibrations, such as counts of pandigital cubes and
-of near misses for (n, n²).
+the cheapest were the finite calibrations, now done.
 
 The September directions are in [attack/directions](attack/directions/README.md).
 Their top item, exact (1,2)-nice hits, has since been resolved in the model's

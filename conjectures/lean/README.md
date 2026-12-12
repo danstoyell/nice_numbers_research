@@ -3,8 +3,15 @@
 All twelve conjectures of [../README.md](../README.md) stated in Lean 4 with
 Mathlib. Each is a `Prop`-valued definition `Niceness.conjN`, so settling
 conjecture N means proving `conjN` or `¬ conjN`. There is no `sorry` anywhere.
-Two have since been proved elsewhere and checked against these unmodified
-files: `conj7` and `conj11`, by zeolite on 2 December 2026 (see the table).
+Three have since been proved elsewhere and checked against these unmodified
+files (see the table):
+- `conj7` and `conj11`, by zeolite on 2 December 2026;
+- `conj10`, by wasabipesto's research bot, checked here on 11 December 2026,
+  which also has a second proof of `conj7`.
+
+`conj8` and `conj9` are settled by the same bot's exhaustive counts, which are
+not Lean proofs. `conj6` follows from its written proof; a Lean proof is in
+progress.
 
 ## Build
 
@@ -36,11 +43,11 @@ Pinned to Lean v4.36.0 and Mathlib v4.36.0. This is separate from
 | 3 | Middle uses the leftover alphabet | `conj3` | `MiddleUsesLeftover` |
 | 4 | Subquadratic join | `conj4` | Uses the cost model; `JoinPasses`, `JoinInput` |
 | 5 | k-nice numbers in a fixed base | `conj5` | `KNice`, `KFeasible` |
-| 6 | Atypically diverse roots | `conj6`, `conj6constructive` | |
-| 7 | Pandigital Fourier structure | `conj7` | `splits`, `splitFourier`, `phasesOutside`. **Proved**: [zeolite311/Nice7-proof](https://github.com/zeolite311/Nice7-proof) |
-| 8 | Last two labels for (n, n²) | `conj8` | The same `Q` with exponents (1, 2) |
-| 9 | Pandigital cube counts | `conj9` | E₃ as an exact rational |
-| 10 | Balance of the alphabet halves | `conj10` | |
+| 6 | Atypically diverse roots | `conj6`, `conj6constructive` | `conj6` proved in writing, not yet in Lean: [C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md). `conj6constructive` open |
+| 7 | Pandigital Fourier structure | `conj7` | `splits`, `splitFourier`, `phasesOutside`. **Proved**: [zeolite311/Nice7-proof](https://github.com/zeolite311/Nice7-proof); also [LEAN7/pkg](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN7/pkg) |
+| 8 | Last two labels for (n, n²) | `conj8` | The same `Q` with exponents (1, 2). True by exhaustive count, not a Lean proof: [C8](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C8/README.md) |
+| 9 | Pandigital cube counts | `conj9` | E₃ as an exact rational. True by exhaustive count, not a Lean proof: [CUBE](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/CUBE/README.md) |
+| 10 | Balance of the alphabet halves | `conj10` | **Proved**: `Conj10.conj10_holds` in [LEAN610/conj10](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN610/conj10), with c = 1/8 and b ≥ 2^80000 (Lean v4.36.0, standard axioms only) |
 | 11 | Collision-free endings | `conj11` | exp(o(p)) as ε-bounds on both sides. **Proved**: [zeolite311/Nice11-proof](https://github.com/zeolite311/Nice11-proof) |
 | 12 | Two constant runs | `conj12` | |
 
