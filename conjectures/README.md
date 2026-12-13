@@ -72,8 +72,8 @@ Q₀(b) ≥ Q₁(b) / (m(m−1)).
   arithmetic penalty for completing a one-swap near miss.
 - Together with Q₁(b) > 0 it gives a nice number in base b.
 - It is the decisive step of a descent argument: if pair-balanced roots exist
-  and Q_{j−1} ≥ R_j·Q_j/10 holds at every level j ≥ 2, existence follows in
-  every large base of ℬ.
+  and Q_{j−1} ≥ R_j·Q_j/10 holds at every level 2 ≤ j ≤ m/2, existence
+  follows in every large base of ℬ.
 
 **Status.**
 - The statement holds trivially at b = 32, where Q₀ = Q₁ = 0.
@@ -90,6 +90,12 @@ Q₀(b) ≥ Q₁(b) / (m(m−1)).
   - for (n, n²) at base 30 the last step runs at 0.895 ± 0.031 of the fair
     rate, against 0.960 from a model with the true edge digits.
   - Neither is near the fourfold allowance, but both are small bases.
+- D. Zelenskii (12 December 2026) asked whether the descent condition can
+  hold at every level j ≥ 2, since the counts should reverse at high levels.
+  The condition is measured against R_j, which already grows large as j nears
+  m/2, so the reversal is built in. But the range was loose: levels run only
+  to j = m/2, and R_j divides by zero at j = m/2 + 1. The descent now says
+  2 ≤ j ≤ m/2.
 
 ### 2. Beat meet-in-the-middle
 
@@ -544,8 +550,9 @@ in A_b have exactly b/2 output digits below b/2, for an absolute c > 0.
   once v > (b−1)/gcd(c², b−1) + 2. It was submitted with −2; the +2 form is
   the one that holds, checked for every base below 400.
 - D. Zelenskii (7 December 2026): q + r = b above is the same as
-  c² ≡ 1 (mod b−1) with c² ≠ b and c ≠ 1 (both exceptions added in
-  checking; c = 1 is already ruled out by the first filter). So c = b−2 is
+  c² ≡ 1 (mod b−1) with c² ≠ b and c ≠ 1. Both exceptions were added in
+  checking, and both are already ruled out by the first filter, since each
+  makes b divide c²(c−1), as he pointed out on 12 December. So c = b−2 is
   ruled out whenever v ≥ 2.
 - **Checked in every base up to 100,000** by wasabipesto
   ([C12](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C12/SKETCH.md)): the only nice root of this form is
