@@ -567,6 +567,18 @@ in A_b have exactly b/2 output digits below b/2, for an absolute c > 0.
   - **The hard cases** are final digits whose cube is nearly a simple fraction
     of b−1, such as c = b−3. So a proof for every base needs more than a lemma
     about each digit on its own.
+- D. Zelenskii (14 December 2026): if c³ < b, then v < c. Otherwise digit
+  c−1 of n², counted from the end, is c²·c = c³, the same as the last digit of
+  n³. Checked here in 22,460 cases up to base 399. The proof as submitted gives
+  the cube's end digits as c³(2i+1); they are c³(i+1)(i+2)/2, but only the
+  last, c³, is used.
+- D. Zelenskii (15 December 2026): if u = v, every prime p > 3 dividing b−1
+  divides a + c, or else n ≡ −1 (mod p). The digit-sum condition gives
+  p | n²(n+1), and n ≡ v(a+c) (mod p); p cannot divide v, because 5L = b + j
+  with 0 ≤ j ≤ 3, so 5L and b−1 share no factor above 4. The submitted proof
+  argues case by case and leans on an unproven lemma; this shorter route,
+  found in checking, needs neither. No counterexample among 12,441 roots in
+  A_b with u = v up to base 259.
 
 ## Data
 
