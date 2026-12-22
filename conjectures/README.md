@@ -18,7 +18,7 @@ Each problem below isolates one piece of that picture.
 
 **Settled so far.** Seven of the twelve (see each one's status):
 - 7 and 11, proved by zeolite on 2 December 2026 and checked in Lean;
-- 5, 6 (existence form) and 10, proved by wasabipesto and checked in Lean;
+- 5, 6 (both forms) and 10, proved by wasabipesto and checked in Lean;
 - 8 and 9, settled by wasabipesto's exhaustive counts.
 
 The rest are open. wasabipesto's work is in
@@ -237,7 +237,8 @@ sufficiently large k whose length and digit-sum conditions are satisfiable.
 **Why it matters.** It would be the first rigorous exponentially rare digit
 event for squares and cubes in a growing base.
 
-**Status: proved** (existence form) by wasabipesto
+**Status: proved**, both forms, by wasabipesto: the existence form on
+11 December 2026, the constructive form on 16 December, both in Lean
 ([LEAN610/conj6](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN610/conj6),
 [C6/PROOF.md](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C6/PROOF.md)).
 - **Checked in Lean.**
@@ -268,9 +269,22 @@ event for squares and cubes in a growing base.
     methods top out near 0.64.
   - The threshold, 2^100, is still far beyond any searchable base.
   - It proves existence, not the rarity named in "why it matters".
-  - The constructive form is untouched. wasabipesto's probe of explicit families
-    (repdigits, two-run roots, rational roots) finds none reaching 3/4 for
-    b = 2⁹ to 2¹⁴, and their best falls toward 0.671 as b grows.
+- **The constructive form** is `Conj6Full.conj6constructive :
+  Niceness.conj6constructive`
+  ([F6FULL/conj6full](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/F6FULL/conj6full)),
+  against the statement files at commit 7eb2feab, unchanged since.
+  - By wasabipesto's build log it compiles, and `#print axioms` lists only the
+    standard three, so nothing in it rests on `sorry`. Not rebuilt here (about
+    52 GB). The independent checker nanoda accepted the reduction step, not
+    the whole assembly.
+  - Every b = 2ᵏ in ℬ, with a program of cost at most 5191·b³. From k = 36
+    the program is explicit: a root built from blocks whose square and cube
+    digits are provably distinct, about 0.82b distinct values from k = 42 in
+    the written proof.
+  - For the 25 smaller exponents the program is a table of stored roots, each
+    checked in Lean, but the proof only shows such a table exists; it cannot
+    be printed from the proof.
+  - No person has read it: Lean kernel and AI audits only.
 
 **Earlier observations.**
 - The baseline is a theorem
@@ -579,6 +593,23 @@ in A_b have exactly b/2 output digits below b/2, for an absolute c > 0.
   argues case by case and leans on an unproven lemma; this shorter route,
   found in checking, needs neither. No counterexample among 12,441 roots in
   A_b with u = v up to base 259.
+- **Claimed settled** by wasabipesto (19 December 2026): an exact search of
+  every base up to 16,000,000, and above that a written proof with computed
+  parts, mostly contributed by another AI model (Lumen, GPT-6) and refereed
+  only by AI. In Lean it is conditional: `F12S.conj12_of_remaining11` derives
+  the statement from 20 hypotheses that Lean does not prove, three of them
+  the searches. So it stays open here.
+- D. Zelenskii (18 December 2026): the bound v < c of 14 December also holds
+  when b ≤ c³ < b + c². Then digit c−1 of n², counted from the end, is c³ − b,
+  the last digit of n³, because the digit before it does not overflow.
+  Checked here in 3,006 cases up to base 1,499.
+- D. Zelenskii (21 December 2026): let B = b−1 for even b and (b−1)/8 for odd
+  b, and suppose B is prime. Then the final digits c with c³ ≡ 8 (mod b−1)
+  and v ≥ 2 are among 2B+2, 4B+2, 6B+2 and kB + 2ω, kB + B − 2 − 2ω, where ω
+  is a cube root of 1 mod B other than 1. This is one of the hard families in
+  wasabipesto's proof (the cube roots of ±8). It also follows directly: with
+  B prime, c³ ≡ 8 (mod B) means (c/2)³ ≡ 1, so c ≡ 2, 2ω or 2ω² (mod B).
+  Checked here in every admissible base below 6,000 where B is prime.
 
 ## Data
 
