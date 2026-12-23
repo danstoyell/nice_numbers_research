@@ -1,0 +1,1099 @@
+⚠ [18250/19238] Built Completion (20s)
+warning: Completion.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Completion.lean:410:0: 'Niceness.Audit.Completion.weighted_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completion.lean:411:0: 'Niceness.Audit.Completion.completion_count_injections' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completion.lean:412:0: 'Niceness.Audit.Completion.projection_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Completion.lean:413:0: 'Niceness.Audit.Completion.projected_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/19238] Built Contour (20s)
+warning: Contour.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/19238] Built Exterior (20s)
+warning: Exterior.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/19238] Built NicenessConjectures.Basic (4.3s)
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/19238] Ran NicenessConjectures.Basic:irArts
+warning: NicenessConjectures/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/19238] Built NicenessConjectures.Machine (4.3s)
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/19238] Ran NicenessConjectures.Machine:irArts
+warning: NicenessConjectures/Machine.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/19238] Ran Contour:irArts
+warning: Contour.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/19238] Ran Completion:irArts
+warning: Completion.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/19238] Ran Exterior:irArts
+warning: Exterior.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/19238] Built IntegralCircle (5.5s)
+warning: IntegralCircle.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/19238] Built IntegralRound (6.3s)
+warning: IntegralRound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/19238] Ran IntegralRound:irArts
+warning: IntegralRound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/19238] Ran IntegralCircle:irArts
+warning: IntegralCircle.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18264/19238] Built LowArithmetic (7.1s)
+✔ [18265/19238] Built NicenessConjectures.Statements (6.7s)
+✔ [18268/19238] Built IntegralPotential (6.6s)
+✔ [18269/19238] Built IntegralSparse (5.8s)
+✔ [18272/19238] Built NicenessConjectures.Lemmas (7.4s)
+✔ [18274/19238] Built IntegralExtract (8.5s)
+✔ [18275/19238] Built LowFourier (16s)
+✔ [18276/19238] Built Binary (4.9s)
+✔ [18277/19238] Built Costs (6.1s)
+✔ [18278/19238] Built Separation (5.0s)
+✔ [18279/19238] Built Floors (4.9s)
+✔ [18280/19238] Built Strips (7.0s)
+✔ [18281/19238] Built Shift (5.5s)
+✔ [18282/19238] Built Pinning (4.6s)
+✔ [18283/19238] Built Depth (3.9s)
+✔ [18284/19238] Built Pivot (4.7s)
+ℹ [18285/19238] Built JointHeight (5.1s)
+info: JointHeight.lean:110:0: 'Niceness.Audit.JointHeight.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JointHeight.lean:111:0: 'Niceness.Audit.JointHeight.shift_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JointHeight.lean:112:0: 'Niceness.Audit.JointHeight.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18286/19238] Built Estimate (5.8s)
+✔ [18287/19238] Built Sieve (4.9s)
+✔ [18289/19238] Built RAMBound (4.5s)
+✔ [18304/19238] Built Levels (5.6s)
+✔ [18305/19238] Built IntegralBound (6.2s)
+✔ [18306/19238] Built Energy (8.7s)
+✔ [18307/19238] Built LowMix (11s)
+✔ [18308/19238] Built CubeAxes (7.8s)
+✔ [18312/19238] Built Elimination (8.2s)
+✔ [18316/19238] Built Interval (9.9s)
+✔ [18317/19238] Built Consequences (8.0s)
+✔ [18318/19238] Built Dual (9.4s)
+✔ [18322/19238] Built LowCurve (27s)
+✔ [18324/19238] Built Row (4.5s)
+✔ [18326/19238] Built IntegralMatrix (4.2s)
+✔ [18328/19238] Built Ratio (6.3s)
+✔ [18330/19238] Built WeylLinear (4.7s)
+✔ [18332/19238] Built Removal (5.1s)
+✔ [18334/19238] Built IntegralCompress (4.3s)
+✔ [18335/19238] Built Joint (6.2s)
+✔ [18336/19238] Built WeylRecurrence (6.2s)
+✔ [18339/19238] Built WeylShift (5.4s)
+✔ [18342/19238] Built FloorRow (4.5s)
+✔ [18343/19238] Built AllRows (4.7s)
+✔ [18344/19238] Built IntegralNet (6.0s)
+✔ [18348/19238] Built Assembly (4.0s)
+✔ [18350/19238] Built WeylCorrelation (4.6s)
+✔ [18352/19238] Built GroupRows (4.2s)
+✔ [18353/19238] Built IntegralEntropy (5.3s)
+✔ [18354/19238] Built Words (4.5s)
+✔ [18357/19238] Built WeylQuadratic (5.5s)
+✔ [18360/19238] Built ManyLayer (5.2s)
+✔ [18362/19238] Built IntegralFunctional (5.5s)
+✔ [18363/19238] Built TokenKernel (4.0s)
+⚠ [18364/19238] Built ManyHits (4.7s)
+warning: ManyHits.lean:44:20: Variable name `hn` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18365/19238] Built WeylDifference (5.6s)
+✔ [18366/19238] Built UpperSlopeLinear (6.4s)
+✔ [18369/19238] Built UpperSlopeDelta (5.8s)
+✔ [18374/19238] Built ManyGroup (4.8s)
+✔ [18375/19238] Built ManyCost (4.4s)
+⚠ [18376/19238] Built AuxNice3 (159s)
+warning: AuxNice3.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Log` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Analysis.Complex.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Data.Nat.Digits.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18377/19238] Built PermAverage (4.5s)
+✔ [18378/19238] Built LowTokens (4.7s)
+✔ [18379/19238] Built ManyDensity (4.1s)
+✔ [18380/19238] Built Bands (5.7s)
+⚠ [18381/19238] Ran AuxNice3:irArts
+warning: AuxNice3.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Log` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Analysis.Complex.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Data.Nat.Digits.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: AuxNice3.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18387/19238] Built ManyLeading (4.5s)
+✔ [18390/19238] Built WeylHeight (4.8s)
+✔ [18391/19238] Built UpperSlopePairs (4.5s)
+✔ [18392/19238] Built UpperSlopeArc (5.3s)
+✔ [18393/19238] Built ManyElim (4.7s)
+✔ [18394/19238] Built ManyApprox (4.0s)
+✔ [18395/19238] Built AuxParameters (4.3s)
+ℹ [18400/19238] Built LowTransfer (5.1s)
+info: LowTransfer.lean:198:0: 'Niceness.Audit.Low.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18404/19238] Built FiniteBound (4.8s)
+✔ [18405/19238] Built ManyExtrapolate (4.9s)
+✔ [18406/19238] Built PermGroups (6.8s)
+ℹ [18407/19238] Built WeylLarge (5.4s)
+info: WeylLarge.lean:168:0: 'Niceness.Audit.Weyl.large_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18409/19238] Built UpperSlopeDetect (5.6s)
+✔ [18414/19238] Built ManyDirections (5.2s)
+✔ [18415/19238] Built IntegralJoint (6.2s)
+✔ [18416/19238] Built LowStart (7.2s)
+✔ [18418/19238] Built Compatibility (6.6s)
+✔ [18422/19238] Built AuxGuardPhases (12s)
+✔ [18423/19238] Built UpperSlopeGap (4.6s)
+✔ [18424/19238] Built ManyFiber (4.6s)
+✔ [18427/19238] Built ManyEndpoint (4.5s)
+ℹ [18430/19238] Built IntegralConclusion (4.2s)
+info: IntegralConclusion.lean:88:0: 'Niceness.Audit.Circle.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntegralConclusion.lean:89:0: 'Niceness.Audit.Circle.coefficient_from_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntegralConclusion.lean:90:0: 'Niceness.Audit.Circle.discrepancy_of_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18431/19238] Built Diagonal (5.0s)
+ℹ [18434/19238] Built LowInit (7.2s)
+info: LowInit.lean:139:0: 'Niceness.Audit.Low.inventory_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18436/19238] Built ManyRoute (5.9s)
+✔ [18437/19238] Built UpperSlopeScale (5.4s)
+✔ [18438/19238] Built AuxEntropy (9.6s)
+✔ [18442/19238] Built FrequencySum (4.2s)
+✔ [18443/19238] Built IntegralDetector (5.2s)
+✔ [18446/19238] Built ManyCubic (4.9s)
+ℹ [18448/19238] Built LowShift (5.1s)
+info: LowShift.lean:250:0: 'Niceness.Audit.Low.decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18449/19238] Built UpperSlopeTests (5.8s)
+✔ [18450/19238] Built GramDual (6.2s)
+✔ [18451/19238] Built PermAlphabet (6.9s)
+✔ [18453/19238] Built SeparationPair (5.3s)
+✔ [18458/19238] Built AuxSquare (12s)
+✔ [18459/19238] Built IntegralApprox (4.9s)
+✔ [18460/19238] Built ManyTight (4.3s)
+ℹ [18461/19238] Built LowSieve (5.3s)
+info: LowSieve.lean:178:0: 'Niceness.Audit.Low.decouple_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18462/19238] Built UpperSlopePowers (3.9s)
+✔ [18465/19238] Built UpperSlopeFamily (4.8s)
+✔ [18469/19238] Built TariffBase (4.7s)
+✔ [18471/19238] Built PhaseEscape (4.7s)
+✔ [18472/19238] Built PermTokens (5.0s)
+✔ [18473/19238] Built IntegralCover (5.9s)
+✔ [18474/19238] Built ManyFreeze (5.3s)
+✔ [18479/19238] Built MiddleRate (4.5s)
+✔ [18482/19238] Built WeylMasks (3.8s)
+✔ [18483/19238] Built UpperSlopePair (4.3s)
+ℹ [18484/19238] Built LowExterior (6.1s)
+info: LowExterior.lean:170:0: 'Niceness.Audit.Low.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18485/19238] Built BlockPairs (6.0s)
+✔ [18486/19238] Built PermSparse (6.9s)
+✔ [18487/19238] Built Tariff (9.4s)
+✔ [18488/19238] Built AuxIntercept (22s)
+ℹ [18496/19238] Built IntegralProducts (5.3s)
+info: IntegralProducts.lean:80:0: 'Niceness.Audit.Circle.dual_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntegralProducts.lean:81:0: 'Niceness.Audit.Circle.uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntegralProducts.lean:82:0: 'Niceness.Audit.Circle.coefficient_from_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntegralProducts.lean:83:0: 'Niceness.Audit.Circle.discrepancy_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18497/19238] Built ManyInverse (4.4s)
+✔ [18498/19238] Built UpperNormalize (4.1s)
+✔ [18499/19238] Built WeylSieve (3.0s)
+✔ [18501/19238] Built LowBag (4.6s)
+✔ [18506/19238] Built MixingRange (4.1s)
+✔ [18507/19238] Built PermCode (5.8s)
+ℹ [18508/19238] Built IntegralCharacter (5.1s)
+info: IntegralCharacter.lean:115:0: 'Niceness.Audit.Circle.discrepancy_of_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18512/19238] Built WeylVariation (5.3s)
+✔ [18513/19238] Built Decode (5.6s)
+✔ [18514/19238] Built PermDense (5.0s)
+✔ [18515/19238] Built AuxCube (14s)
+✔ [18520/19238] Built PermActual (3.8s)
+✔ [18521/19238] Built IntegralU2 (4.4s)
+ℹ [18522/19238] Built WeylMasked (4.4s)
+info: WeylMasked.lean:115:0: 'Niceness.Audit.Weyl.masked_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18525/19238] Built SignedBlocks (4.3s)
+✔ [18528/19238] Built PermReserve (4.6s)
+✔ [18529/19238] Built ManyRegion (5.7s)
+✔ [18530/19238] Built IntegralShift (5.0s)
+✔ [18534/19238] Built BlockSeries (4.3s)
+✔ [18535/19238] Built PermCollision (4.9s)
+✔ [18536/19238] Built AuxWeyl (14s)
+✔ [18540/19238] Built ManyCover (4.9s)
+ℹ [18541/19238] Built IntegralFourier (4.5s)
+info: IntegralFourier.lean:90:0: 'Niceness.Audit.Circle.real_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntegralFourier.lean:91:0: 'Niceness.Audit.Circle.far_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18544/19238] Built SparseSeries (4.3s)
+✔ [18546/19238] Built CarryDiff (4.6s)
+✔ [18548/19238] Built LargeSieve (4.5s)
+✔ [18550/19238] Built CarryRigid (4.0s)
+✔ [18551/19238] Built AuxVertical (12s)
+✔ [18552/19238] Built SparsePrice (7.6s)
+✔ [18556/19238] Built ClearDyadic (4.9s)
+✔ [18558/19238] Built LargeSievePair (4.2s)
+✔ [18559/19238] Built ManyPhase (5.2s)
+✔ [18560/19238] Built CarryDegree (7.8s)
+✔ [18562/19238] Built ChooseBlocks (10s)
+✔ [18566/19238] Built AuxComparison (13s)
+✔ [18567/19238] Built GridGram (7.5s)
+✔ [18568/19238] Built LowHead (62s)
+✔ [18570/19238] Built PermMass (5.4s)
+✔ [18574/19238] Built ManyScalar (4.4s)
+✔ [18575/19238] Built CarryParseval (4.6s)
+✔ [18576/19238] Built AuxAvoidance (3.1s)
+✔ [18577/19238] Built MixConstants (5.4s)
+✔ [18581/19238] Built GridRestore (4.7s)
+✔ [18584/19238] Built PermMasks (5.2s)
+✔ [18585/19238] Built PermScale (4.0s)
+✔ [18586/19238] Built LowBand (8.3s)
+✔ [18587/19238] Built ManyScalarProduct (4.9s)
+✔ [18588/19238] Built ManyCut (4.0s)
+✔ [18589/19238] Built ManyCorrelation (4.6s)
+✔ [18590/19238] Built CarryInverse (5.8s)
+✔ [18598/19238] Built MixBoth (5.8s)
+✔ [18599/19238] Built PermProjection (5.3s)
+✔ [18600/19238] Built CutTransform (10s)
+ℹ [18602/19238] Built LowHeadInit (5.6s)
+info: LowHeadInit.lean:172:0: 'Niceness.Audit.Low.head_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18606/19238] Built AuxReserved (13s)
+✔ [18607/19238] Built ManyGrid (4.2s)
+✔ [18608/19238] Built CarryRows (4.5s)
+ℹ [18609/19238] Built MixingTheorem (4.5s)
+info: MixingTheorem.lean:72:0: 'Niceness.Audit.Joint.mixing_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18613/19238] Built PermSplice (5.1s)
+✔ [18616/19238] Built BridgeInput (4.4s)
+✔ [18617/19238] Built LowCoeff (4.1s)
+ℹ [18618/19238] Built LowComplete (5.9s)
+info: LowComplete.lean:197:0: 'Niceness.Audit.Low.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowComplete.lean:198:0: 'Niceness.Audit.Low.eventual_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18622/19238] Built ManyPartition (5.6s)
+✔ [18624/19238] Built AuxSpectrum (6.7s)
+✔ [18625/19238] Built CarryBoxes (5.7s)
+✔ [18626/19238] Built PermInside (4.9s)
+ℹ [18629/19238] Built OneRemaining (4.3s)
+info: OneRemaining.lean:65:0: 'Niceness.Audit.Joint.of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneRemaining.lean:66:0: 'Niceness.Audit.Joint.of_product_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18631/19238] Built InnerMass (5.1s)
+✔ [18634/19238] Built BridgeWeights (6.9s)
+ℹ [18635/19238] Built ManyPolynomial (4.2s)
+info: ManyPolynomial.lean:61:0: 'Niceness.Audit.Many.cut_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ManyPolynomial.lean:62:0: 'Niceness.Audit.Many.input_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ManyPolynomial.lean:63:0: 'Niceness.Audit.Many.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18637/19238] Built PermReplace (4.5s)
+✔ [18640/19238] Built CarryChildren (4.8s)
+✔ [18642/19238] Built TierMass (5.1s)
+✔ [18644/19238] Built ManyHeight (6.1s)
+✔ [18645/19238] Built PermExterior (6.6s)
+✔ [18648/19238] Built CarryPhase (5.0s)
+✔ [18649/19238] Built AuxInclusion (12s)
+✔ [18652/19238] Built ManyWeyl (4.6s)
+✔ [18653/19238] Built TierPrice (5.6s)
+✔ [18656/19238] Built PermBands (5.2s)
+✔ [18657/19238] Built CarryJump (4.9s)
+✔ [18660/19238] Built TierSum (4.3s)
+✔ [18661/19238] Built ManySignal (5.1s)
+✔ [18663/19238] Built BridgeNormalize (4.2s)
+✔ [18666/19238] Built AuxCarries (7.8s)
+✔ [18667/19238] Built CarryStep (4.6s)
+✔ [18670/19238] Built PermMany (4.0s)
+✔ [18672/19238] Built TierAll (4.5s)
+✔ [18673/19238] Built ManyMoment (4.7s)
+✔ [18675/19238] Built BridgeIdentity (5.2s)
+✔ [18678/19238] Built AuxWindows (6.2s)
+✔ [18679/19238] Built CarryScale (4.9s)
+ℹ [18682/19238] Built PermFar (6.4s)
+info: PermFar.lean:97:0: 'Niceness.Audit.Circle.absolute_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PermFar.lean:98:0: 'Niceness.Audit.Circle.many_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PermFar.lean:99:0: 'Niceness.Audit.Circle.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PermFar.lean:100:0: 'Niceness.Audit.Circle.projected_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PermFar.lean:101:0: 'Niceness.Audit.Circle.discrepancy_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18684/19238] Built TierInverse (5.3s)
+✔ [18686/19238] Built ManyExceptional (5.2s)
+ℹ [18688/19238] Built BridgeConclusion (5.6s)
+info: BridgeConclusion.lean:113:0: 'Niceness.SparseWork.sparse_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18689/19238] Built CarryTwist (5.4s)
+✔ [18692/19238] Built SparseCut (5.6s)
+✔ [18694/19238] Built ManyRate (5.9s)
+✔ [18695/19238] Built AuxMiddle (10s)
+✔ [18698/19238] Built CarryMean (5.4s)
+✔ [18700/19238] Built GuardScales (5.1s)
+✔ [18702/19238] Built WordCut (4.1s)
+✔ [18704/19238] Built ManyScaling (5.5s)
+✔ [18706/19238] Built WeightedRows (5.7s)
+✔ [18708/19238] Built CarryTriple (6.3s)
+✔ [18710/19238] Built ManyTail (6.3s)
+✔ [18712/19238] Built AuxFourCorners (10s)
+ℹ [18714/19238] Built ManyRoots (5.2s)
+info: ManyRoots.lean:38:0: 'Niceness.Audit.Many.exceptional_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18716/19238] Built CarryGap (13s)
+✔ [18718/19238] Built ManyDiscard (6.0s)
+✔ [18720/19238] Built CarryWord (3.7s)
+✔ [18722/19238] Built AuxSpatial (15s)
+✔ [18724/19238] Built CarryRun (3.9s)
+✔ [18726/19238] Built CarryContraction (3.9s)
+✔ [18728/19238] Built CarryFar (3.8s)
+✔ [18730/19238] Built ManyPacket (4.7s)
+✔ [18732/19238] Built MiddleGate (4.7s)
+✔ [18734/19238] Built ManyWindows (4.2s)
+✔ [18735/19238] Built CarryMixed (4.6s)
+✔ [18738/19238] Built AuxShear (21s)
+✔ [18740/19238] Built AssembleCut (41s)
+✔ [18742/19238] Built MiddleEnergy (3.7s)
+✔ [18744/19238] Built CarryCauchy (3.8s)
+✔ [18746/19238] Built UpperDerivative (4.1s)
+✔ [18748/19238] Built CarryGrid (4.5s)
+ℹ [18750/19238] Built SparseAll (6.2s)
+info: SparseAll.lean:83:0: 'Niceness.SparseWork.sparse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18752/19238] Built CarryCell (4.1s)
+✔ [18754/19238] Built CarryBoundary (4.4s)
+ℹ [18756/19238] Built TwoProducts (3.6s)
+info: TwoProducts.lean:23:0: 'Niceness.Audit.of_original_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18758/19238] Built AuxUntwisted (13s)
+✔ [18760/19238] Built CarryApprox (3.7s)
+✔ [18762/19238] Built CarryUniform (3.7s)
+✔ [18764/19238] Built AuxLinearWords (14s)
+✔ [18766/19238] Built BucketExact (1.4s)
+✔ [18768/19238] Built BucketKernel (1.7s)
+✔ [18769/19238] Built BucketGroup (1.8s)
+✔ [18772/19238] Built BucketClose (2.3s)
+✔ [18774/19238] Built UpperSlopeSelect (4.0s)
+✔ [18776/19238] Built BucketRow (2.0s)
+✔ [18778/19238] Built BucketLift (1.8s)
+✔ [18780/19238] Built UpperSlopeDiscard (4.3s)
+✔ [18782/19238] Built BucketGrid (1.7s)
+✔ [18784/19238] Built BucketFour (1.6s)
+✔ [18786/19238] Built BucketFreeze (1.4s)
+✔ [18788/19238] Built AuxDistribution (11s)
+✔ [18790/19238] Built PairedCell (1.8s)
+✔ [18792/19238] Built Particle (1.6s)
+✔ [18793/19238] Built UpperScale (1.8s)
+✔ [18796/19238] Built PairedSecond (1.6s)
+✔ [18797/19238] Built AuxWindowRemoval (3.3s)
+✔ [18799/19238] Built PairedFirst (1.7s)
+✔ [18802/19238] Built ParticleMass (1.5s)
+✔ [18804/19238] Built UpperWave (2.1s)
+✔ [18806/19238] Built PairedFourth (1.7s)
+✔ [18808/19238] Built ParticleEdge (1.7s)
+✔ [18810/19238] Built UpperMass (2.1s)
+ℹ [18812/19238] Built PairedFreeze (1.8s)
+info: PairedFreeze.lean:45:0: 'Niceness.Audit.Paired.preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18813/19238] Built ParticleError (1.0s)
+✔ [18816/19238] Built BucketDrift (2.3s)
+✔ [18818/19238] Built UpperCoefficient (2.2s)
+✔ [18820/19238] Built UpperSlopeMass (4.2s)
+✔ [18822/19238] Built BucketTranslate (1.7s)
+✔ [18824/19238] Built AuxIteration (8.1s)
+✔ [18826/19238] Built BucketMoment (1.7s)
+✔ [18827/19238] Built ProgressionOuter (1.9s)
+✔ [18830/19238] Built UpperSlopePool (4.4s)
+✔ [18832/19238] Built ManyLinear (3.8s)
+✔ [18834/19238] Built BucketColumn (3.8s)
+✔ [18836/19238] Built ManyCombined (3.5s)
+✔ [18838/19238] Built BucketToll (3.7s)
+✔ [18840/19238] Built AuxShiftLaws (14s)
+✔ [18842/19238] Built BucketTotal (3.6s)
+✔ [18843/19238] Built ProgressionLocal (3.8s)
+✔ [18846/19238] Built ManyPicks (3.9s)
+✔ [18847/19238] Built ProgressionLaw (3.9s)
+✔ [18850/19238] Built ProgressionGrid (4.2s)
+✔ [18852/19238] Built BucketSquare (4.3s)
+✔ [18854/19238] Built ProgressionStep (4.6s)
+✔ [18855/19238] Built ProgressionSparse (3.8s)
+⚠ [18858/19238] Built BucketReduction (4.1s)
+warning: BucketReduction.lean:28:2: Unused tactic linter: `<;>` can be replaced with `;`.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: BucketReduction.lean:28:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: BucketReduction.lean:52:0: 'Niceness.Audit.Bucket.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18859/19238] Built ProgressionTag (3.9s)
+✔ [18861/19238] Built ManyPath (3.8s)
+✔ [18864/19238] Built ProgressionAverage (4.0s)
+✔ [18866/19238] Built ProgressionAlign (4.8s)
+✔ [18868/19238] Built AuxSlopes (17s)
+⚠ [18870/19238] Built ParticlePath (3.5s)
+warning: ParticlePath.lean:35:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ParticlePath.lean:35:58: Unused tactic linter: `<;>` can be replaced with `;`.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18871/19238] Built ManyPathLaw (4.1s)
+ℹ [18872/19238] Built Progression (3.8s)
+info: Progression.lean:48:0: 'Niceness.Audit.Progression.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18876/19238] Built ProgressionMode (4.1s)
+✔ [18877/19238] Built UpperSlopeAux (4.4s)
+✔ [18880/19238] Built ParticleMode (3.0s)
+✔ [18881/19238] Built ManyPhaseBox (4.1s)
+✔ [18882/19238] Built ProgressionComplex (3.7s)
+✔ [18883/19238] Built ProgressionTail (4.6s)
+✔ [18888/19238] Built AuxDense (9.5s)
+✔ [18889/19238] Built StripSlopeDetect (4.7s)
+✔ [18890/19238] Built PairedSlopeDetect (4.8s)
+⚠ [18893/19238] Built ParticleExpand (4.5s)
+warning: ParticleExpand.lean:54:25: This simp argument is unused:
+  Fintype.card_fun
+Hint: Omit it from the simp argument list.
+  [apply] simp [Progression.Path]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [18896/19238] Built ManyAngles (4.3s)
+✔ [18897/19238] Built ManyPathDetect (3.8s)
+✔ [18898/19238] Built UpperWindow (2.2s)
+✔ [18900/19238] Built ProgressionBias (4.7s)
+✔ [18904/19238] Built UpperPair (4.1s)
+✔ [18905/19238] Built AuxCentered (6.5s)
+✔ [18906/19238] Built PairedSlopeScale (4.8s)
+✔ [18907/19238] Built ParticleMean (3.7s)
+✔ [18908/19238] Built ManyPerturb (3.9s)
+✔ [18912/19238] Built UpperBoundary (1.7s)
+✔ [18916/19238] Built UpperTarget (2.2s)
+✔ [18917/19238] Built ManyX (3.9s)
+✔ [18918/19238] Built ProgressionShift (3.7s)
+✔ [18919/19238] Built UpperAverage (3.9s)
+✔ [18920/19238] Built PairedSlopeArc (4.6s)
+✔ [18924/19238] Built PairedSlopeCancel (4.0s)
+✔ [18928/19238] Built UpperArc (2.2s)
+✔ [18929/19238] Built ParticleGap (4.4s)
+✔ [18930/19238] Built UpperDigit (1.8s)
+ℹ [18931/19238] Built ManyModes (4.2s)
+info: ManyModes.lean:38:0: 'Niceness.Audit.Many.mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18933/19238] Built UpperFees (4.0s)
+✔ [18935/19238] Built UpperCost (4.1s)
+✔ [18940/19238] Built AuxSelection (10s)
+✔ [18941/19238] Built ProgressionEdge (1.7s)
+✔ [18942/19238] Built UpperRetained (3.5s)
+✔ [18943/19238] Built PairedSlopeSquare (3.9s)
+✔ [18948/19238] Built ParticleShift (3.6s)
+✔ [18950/19238] Built ManyStrip (3.7s)
+✔ [18951/19238] Built AuxLegalDense (2.4s)
+ℹ [18952/19238] Built ManyPaired (4.1s)
+info: ManyPaired.lean:45:0: 'Niceness.Audit.Many.paired_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18953/19238] Built ProgressionWindow (3.6s)
+✔ [18954/19238] Built ProgressionPower (2.1s)
+✔ [18955/19238] Built UpperSlopeInput (3.6s)
+✔ [18962/19238] Built StripPower (5.7s)
+✔ [18963/19238] Built PairedSlopeTests (4.7s)
+⚠ [18964/19238] Built ParticleProduct (3.5s)
+warning: ParticleProduct.lean:13:0: automatically included section variable(s) unused in theorem `Niceness.Audit.Particle.cap_prod`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [18965/19238] Built ManyParticle (3.7s)
+✔ [18966/19238] Built MiddleDirect (4.2s)
+✔ [18967/19238] Built ProgressionStage (3.6s)
+✔ [18970/19238] Built ProgressionCouple (3.8s)
+✔ [18976/19238] Built ProgressionEdges (3.6s)
+✔ [18977/19238] Built UpperBand (3.7s)
+✔ [18978/19238] Built UpperSlopeReady (3.6s)
+✔ [18979/19238] Built ParticleAggregate (3.7s)
+✔ [18980/19238] Built PairedSlopeOffset (3.9s)
+✔ [18981/19238] Built PairedSlopeFamily (3.8s)
+ℹ [18982/19238] Built ManySingle (3.6s)
+info: ManySingle.lean:38:0: 'Niceness.Audit.Many.paired_particle' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18990/19238] Built ManyStripParticle (4.0s)
+warning: ManyStripParticle.lean:52:27: This simp argument is unused:
+  Fintype.card_fun
+Hint: Omit it from the simp argument list.
+  [apply] simp [Progression.Path]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: ManyStripParticle.lean:66:0: 'Niceness.Audit.Many.strip_particle' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18992/19238] Built ManyDefect (3.6s)
+✔ [18993/19238] Built MiddleSelected (3.8s)
+✔ [18994/19238] Built ProgressionMain (3.8s)
+✔ [18995/19238] Built UpperLayoutScale (4.1s)
+✔ [18996/19238] Built UpperActual (3.4s)
+✔ [18997/19238] Built UpperRoom (3.8s)
+✔ [18998/19238] Built UpperSlopeSize (3.7s)
+✔ [18999/19238] Built ParticlePrice (4.3s)
+✔ [19000/19238] Built ParticleCubic (3.9s)
+✔ [19004/19238] Built PairedSlopeOrbit (4.3s)
+✔ [19012/19238] Built PairedSlopeLaws (4.1s)
+ℹ [19013/19238] Built ManySmooth (3.8s)
+info: ManySmooth.lean:36:0: 'Niceness.Audit.Many.paired_smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19014/19238] Built ManyTransfer (3.7s)
+⚠ [19015/19238] Built ManyStripRoom (4.0s)
+warning: ManyStripRoom.lean:33:13: Variable name `hc` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [19016/19238] Built ProgressionPacket (3.5s)
+✔ [19017/19238] Built MiddleBudget (4.4s)
+✔ [19018/19238] Built ProgressionRow (3.7s)
+✔ [19025/19238] Built UpperLayoutGrowth (3.5s)
+✔ [19028/19238] Built UpperTaylor (3.0s)
+ℹ [19029/19238] Built UpperSlopeComplete (4.3s)
+info: UpperSlopeComplete.lean:71:0: 'Niceness.Audit.UpperSlope.Blocks.dyadic_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19030/19238] Built ManyConclusion (3.5s)
+info: ManyConclusion.lean:22:0: 'Niceness.Audit.Many.structured_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ManyConclusion.lean:23:0: 'Niceness.Audit.Many.to_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ManyConclusion.lean:24:0: 'Niceness.Audit.Many.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19034/19238] Built ParticleTotal (4.1s)
+ℹ [19035/19238] Built ProgressionPoint (3.9s)
+info: ProgressionPoint.lean:73:0: 'Niceness.Audit.Progression.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19038/19238] Built MiddleEstimate (4.4s)
+✔ [19040/19238] Built ManyAddresses (3.6s)
+✔ [19042/19238] Built UpperSlopeIntegrate (4.1s)
+✔ [19044/19238] Built MiddleWord (3.6s)
+✔ [19045/19238] Built ProgressionMass (3.0s)
+✔ [19047/19238] Built ManyRetain (3.9s)
+✔ [19050/19238] Built UpperFit (3.7s)
+✔ [19051/19238] Built UpperLayoutBudget (3.5s)
+ℹ [19052/19238] Built UpperSlopeEnergy (3.7s)
+info: UpperSlopeEnergy.lean:43:0: 'Niceness.Audit.UpperSlope.cell_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19053/19238] Built UpperLayoutCanonical (3.8s)
+✔ [19054/19238] Built UpperLayoutChoice (4.2s)
+✔ [19059/19238] Built MiddleBand (3.6s)
+✔ [19060/19238] Built MiddlePositions (4.1s)
+✔ [19063/19238] Built ProgressionRate (4.4s)
+ℹ [19064/19238] Built ManyLocalized (4.0s)
+info: ManyLocalized.lean:65:0: 'Niceness.Audit.Many.actual_many_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19068/19238] Built UpperCompare (3.9s)
+ℹ [19070/19238] Built UpperLayoutRate (3.0s)
+info: UpperLayoutRate.lean:87:0: 'Niceness.Audit.UpperLayout.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19071/19238] Built UpperLayoutPacket (3.5s)
+ℹ [19072/19238] Built UpperSlopeMean (3.7s)
+info: UpperSlopeMean.lean:71:0: 'Niceness.Audit.UpperSlope.cell_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19073/19238] Built ManyStripScale (3.8s)
+ℹ [19077/19238] Built MiddleFar (4.1s)
+info: MiddleFar.lean:52:0: 'Niceness.Audit.Core.actual_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19080/19238] Built ManyCorners (3.0s)
+info: ManyCorners.lean:53:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [19081/19238] Built UpperTargetRim (3.9s)
+✔ [19082/19238] Built UpperGround (3.7s)
+✔ [19083/19238] Built UpperLayoutBlocks (3.8s)
+✔ [19085/19238] Built ProgressionAggregate (3.7s)
+✔ [19090/19238] Built PairedLayoutScale (4.3s)
+✔ [19092/19238] Built MiddleUniform (3.9s)
+✔ [19094/19238] Built ManyStripPlan (4.1s)
+✔ [19096/19238] Built UpperFour (3.0s)
+✔ [19097/19238] Built ManyFour (4.7s)
+✔ [19098/19238] Built UpperLayoutValid (3.9s)
+✔ [19099/19238] Built ManyScales (4.0s)
+✔ [19100/19238] Built PairedNormalize (3.8s)
+✔ [19101/19238] Built ManyBudgets (4.0s)
+✔ [19102/19238] Built PairedLayoutF (4.4s)
+✔ [19103/19238] Built PairedLayoutChoice (4.9s)
+✔ [19112/19238] Built ManyStripLength (3.8s)
+ℹ [19113/19238] Built MiddlePrior (4.3s)
+info: MiddlePrior.lean:49:0: 'Niceness.Audit.Core.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19114/19238] Built ManyStripPick (4.5s)
+ℹ [19115/19238] Built UpperFinal (4.3s)
+info: UpperFinal.lean:42:0: 'Niceness.Audit.Upper.cell_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19116/19238] Built UpperLayoutCopy (4.0s)
+✔ [19117/19238] Built ProgressionPaired (4.6s)
+ℹ [19118/19238] Built ManyStripSmooth (4.3s)
+info: ManyStripSmooth.lean:73:0: 'Niceness.Audit.Many.strip_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19119/19238] Built ManyScaled (4.1s)
+info: ManyScaled.lean:50:0: 'Niceness.Audit.Many.scaled_smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [19121/19238] Built ParticleCopies (3.7s)
+warning: ParticleCopies.lean:45:0: automatically included section variable(s) unused in theorem `Niceness.Audit.Particle.input_eq`:
+  [NeZero b]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero b] in theorem ...
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [19130/19238] Built StripRegion (4.2s)
+✔ [19131/19238] Built PairedLayoutPacket (4.0s)
+✔ [19132/19238] Built PairedLayoutWeighted (4.3s)
+ℹ [19133/19238] Built OneProduct (3.7s)
+info: OneProduct.lean:40:0: 'Niceness.Audit.of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19134/19238] Built UpperLayoutFour (4.3s)
+ℹ [19137/19238] Built ProgressionFixed (4.0s)
+info: ProgressionFixed.lean:72:0: 'Niceness.Audit.Progression.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19138/19238] Built WindowWidth (3.9s)
+⚠ [19143/19238] Built ManyStripEdges (4.0s)
+warning: ManyStripEdges.lean:23:0: automatically included section variable(s) unused in theorem `Niceness.Audit.Many.strip_edges`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [19145/19238] Built ParticleEdges (4.1s)
+warning: ParticleEdges.lean:10:0: automatically included section variable(s) unused in theorem `Niceness.Audit.Particle.range_low`:
+  [NeZero b]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero b] in theorem ...
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ParticleEdges.lean:15:0: automatically included section variable(s) unused in theorem `Niceness.Audit.Particle.range_high`:
+  [NeZero b]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero b] in theorem ...
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [19148/19238] Built StripPieces (4.3s)
+✔ [19149/19238] Built PairedLayoutBands (4.7s)
+✔ [19150/19238] Built UpperLayoutMoment (4.0s)
+✔ [19151/19238] Built PairedLayoutBudget (3.9s)
+✔ [19154/19238] Built ProgressionAllowance (4.0s)
+✔ [19158/19238] Built StripBlock (4.2s)
+ℹ [19159/19238] Built ManyStripTotal (3.0s)
+info: ManyStripTotal.lean:49:0: 'Niceness.Audit.Many.strip_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [19160/19238] Built ParticleLift (3.0s)
+warning: ParticleLift.lean:13:0: automatically included section variable(s) unused in theorem `Niceness.Audit.Particle.movement`:
+  [NeZero b]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero b] in theorem ...
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [19161/19238] Built PairedLayoutCover (3.0s)
+✔ [19166/19238] Built WindowRate (3.8s)
+ℹ [19167/19238] Built UpperLayoutPlenty (4.1s)
+info: UpperLayoutPlenty.lean:62:0: 'Niceness.Audit.UpperLayout.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19168/19238] Built StripCost (3.9s)
+✔ [19169/19238] Built ManyStripValid (4.1s)
+✔ [19170/19238] Built StripTarget (3.8s)
+✔ [19173/19238] Built StripTaylor (4.4s)
+✔ [19178/19238] Built PairedLayoutRows (3.9s)
+✔ [19179/19238] Built PairedLayoutFull (3.8s)
+✔ [19180/19238] Built StripSlopeGap (8.3s)
+⚠ [19181/19238] Built WindowChoices (3.9s)
+warning: WindowChoices.lean:19:36: Variable name `hb` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [19185/19238] Built UpperComplete (3.7s)
+info: UpperComplete.lean:55:0: 'Niceness.Audit.UpperLayout.upper_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19188/19238] Built ManyStripRates (3.7s)
+✔ [19189/19238] Built ManyStripGap (3.5s)
+✔ [19190/19238] Built StripEdges (3.6s)
+✔ [19194/19238] Built PairedLayoutValid (3.5s)
+✔ [19195/19238] Built PairedLayoutIdentity (3.6s)
+ℹ [19198/19238] Built TwoWindows (3.4s)
+info: TwoWindows.lean:17:0: 'Niceness.Audit.of_two_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19200/19238] Built StripLayoutBands (3.0s)
+✔ [19202/19238] Built StripApprox (3.7s)
+✔ [19204/19238] Built PairedLayoutInput (3.9s)
+✔ [19206/19238] Built PairedLayoutGood (4.4s)
+✔ [19208/19238] Built StripSingle (3.7s)
+ℹ [19210/19238] Built ParticleActual (3.8s)
+info: ParticleActual.lean:52:0: 'Niceness.Audit.Particle.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19212/19238] Built PairedLayoutBound (4.1s)
+✔ [19214/19238] Built StripMean (3.7s)
+ℹ [19216/19238] Built StripFixed (4.2s)
+info: StripFixed.lean:65:0: 'Niceness.Audit.Strip.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19218/19238] Built PairedCancel (3.5s)
+info: PairedCancel.lean:28:0: 'Niceness.Audit.PairedLayout.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19220/19238] Built PairedLayoutFinal (3.5s)
+info: PairedLayoutFinal.lean:38:0: 'Niceness.Audit.PairedLayout.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19222/19238] Built StripFreeze (3.7s)
+✔ [19224/19238] Built PairedNumbers (3.6s)
+✔ [19226/19238] Built PairedRates (3.0s)
+ℹ [19228/19238] Built PairedChoice (3.5s)
+info: PairedChoice.lean:53:0: 'Niceness.Audit.PairedLayout.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19230/19238] Built OnlyStrips (3.3s)
+info: OnlyStrips.lean:14:0: 'Niceness.Audit.of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19232/19238] Built Joined (7.5s)
+info: Joined.lean:198:0: 'Niceness.Audit.Strip.simplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:313:0: 'Niceness.Audit.StripLayout.Pick.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:405:0: 'Niceness.Audit.StripLayout.Pick.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:456:0: 'Niceness.Audit.StripLayout.Plan.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:693:0: 'Niceness.Audit.StripLayout.Pick.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:839:0: 'Niceness.Audit.StripLayout.Pick.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:840:0: 'Niceness.Audit.StripLayout.Pick.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:886:0: 'Niceness.Audit.StripLayout.Pick.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Joined.lean:940:0: def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+info: Joined.lean:941:0: Niceness.conjecture_one : Niceness.conj1
+info: Joined.lean:942:0: 'Niceness.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19234/19238] Built Exact (3.2s)
+info: Exact.lean:17:0: def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+info: Exact.lean:18:0: theorem last_two_labels : Niceness.conj1 :=
+Niceness.conjecture_one
+info: Exact.lean:19:0: 'last_two_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Exact.lean:20:0: 'last_two_labels_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19236/19238] Built Audit (3.5s)
+info: Audit.lean:35:0: def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ powTwoFamily, B ≤ b → Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Q b 2 3 0
+info: Audit.lean:36:0: def Niceness.Audit.Joint.Discrepancy : Joint.Params → Prop :=
+fun p =>
+  ∃ B,
+    ∀ b ∈ powTwoFamily,
+      B ≤ b →
+        ∀ (t : Joint.Target b),
+          |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤
+            ↑(A b).card * Real.exp (-↑b)
+info: Audit.lean:37:0: def Niceness.Audit.Joint.MainEvaluation : Joint.Params → Prop :=
+fun p =>
+  ∀ (ε : ℝ),
+    0 < ε → ∃ B, ∀ b ∈ powTwoFamily, B ≤ b → ∀ (t : Joint.Target b), |Joint.value p b t - mainTerm b| ≤ ε * mainTerm b
+info: Audit.lean:38:0: Niceness.Audit.Joint.reduction (p : Joint.Params) (hd : Joint.Discrepancy p) (hm : Joint.MainEvaluation p) :
+  conj1 ∧ Filter.Tendsto observedRatio (Filter.atTop ⊓ Filter.principal powTwoFamily) (nhds 4)
+info: Audit.lean:39:0: 'Niceness.Audit.Joint.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:41:0: def Niceness.Audit.Joint.Mixing : Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ powTwoFamily,
+          B ≤ b →
+            ∀ n ∈ A b,
+              ∀ (t : Joint.Target b),
+                0 < Joint.assignments p b n t →
+                  |Joint.tokenSum p b n t - Joint.mainPerInjection b (Joint.exteriorSize p b)| ≤
+                    δ * Joint.mainPerInjection b (Joint.exteriorSize p b)
+info: Audit.lean:42:0: def Niceness.Audit.Joint.ExteriorEstimate : Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ powTwoFamily,
+          B ≤ b →
+            Joint.exteriorSize p b ≤ b ∧
+              ∀ (t : Joint.Target b),
+                |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                  δ * Joint.expectedInjections b (Joint.exteriorSize p b)
+info: Audit.lean:43:0: Niceness.Audit.Joint.from_three_estimates (p : Joint.Params) (h0 : 0 ≤ p.η) (h1 : p.η ≤ 1 / 20)
+  (hd : Joint.Discrepancy p) (hm : Joint.Mixing p) (he : Joint.ExteriorEstimate p) :
+  conj1 ∧ Filter.Tendsto observedRatio (Filter.atTop ⊓ Filter.principal powTwoFamily) (nhds 4)
+info: Audit.lean:44:0: 'Niceness.Audit.Joint.from_three_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:45:0: structure Niceness.Audit.Joint.Bounds (p : Joint.Params) (b : ℕ) (t : Joint.Target b) : Prop
+number of parameters: 3
+fields:
+  Niceness.Audit.Joint.Bounds.nonneg : 0 ≤ p.η
+  Niceness.Audit.Joint.Bounds.small : p.η ≤ 1 / 20
+  Niceness.Audit.Joint.Bounds.coefficient : 5 *
+        |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤
+      mainTerm b
+  Niceness.Audit.Joint.Bounds.permutation : ∀ n ∈ A b,
+      0 < Joint.assignments p b n t →
+        5 * |Joint.tokenSum p b n t - Joint.mainPerInjection b (Joint.exteriorSize p b)| ≤
+          Joint.mainPerInjection b (Joint.exteriorSize p b)
+  Niceness.Audit.Joint.Bounds.exterior : 5 *
+        |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+      Joint.expectedInjections b (Joint.exteriorSize p b)
+constructor:
+  Niceness.Audit.Joint.Bounds.mk {p : Joint.Params} {b : ℕ} {t : Joint.Target b} (nonneg : 0 ≤ p.η)
+    (small : p.η ≤ 1 / 20)
+    (coefficient : 5 * |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤ mainTerm b)
+    (permutation :
+      ∀ n ∈ A b,
+        0 < Joint.assignments p b n t →
+          5 * |Joint.tokenSum p b n t - Joint.mainPerInjection b (Joint.exteriorSize p b)| ≤
+            Joint.mainPerInjection b (Joint.exteriorSize p b))
+    (exterior :
+      5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+        Joint.expectedInjections b (Joint.exteriorSize p b)) :
+    Joint.Bounds p b t
+info: Audit.lean:46:0: Niceness.Audit.Joint.fixed_accuracy
+  (h : ∃ B, ∀ b ∈ powTwoFamily, B ≤ b → ∀ (t : Joint.Target b), ∃ p, Joint.Bounds p b t) : conj1
+info: Audit.lean:47:0: 'Niceness.Audit.Joint.fixed_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:48:0: 'Niceness.Audit.Joint.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:49:0: 'Niceness.Audit.Joint.finite_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:50:0: 'Niceness.Audit.Joint.legal_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:51:0: 'Niceness.Audit.Joint.has_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:52:0: 'Niceness.Audit.Joint.hist_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:53:0: 'Niceness.Audit.Joint.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:54:0: 'Niceness.Audit.Joint.kernel_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:55:0: 'Niceness.Audit.Joint.actual_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: 'Niceness.Audit.Joint.projected_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:57:0: 'Niceness.Audit.Joint.discrepancy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:58:0: 'Niceness.Audit.Joint.uniform_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:59:0: 'Niceness.Audit.Joint.main_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:60:0: 'Niceness.Audit.Joint.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:61:0: 'Niceness.Audit.Joint.assignments_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:62:0: 'Niceness.Audit.Joint.sum_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:63:0: 'Niceness.Audit.Joint.local_tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:64:0: 'Niceness.Audit.Joint.pointwise_of_tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:65:0: 'Niceness.Audit.Completion.card_injections' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:66:0: 'Niceness.Audit.Completion.weighted_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:67:0: 'Niceness.Audit.Completion.completion_count_injections' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:68:0: 'Niceness.Audit.Completion.D_level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:69:0: 'Niceness.Audit.Completion.sum_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:70:0: 'Niceness.Audit.Completion.projected_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:71:0: 'Niceness.Audit.Exterior.matching_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:72:0: 'Niceness.Audit.Exterior.sign_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:73:0: 'Niceness.Audit.Exterior.completion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:74:0: 'Niceness.Audit.Exterior.comparison_to_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:75:0: 'Niceness.Audit.Contour.common_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:76:0: 'Niceness.Audit.Contour.contour_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:77:0: 'Niceness.Audit.Contour.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:78:0: 'Niceness.Audit.Contour.coefficient_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:79:0: 'Niceness.Audit.q_zero_eq_niceList' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:80:0: 'Niceness.Audit.q_one_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:81:0: 'Niceness.Audit.sieve_pos_on_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:82:0: 'Niceness.Audit.ratio_tendsto_four_on_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:83:0: 'Niceness.Audit.conj1_of_uniform_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:85:0: 'Niceness.Audit.JointHeight.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:86:0: 'Niceness.Audit.JointHeight.shift_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:87:0: Niceness.Audit.JointHeight.contradiction {B A₂ A₃ N M Y E X : ℝ} {k₂ k₃ : ℤ} {q r : ℕ} (hB : 0 < B) (h₂ : 0 < A₂)
+  (h₃ : 0 < A₃) (hN : 0 < N) (hM : 0 < M) (hq : 0 < q) (hr : 0 < r) (hE : 0 ≤ E) (hsize₂ : A₂ * B ^ 2 ≤ N ^ 2)
+  (hsize₃ : A₃ * B ^ 2 ≤ N ^ 3) (hlen : N ≤ 2 * M * B ^ 2 * Y) (hsmall : 2 * E * Y < X) (hmult : 3 * ↑r * ↑q < X)
+  (hlin : JointHeight.NearInteger (↑r * (↑q * (2 * ↑k₂ / A₂))) (E / (M * N)))
+  (hquad : JointHeight.NearInteger (↑r * (↑q * (3 * ↑k₃ / A₃))) (E / (M * N ^ 2)))
+  (hheight : ¬JointHeight.HeightBelow A₂ k₂ X ∨ ¬JointHeight.HeightBelow A₃ k₃ X) : False
+info: Audit.lean:88:0: 'Niceness.Audit.JointHeight.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:89:0: Niceness.Audit.cubePhase_contradiction.{u_1} {ι : Type u_1} {I : Finset ι} {θ e f : ι → ℝ} {a a' n m : ℤ}
+  {q E Q P P₀ Y R d : ℝ} (hne : a ≠ 0 ∨ a' ≠ 0) (hq : 1 ≤ q) (hQ : 0 < Q) (hP : 0 < P) (hY : 0 < Y)
+  (hgap : 2 * R ^ 4 * Q ≤ P) (hθ : ∑ i ∈ I, |θ i| ≤ R ^ 4 / P ^ 2) (hf : ∀ i ∈ I, |f i| ≤ 1)
+  (hscaleX : 2 * E * Q < P ^ 2) (hscaleXV : 2 * E * Q < P * Y)
+  (hsmall : 12 * q * ((|↑a| + |↑a'|) / Q + 1 / (2 * Q)) < 1)
+  (hx : |q * cubePhase I θ e f P P₀ Q a a' 1 0 0 - ↑n| ≤ E / P ^ 2)
+  (hxv :
+    |q *
+            (cubePhase I θ e f P P₀ Q a a' 1 d 1 - cubePhase I θ e f P P₀ Q a a' 0 d 1 -
+                cubePhase I θ e f P P₀ Q a a' 1 d 0 +
+              cubePhase I θ e f P P₀ Q a a' 0 d 0) -
+          ↑m| ≤
+      E / (P * Y)) :
+  False
+info: Audit.lean:90:0: 'Niceness.Audit.cubePhase_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:91:0: 'Niceness.Audit.cubePhase_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:92:0: 'Niceness.Audit.cubePhase_xv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:93:0: 'Niceness.Audit.cube_sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:94:0: 'Niceness.Audit.cube_frequency_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:96:0: Niceness.Audit.Dual.norm_approximation (t : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ p,
+    ∀ {G : Type} [inst : AddCommGroup G] [inst_1 : Fintype G] (v : G → ℂ),
+      Energy.Bounded v →
+        ∃ w g,
+          v = w + g ∧
+            Energy.Bounded w ∧
+              (∀ (i : G), ‖g i‖ ≤ 2) ∧
+                (∀ (j : ℕ), 2 ≤ j → j ≤ t → Dual.gowersNorm j g ≤ δ) ∧
+                  (∀ (A : StarSubalgebra ℝ (G → ℂ)), Dual.atoms G t ⊆ ↑A → w ∈ A) ∧
+                    ∃ n ≤ ⌈2 / Dual.threshold t δ ^ 2⌉₊,
+                      Energy.Iteration p (Dual.threshold t δ) v (Dual.atoms G t) (Dual.Good t δ v) n w
+info: Audit.lean:97:0: 'Niceness.Audit.Dual.norm_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:98:0: Niceness.Audit.FloorRow.remove_grouped_floors {X U : Type} [DecidableEq X] [Fintype X] [Fintype U] [Nonempty U]
+  {b r R M : ℕ} [NeZero b] {h : U → ℤ} {S : Set ℤ} {P : X → Polynomial ℝ} {F : Unit → ℤ → ℂ}
+  {G : Row.Aux (X → ZMod b) r → ℤ → ℂ} (hp : ∀ (i : X), (P i).natDegree ≤ 3)
+  (hw : FloorRow.Window P S (1 / 2 ^ (Depth.totalDirections r + 3))) (hR : 0 < R) (hh : ∀ (u : U), |h u| ≤ ↑M)
+  (hf : Row.Mask F S) (hg : FloorRow.Grouped b P F r G) :
+  ‖Finset.univ.expect fun a => Finset.univ.expect fun z => G a ↑↑z‖ ≤ Row.envelope R M h (Depth.totalDirections r) F
+info: Audit.lean:99:0: 'Niceness.Audit.FloorRow.remove_grouped_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:100:0: Niceness.Audit.strip_finite_cover {a δ : ℝ} (ha : 0 < a) (ha' : a < 1) (hδ : 0 < δ) :
+  ∃ n B,
+    ∀ b ≥ B,
+      (∀ i < n, RoundedStrip (stripDepth a i) (rootLen b)) ∧
+        ↑(stripOutside (rootLen b) 2 (stripDepth a n)).card + ↑(stripOutside (rootLen b) 3 (stripDepth a n)).card <
+            δ * ↑b / 2 ∧
+          ∀ (P : ℝ → ℝ → Prop), StripCovered P a → StripTransfer P → StripCovered P (stripDepth a n)
+info: Audit.lean:101:0: 'Niceness.Audit.strip_finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:102:0: Niceness.Audit.square_frequency_separation {a a' : ℤ} {q E Q P Y : ℝ} (hne : a ≠ 0 ∨ a' ≠ 0) (hq : 1 ≤ q) (hQ : 0 < Q)
+  (hP : 0 < P) (hY : 0 < Y) (hscaleP : E * Q < 2 * P) (hscaleY : E * Q < 2 * Y) (hsmall : 4 * q * (|↑a| + |↑a'|) < Q) :
+  (a + a' ≠ 0 → ∀ (z : ℤ), E / P < |2 * q * ↑(a + a') / Q - ↑z|) ∧
+    (a + a' = 0 → ∀ (z : ℤ), E / Y < |2 * q * ↑a' / Q - ↑z|)
+info: Audit.lean:103:0: 'Niceness.Audit.square_frequency_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:104:0: Niceness.Audit.strip_frequency_separation {a : ℤ} {qj E P T M Θ : ℝ} (ha : a ≠ 0) (hqj : 1 ≤ qj) (hP : 0 < P)
+  (hT : 0 < T) (hM : 0 < M) (hscale : 2 * E * T < P * M) (hsmall : 2 * qj * P * (|↑a| / T + |Θ|) < 1)
+  (hstrip : |Θ| ≤ 1 / (2 * T) ∨ ∃ d U z, a.natAbs < d ∧ 0 < U ∧ T = ↑d * U ∧ Θ = ↑z / U) (n : ℤ) :
+  E / M < |qj * P * (↑a / T + Θ) - ↑n|
+info: Audit.lean:105:0: 'Niceness.Audit.strip_frequency_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:106:0: Niceness.Audit.Costs.cancellation_of_growth (s : ℕ) {C C₁ c₁ κ : ℝ} (hC : 0 ≤ C) (hC₁ : 0 ≤ C₁) (hc₁ : 0 < c₁)
+  (hκ : 0 < κ) (R V E : ℕ → ℝ) (n : ℕ → ℕ) (hR : ∀ᶠ (b : ℕ) in Filter.atTop, 0 < R b)
+  (hgrowth : Filter.Tendsto (fun b => Real.log (R b) / ↑b) Filter.atTop Filter.atTop)
+  (hcount : ∀ᶠ (b : ℕ) in Filter.atTop, κ * ↑b ≤ ↑(n b))
+  (hword : ∀ (η : ℝ), 0 < η → η < 1 → ∀ᶠ (b : ℕ) in Filter.atTop, 0 ≤ V b ∧ V b ≤ η ^ n b)
+  (hbound : ∀ (A : ℝ), 0 < A → ∀ᶠ (b : ℕ) in Filter.atTop, E b ≤ Costs.envelope s C₁ c₁ A (↑b) (R b) (V b)) :
+  ∀ᶠ (b : ℕ) in Filter.atTop, E b ≤ Real.exp (-C * ↑b)
+info: Audit.lean:107:0: 'Niceness.Audit.Costs.cancellation_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:109:0: 'Niceness.Audit.Energy.bounded_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:110:0: 'Niceness.Audit.ShiftExpr.pin_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:111:0: 'Niceness.Audit.cornerDiff_floor_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:112:0: 'Niceness.Audit.Pivot.strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:113:0: 'Niceness.Audit.Elimination.total_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:114:0: 'Niceness.Audit.Elimination.empty_at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:115:0: 'Niceness.Audit.Interval.cauchy_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:116:0: 'Niceness.Audit.Row.remove_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:117:0: 'Niceness.Audit.Row.remove_all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:118:0: 'Niceness.Audit.sparse_sum_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:119:0: 'Niceness.Audit.sparse_sum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:120:0: 'Niceness.Audit.squarePhase_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:121:0: 'Niceness.Audit.squarePhase_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:122:0: 'Niceness.Audit.low_strip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:123:0: 'Niceness.Audit.high_strip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:124:0: 'Niceness.Audit.Binary.discard_by_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:125:0: 'Niceness.Audit.Costs.sparse_fourier_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:126:0: 'Niceness.Audit.niceList_length_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:127:0: 'Niceness.Audit.not_conj2_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:132:0: def Niceness.Audit.Joint.FixedError : Joint.Params → Prop :=
+fun p =>
+  ∃ B,
+    ∀ b ∈ powTwoFamily,
+      B ≤ b →
+        ∀ (t : Joint.Target b),
+          5 * |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤ mainTerm b
+info: Audit.lean:133:0: def Niceness.Audit.Joint.Achievable : (Joint.Params → Prop) → Prop :=
+fun P => ∃ C, 1 ≤ C ∧ ∀ (η₀ : ℝ), 0 < η₀ → ∃ p, p.C₀ = C ∧ 0 < p.η ∧ p.η ≤ η₀ ∧ P p
+info: Audit.lean:134:0: Niceness.Audit.Joint.mixing_exponential (C : ℝ) (hc : 1 ≤ C) :
+  ∃ η₀, 0 < η₀ ∧ η₀ ≤ 1 / 20 ∧ ∀ (p : Joint.Params), p.C₀ = C → 0 ≤ p.η → p.η ≤ η₀ → Joint.Mixing p
+info: Audit.lean:135:0: 'Niceness.Audit.Joint.mixing_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:136:0: 'Niceness.Audit.Joint.permutation_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:137:0: 'Niceness.Audit.Joint.Perm.dense_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:138:0: 'Niceness.Audit.Joint.Perm.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:139:0: 'Niceness.Audit.Joint.Perm.large_sieve_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:140:0: Niceness.Audit.Low.eventual_exterior {p : Joint.Params} (h₀ : 0 < p.η) (h₁ : p.η ≤ 1 / 20) :
+  ∃ B,
+    ∀ b ∈ powTwoFamily,
+      B ≤ b →
+        ∀ (t : Joint.Target b),
+          5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+            Joint.expectedInjections b (Joint.exteriorSize p b)
+info: Audit.lean:141:0: 'Niceness.Audit.Low.eventual_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:142:0: 'Niceness.Audit.Low.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:143:0: 'Niceness.Audit.Circle.coefficient_from_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:144:0: 'Niceness.Audit.Circle.uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:145:0: 'Niceness.Audit.Circle.discrepancy_of_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:146:0: Niceness.Audit.Joint.all_but_coefficient (C : ℝ) (hC : 1 ≤ C) :
+  ∃ η₀, 0 < η₀ ∧ η₀ ≤ 1 / 20 ∧ ∀ (p : Joint.Params), p.C₀ = C → 0 < p.η → p.η ≤ η₀ → Joint.FixedError p → conj1
+info: Audit.lean:147:0: 'Niceness.Audit.Joint.all_but_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:148:0: Niceness.Audit.Joint.of_coefficient (h : Joint.Achievable Joint.FixedError) : conj1
+info: Audit.lean:149:0: 'Niceness.Audit.Joint.of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:150:0: def Niceness.Audit.Circle.ManyEstimates : Joint.Params → Prop :=
+fun p =>
+  ∀ (lam rate : ℝ),
+    0 < lam →
+      0 < rate →
+        ∃ t d,
+          0 < d ∧
+            ∃ N,
+              ∀ b ∈ powTwoFamily,
+                N ≤ b → ∀ [inst : NeZero b], Contour.ManySmall (Circle.functional p b) (Circle.Uniform t d) lam rate
+info: Audit.lean:151:0: def Niceness.Audit.Circle.FarEstimate : Joint.Params → Prop :=
+fun p =>
+  ∀ (ζ : ℝ),
+    0 < ζ →
+      ∃ ρ c,
+        0 < ρ ∧
+          0 < c ∧
+            ∃ N,
+              ∀ b ∈ powTwoFamily,
+                N ≤ b →
+                  ∀ (u : Fin b → ℂ),
+                    Contour.Bounded u →
+                      Circle.Far u ζ →
+                        ∀ (f : Fin b → Fin b → ℂ),
+                          (∀ (i : Fin b), Contour.Bounded (f i)) →
+                            ∀ (T : Finset (Fin b)),
+                              ↑T.card ≤ ρ * ↑b →
+                                (∀ i ∉ T, f i = u) →
+                                  ‖(Circle.functional p b) (Contour.wordProduct f)‖ ≤ Real.exp (-c * ↑b)
+info: Audit.lean:152:0: def Niceness.Audit.Circle.SparseEstimate : Joint.Params → ℝ → Prop :=
+fun p ρ => ∃ N, ∀ b ∈ powTwoFamily, N ≤ b → Contour.SparseComparison (Circle.functional p b) Circle.Phased ρ
+info: Audit.lean:153:0: Niceness.Audit.Joint.of_product_estimates
+  (h :
+    Joint.Achievable fun p =>
+      (∃ ρ, 0 < ρ ∧ Circle.SparseEstimate p ρ) ∧ Circle.FarEstimate p ∧ Circle.ManyEstimates p) :
+  conj1
+info: Audit.lean:154:0: 'Niceness.Audit.Joint.of_product_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:158:0: def Niceness.Audit.Circle.ActualFar : Prop :=
+∀ (ζ : ℝ),
+  0 < ζ →
+    ∃ ρ c,
+      0 < ρ ∧
+        0 < c ∧
+          ∃ N,
+            ∀ b ∈ powTwoFamily,
+              N ≤ b →
+                ∀ (s : ℕ) (u : Fin b → ℂ),
+                  Contour.Bounded u →
+                    Circle.Far u ζ →
+                      ∀ (f : Fin b → Fin b → ℂ),
+                        (∀ (i : Fin b), Contour.Bounded (f i)) →
+                          ∀ (T : Finset (Fin b)),
+                            ↑T.card ≤ ρ * ↑b →
+                              (∀ i ∉ T, f i = u) → ‖Circle.bandSum b s f‖ ≤ Real.exp (-c * ↑b) * ↑(A b).card
+info: Audit.lean:159:0: def Niceness.Audit.Circle.ActualMany : Prop :=
+∀ (lam rate : ℝ),
+  0 < lam →
+    0 < rate →
+      ∃ t d,
+        0 < d ∧
+          ∃ N,
+            ∀ b ∈ powTwoFamily,
+              N ≤ b →
+                ∀ [inst : NeZero b] (s : ℕ) (f : Fin b → Fin b → ℂ),
+                  (∀ (i : Fin b), Contour.Bounded (f i)) →
+                    ∀ (S : Finset (Fin b)),
+                      lam * ↑b ≤ ↑S.card →
+                        (∀ i ∈ S, Circle.Uniform t d (f i)) →
+                          ‖Circle.bandSum b s f‖ ≤ Real.exp (-rate * ↑b) * ↑(A b).card
+info: Audit.lean:160:0: 'Niceness.Audit.Weyl.masked_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:161:0: 'Niceness.SparseWork.sparse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:162:0: 'Niceness.Audit.Circle.discrepancy_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:163:0: 'Niceness.Audit.Carry.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:164:0: 'Niceness.Audit.Carry.word_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:165:0: 'Niceness.Audit.Many.eliminate_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:166:0: 'Niceness.Audit.Many.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:167:0: 'Niceness.Audit.UpperSlope.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:168:0: 'Niceness.Audit.UpperSlope.ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:169:0: Niceness.Audit.of_original_products (hf : Circle.ActualFar) (hm : Circle.ActualMany) : conj1
+info: Audit.lean:170:0: 'Niceness.Audit.of_original_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:174:0: 'Niceness.Audit.Carry.word_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:175:0: 'Niceness.Audit.Core.power_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:176:0: 'Niceness.Audit.Core.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:177:0: 'Niceness.Audit.Core.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:178:0: 'Niceness.Audit.Core.actual_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:179:0: 'Niceness.Audit.Core.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:180:0: 'Niceness.Audit.UpperSlope.Blocks.dyadic_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:181:0: 'Niceness.Audit.Upper.compare_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:182:0: 'Niceness.Audit.Many.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:183:0: def Niceness.Audit.Core.middle : Many.Region :=
+fun b s j => ∃ i, rootLen b ≤ 100 * i ∧ 100 * i ≤ 99 * rootLen b ∧ ↑j = s + (rootLen b + i)
+info: Audit.lean:184:0: def Niceness.Audit.Many.Bound : {b : ℕ} → ℝ → ℕ → Many.Family b → Prop :=
+fun {b} B s f => ‖Circle.bandSum b s f‖ ≤ Real.exp (-B * ↑b) * ↑(A b).card
+info: Audit.lean:185:0: def Niceness.Audit.Many.Local : Many.Region → (b : ℕ) → ℕ → [NeZero b] → ℝ → ℝ → ℝ → Prop :=
+fun P b r [NeZero b] lam B d =>
+  ∀ (s : ℕ) (f : Many.Family b),
+    (∀ (i : Fin b), Contour.Bounded (f i)) →
+      ∀ (S : Finset (Fin b)), lam * ↑b ≤ ↑S.card → (∀ i ∈ S, P b s i ∧ Circle.Uniform r d (f i)) → Many.Bound B s f
+info: Audit.lean:186:0: def Niceness.Audit.Remaining : Prop :=
+∀ (lam B : ℝ),
+  0 < lam →
+    0 < B →
+      ∃ t d,
+        0 < d ∧
+          ∃ N, ∀ b ∈ powTwoFamily, N ≤ b → ∀ [inst : NeZero b], Many.Local (fun b s i => ¬Core.middle b s i) b t lam B d
+info: Audit.lean:187:0: Niceness.Audit.of_many (h : Circle.ActualMany) : conj1
+info: Audit.lean:188:0: 'Niceness.Audit.of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:189:0: Niceness.Audit.of_remaining (h : Remaining) : conj1
+info: Audit.lean:190:0: 'Niceness.Audit.of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:194:0: 'Niceness.Audit.Upper.cell_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:195:0: 'Niceness.Audit.UpperSlope.Selection.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:196:0: 'Niceness.Audit.Bucket.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:197:0: 'Niceness.Audit.UpperLayout.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:198:0: 'Niceness.Audit.UpperLayout.upper_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:199:0: 'Niceness.Audit.Many.actual_many_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:200:0: def Niceness.Audit.Many.Localized : {b : ℕ} → ℕ → ℕ → Finset (Fin b) → (ℤ → ℂ) → Prop :=
+fun {b} r s T W =>
+  (∀ (z : ℤ), ‖W z‖ ≤ 1) ∧
+    (∀ (x h : ℤ), Many.Scalar 1 fun z => W (x + h * z)) ∧
+      ∀ i ∉ T,
+        ∃ c,
+          ∀ z ∈ Function.support W,
+            Int.fract (Polynomial.eval (↑z) (Many.argument b s 0 1 i)) ∈
+              Set.Icc c (c + 1 / 2 ^ (Depth.totalDirections r + 3))
+info: Audit.lean:201:0: def Niceness.Audit.Many.LocalizedStep : Many.Region → Many.Region → ℕ → Prop :=
+fun P Q r =>
+  ∃ t ν,
+    0 < ν ∧
+      ∀ (lam B C : ℝ),
+        0 < lam →
+          0 < B →
+            1 ≤ C →
+              ∃ κ D,
+                0 < κ ∧
+                  0 < D ∧
+                    ∃ N,
+                      ∀ b ∈ powTwoFamily,
+                        N ≤ b →
+                          ∀ [inst : NeZero b] (s : ℕ),
+                            (Circle.band b s).Nonempty →
+                              ∀ (f : Many.Family b),
+                                (∀ (i : Fin b), Contour.Bounded (f i)) →
+                                  ∀ (S : Finset (Fin b)),
+                                    lam * ↑b ≤ ↑S.card →
+                                      (∀ i ∈ S, Q b s i ∧ ¬P b s i) →
+                                        ∀ (T : Finset (Fin b)),
+                                          ↑T.card ≤ ν * ↑b →
+                                            (∀ i ∉ T, P b s i → Many.Cost r C (f i)) →
+                                              Many.PacketSmall t κ D S f →
+                                                ∀ (W : ℤ → ℂ),
+                                                  Many.Localized r s T W →
+                                                    ‖Many.weighted s f W‖ ≤ Real.exp (-B * ↑b) * ↑(A b).card
+info: Audit.lean:202:0: Niceness.Audit.of_two_windows {a : ℝ} (ha : 0 < a) (ha' : a < 1)
+  (paired : ∀ (r : ℕ), Many.LocalizedStep (Many.upper UpperLayout.radius) (Many.middle a) r)
+  (strips : ∀ (x : ℝ), 0 < x → x < 1 → ∀ (r : ℕ), Many.LocalizedStep (Many.middle x) (Many.middle (stripNext x)) r) :
+  conj1
+info: Audit.lean:203:0: 'Niceness.Audit.of_two_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:206:0: 'Niceness.Audit.PairedLayout.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:207:0: 'Niceness.Audit.of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:208:0: 'Niceness.Audit.StripLayout.Pick.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:209:0: 'Niceness.Audit.StripLayout.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:210:0: def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+info: Audit.lean:211:0: Niceness.conjecture_one : Niceness.conj1
+info: Audit.lean:212:0: 'Niceness.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:213:0: theorem last_two_labels : Niceness.conj1 :=
+Niceness.conjecture_one
+info: Audit.lean:214:0: 'last_two_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:215:0: theorem last_two_labels_expanded : ∃ B,
+  ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0 :=
+last_two_labels
+info: Audit.lean:216:0: 'last_two_labels_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19238 jobs).
+EXIT 0 Wed Dec 23 23:24:16 UTC 2026

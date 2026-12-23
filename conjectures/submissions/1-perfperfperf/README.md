@@ -3,7 +3,8 @@
 A copy of a Lean 4 proof package submitted on 23 December 2026 by the Manifold user
 @perfperfperf, claiming [Conjecture 1](../../README.md#1-recover-the-last-two-labels)
 ("Recover the last two labels"). It is kept here unchanged so it can be cited and
-checked; it is **not yet accepted** as a proof.
+checked; it is **not yet accepted** as a proof, though it has now been built and
+kernel-checked here (see [Status](#status)).
 
 - **Original:** `https://last-two-labels-9ee919.brownnorth8.chatgpt.site/Niceness-1-Lean-494.zip`,
   retrieved 23 December 2026.
@@ -26,7 +27,12 @@ checkout by `prepare.py`, so they are not in the archive.
 
 ## What has been checked here
 
-Reading only. The package has not been built here.
+**Built and kernel-checked here on 23 December 2026.** `lake build Audit` succeeds, `Exact.lean`
+reports only `propext`, `Classical.choice` and `Quot.sound`, the submitter's `Batch.lean` replay
+accepts all 494 modules, and Lean's standard `leanchecker` accepts each of the 494 modules
+separately. Steps, environment, logs and limits: [`build-2026-12-23/`](build-2026-12-23/).
+
+Checked by reading, before the build:
 
 - The four statement files in `NicenessConjectures/` (Basic, Lemmas, Machine, Statements)
   are byte-identical to [`conjectures/lean/NicenessConjectures/`](../../lean/NicenessConjectures/)
@@ -54,6 +60,6 @@ exhibited.
 
 ## Status
 
-Pending an independent build. The package's README gives the steps: Lean 4.36.0, Mathlib
-`v4.36.0`, zeolite's pinned checkout, then `prepare.py`, `lake build Audit` and
-`lake env lean Exact.lean`. `build-serial.sh` is a lower-memory alternative.
+Built and kernel-checked independently on 23 December 2026; see
+[`build-2026-12-23/`](build-2026-12-23/). Not yet marked as accepted in
+[conjectures/README.md](../../README.md).

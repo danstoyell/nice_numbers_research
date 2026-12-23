@@ -137,7 +137,8 @@ roots in A_b satisfy both:
   I_b differs. By zeolite's recorded build (Lean 4.36.0, Mathlib v4.36.0)
   `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`,
   and each of the 43 modules passed a separate kernel replay. The source
-  contains no `sorry`. It was not rebuilt here.
+  contains no `sorry`. Rebuilt and kernel-checked here on 23 December 2026
+  ([logs](submissions/3-zeolite/build-2026-12-23/)).
 - **Method.** The written proof reaches the full independent-digit rate
   (1 − o(1))·b!·L^L/(L!·bᵇ) = e^{−0.8b+O(1)}. It counts roots with distinct
   exterior digits by estimates for sampling without replacement, turns the
