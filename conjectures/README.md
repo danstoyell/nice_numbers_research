@@ -9,15 +9,17 @@ with a proven bound would settle it checkably.
 reasons ([PROGRESS.md](../PROGRESS.md)):
 - Uniqueness is almost certainly false, so it cannot be proved.
 - An existence proof needs control of digits at exponentially small
-  probabilities, and no theorem about polynomial values provides that.
+  probabilities. Item 3, now proved, gives the first such control, middle
+  third included, but only for a test on each middle digit separately, not for
+  the middle digits being distinct from each other.
 - A search would need about 10⁴¹ checks near base 120, where a second nice
   number most likely sits. The middle third of the cube's digits depends on
   every digit of the root.
 
 Each problem below isolates one piece of that picture.
 
-**Settled so far.** Seven of the twelve (see each one's status):
-- 7 and 11, proved by zeolite on 2 December 2026 and checked in Lean;
+**Settled so far.** Eight of the twelve (see each one's status):
+- 3, 7 and 11, proved by zeolite and checked in Lean;
 - 5, 6 (both forms) and 10, proved by wasabipesto and checked in Lean;
 - 8 and 9, settled by wasabipesto's exhaustive counts.
 
@@ -127,8 +129,43 @@ roots in A_b satisfy both:
   exactly where every search method is stuck.
 - Independent random digits give probability b!·L^L/(L!·bᵇ) = e^{−0.8b+o(b)}.
 
-**Status.** Open. It is an exponential-scale existence statement, so by the
-H4 constraint above it cannot follow from low-order statistics.
+**Status: proved** by zeolite, 22 December 2026
+([zeolite311/Nice3-proof](https://github.com/zeolite311/Nice3-proof)).
+- **Checked in Lean.** `Niceness.C3.Cost.Mid.conjectureThree : Niceness.conj3`,
+  with no extra hypotheses, against the statement files at commit e0974924.
+  Its copies of the definitions match them line for line; only the comment on
+  I_b differs. By zeolite's recorded build (Lean 4.36.0, Mathlib v4.36.0)
+  `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`,
+  and each of the 43 modules passed a separate kernel replay. The source
+  contains no `sorry`. It was not rebuilt here.
+- **Method.** The written proof reaches the full independent-digit rate
+  (1 − o(1))·b!·L^L/(L!·bᵇ) = e^{−0.8b+O(1)}. It counts roots with distinct
+  exterior digits by estimates for sampling without replacement, turns the
+  middle condition into bounds on products of digit functions with carries,
+  reduces products with many factors to four linear words, and averages the
+  offset between windows of equal slope. The remaining products go through
+  one common arithmetic projection, which restores the exact test against the
+  leftover alphabet.
+- **What it gives.** The first theorem controlling the digits of actual
+  squares and cubes, middle third included, at an exponentially small
+  probability and at the random-digit rate (within e^{−0.05b} in Lean). It
+  narrows existence in ℬ to one condition: a root counted here is nice exactly
+  when its L middle digits are all different.
+- **What it does not give.** That condition. The theorem tests each middle
+  digit on its own, and the proof is built around that test; distinctness
+  constrains all L at once and costs random digits another factor of about
+  e^{−0.2b}. zeolite's companion paper (not checked) shows the reach of the
+  method: it pushes the middle from the typical 63% of the leftover labels to
+  about 75%, spending the 0.05b of room in the exponent. Random digits would
+  pay about 0.015b for 75%, 0.085b for 90% and 0.2b for every label, so the
+  method runs well above the random-digit price and well short of 100%.
+- **Also not given.** An explicit threshold, any algorithm (so nothing for 2
+  or 4), or anything outside ℬ. Its ≈ 0.8b distinct digits are not new in
+  these bases: the constructive proof of 6 already builds roots with about
+  0.82b from k = 42.
+- **Not checked.** zeolite's papers also claim the exact random-digit rate for
+  every admissible prime power and a Poisson law for the leftover labels in
+  the middle.
 
 ### 4. A subquadratic join through the middle of the cube
 
