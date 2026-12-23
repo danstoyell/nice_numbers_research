@@ -1,0 +1,6 @@
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+theorem last_two_labels : Niceness.conj1 :=
+Niceness.conjecture_one
+'last_two_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'last_two_labels_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]

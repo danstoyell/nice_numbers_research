@@ -1,0 +1,3 @@
+'Niceness.Audit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.necessary_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Small

@@ -1,0 +1,409 @@
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ powTwoFamily, B ≤ b → Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Q b 2 3 0
+def Niceness.Audit.Joint.Discrepancy : Joint.Params → Prop :=
+fun p =>
+  ∃ B,
+    ∀ b ∈ powTwoFamily,
+      B ≤ b →
+        ∀ (t : Joint.Target b),
+          |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤
+            ↑(A b).card * Real.exp (-↑b)
+def Niceness.Audit.Joint.MainEvaluation : Joint.Params → Prop :=
+fun p =>
+  ∀ (ε : ℝ),
+    0 < ε → ∃ B, ∀ b ∈ powTwoFamily, B ≤ b → ∀ (t : Joint.Target b), |Joint.value p b t - mainTerm b| ≤ ε * mainTerm b
+Niceness.Audit.Joint.reduction (p : Joint.Params) (hd : Joint.Discrepancy p) (hm : Joint.MainEvaluation p) :
+  conj1 ∧ Filter.Tendsto observedRatio (Filter.atTop ⊓ Filter.principal powTwoFamily) (nhds 4)
+'Niceness.Audit.Joint.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Joint.Mixing : Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ powTwoFamily,
+          B ≤ b →
+            ∀ n ∈ A b,
+              ∀ (t : Joint.Target b),
+                0 < Joint.assignments p b n t →
+                  |Joint.tokenSum p b n t - Joint.mainPerInjection b (Joint.exteriorSize p b)| ≤
+                    δ * Joint.mainPerInjection b (Joint.exteriorSize p b)
+def Niceness.Audit.Joint.ExteriorEstimate : Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ powTwoFamily,
+          B ≤ b →
+            Joint.exteriorSize p b ≤ b ∧
+              ∀ (t : Joint.Target b),
+                |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                  δ * Joint.expectedInjections b (Joint.exteriorSize p b)
+Niceness.Audit.Joint.from_three_estimates (p : Joint.Params) (h0 : 0 ≤ p.η) (h1 : p.η ≤ 1 / 20)
+  (hd : Joint.Discrepancy p) (hm : Joint.Mixing p) (he : Joint.ExteriorEstimate p) :
+  conj1 ∧ Filter.Tendsto observedRatio (Filter.atTop ⊓ Filter.principal powTwoFamily) (nhds 4)
+'Niceness.Audit.Joint.from_three_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Niceness.Audit.Joint.Bounds (p : Joint.Params) (b : ℕ) (t : Joint.Target b) : Prop
+number of parameters: 3
+fields:
+  Niceness.Audit.Joint.Bounds.nonneg : 0 ≤ p.η
+  Niceness.Audit.Joint.Bounds.small : p.η ≤ 1 / 20
+  Niceness.Audit.Joint.Bounds.coefficient : 5 *
+        |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤
+      mainTerm b
+  Niceness.Audit.Joint.Bounds.permutation : ∀ n ∈ A b,
+      0 < Joint.assignments p b n t →
+        5 * |Joint.tokenSum p b n t - Joint.mainPerInjection b (Joint.exteriorSize p b)| ≤
+          Joint.mainPerInjection b (Joint.exteriorSize p b)
+  Niceness.Audit.Joint.Bounds.exterior : 5 *
+        |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+      Joint.expectedInjections b (Joint.exteriorSize p b)
+constructor:
+  Niceness.Audit.Joint.Bounds.mk {p : Joint.Params} {b : ℕ} {t : Joint.Target b} (nonneg : 0 ≤ p.η)
+    (small : p.η ≤ 1 / 20)
+    (coefficient : 5 * |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤ mainTerm b)
+    (permutation :
+      ∀ n ∈ A b,
+        0 < Joint.assignments p b n t →
+          5 * |Joint.tokenSum p b n t - Joint.mainPerInjection b (Joint.exteriorSize p b)| ≤
+            Joint.mainPerInjection b (Joint.exteriorSize p b))
+    (exterior :
+      5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+        Joint.expectedInjections b (Joint.exteriorSize p b)) :
+    Joint.Bounds p b t
+Niceness.Audit.Joint.fixed_accuracy
+  (h : ∃ B, ∀ b ∈ powTwoFamily, B ≤ b → ∀ (t : Joint.Target b), ∃ p, Joint.Bounds p b t) : conj1
+'Niceness.Audit.Joint.fixed_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.finite_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.legal_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.has_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.hist_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.kernel_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.actual_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.projected_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.discrepancy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.uniform_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.main_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.assignments_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.sum_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.local_tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.pointwise_of_tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Completion.card_injections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Completion.weighted_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Completion.completion_count_injections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Completion.D_level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Completion.sum_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Completion.projected_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Exterior.matching_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Exterior.sign_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Exterior.completion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Exterior.comparison_to_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.common_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.contour_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.coefficient_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.q_zero_eq_niceList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.q_one_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.sieve_pos_on_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.ratio_tendsto_four_on_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.conj1_of_uniform_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.JointHeight.shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.JointHeight.shift_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.JointHeight.contradiction {B A₂ A₃ N M Y E X : ℝ} {k₂ k₃ : ℤ} {q r : ℕ} (hB : 0 < B) (h₂ : 0 < A₂)
+  (h₃ : 0 < A₃) (hN : 0 < N) (hM : 0 < M) (hq : 0 < q) (hr : 0 < r) (hE : 0 ≤ E) (hsize₂ : A₂ * B ^ 2 ≤ N ^ 2)
+  (hsize₃ : A₃ * B ^ 2 ≤ N ^ 3) (hlen : N ≤ 2 * M * B ^ 2 * Y) (hsmall : 2 * E * Y < X) (hmult : 3 * ↑r * ↑q < X)
+  (hlin : JointHeight.NearInteger (↑r * (↑q * (2 * ↑k₂ / A₂))) (E / (M * N)))
+  (hquad : JointHeight.NearInteger (↑r * (↑q * (3 * ↑k₃ / A₃))) (E / (M * N ^ 2)))
+  (hheight : ¬JointHeight.HeightBelow A₂ k₂ X ∨ ¬JointHeight.HeightBelow A₃ k₃ X) : False
+'Niceness.Audit.JointHeight.contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.cubePhase_contradiction.{u_1} {ι : Type u_1} {I : Finset ι} {θ e f : ι → ℝ} {a a' n m : ℤ}
+  {q E Q P P₀ Y R d : ℝ} (hne : a ≠ 0 ∨ a' ≠ 0) (hq : 1 ≤ q) (hQ : 0 < Q) (hP : 0 < P) (hY : 0 < Y)
+  (hgap : 2 * R ^ 4 * Q ≤ P) (hθ : ∑ i ∈ I, |θ i| ≤ R ^ 4 / P ^ 2) (hf : ∀ i ∈ I, |f i| ≤ 1)
+  (hscaleX : 2 * E * Q < P ^ 2) (hscaleXV : 2 * E * Q < P * Y)
+  (hsmall : 12 * q * ((|↑a| + |↑a'|) / Q + 1 / (2 * Q)) < 1)
+  (hx : |q * cubePhase I θ e f P P₀ Q a a' 1 0 0 - ↑n| ≤ E / P ^ 2)
+  (hxv :
+    |q *
+            (cubePhase I θ e f P P₀ Q a a' 1 d 1 - cubePhase I θ e f P P₀ Q a a' 0 d 1 -
+                cubePhase I θ e f P P₀ Q a a' 1 d 0 +
+              cubePhase I θ e f P P₀ Q a a' 0 d 0) -
+          ↑m| ≤
+      E / (P * Y)) :
+  False
+'Niceness.Audit.cubePhase_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.cubePhase_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.cubePhase_xv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.cube_sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.cube_frequency_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.Dual.norm_approximation (t : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ p,
+    ∀ {G : Type} [inst : AddCommGroup G] [inst_1 : Fintype G] (v : G → ℂ),
+      Energy.Bounded v →
+        ∃ w g,
+          v = w + g ∧
+            Energy.Bounded w ∧
+              (∀ (i : G), ‖g i‖ ≤ 2) ∧
+                (∀ (j : ℕ), 2 ≤ j → j ≤ t → Dual.gowersNorm j g ≤ δ) ∧
+                  (∀ (A : StarSubalgebra ℝ (G → ℂ)), Dual.atoms G t ⊆ ↑A → w ∈ A) ∧
+                    ∃ n ≤ ⌈2 / Dual.threshold t δ ^ 2⌉₊,
+                      Energy.Iteration p (Dual.threshold t δ) v (Dual.atoms G t) (Dual.Good t δ v) n w
+'Niceness.Audit.Dual.norm_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.FloorRow.remove_grouped_floors {X U : Type} [DecidableEq X] [Fintype X] [Fintype U] [Nonempty U]
+  {b r R M : ℕ} [NeZero b] {h : U → ℤ} {S : Set ℤ} {P : X → Polynomial ℝ} {F : Unit → ℤ → ℂ}
+  {G : Row.Aux (X → ZMod b) r → ℤ → ℂ} (hp : ∀ (i : X), (P i).natDegree ≤ 3)
+  (hw : FloorRow.Window P S (1 / 2 ^ (Depth.totalDirections r + 3))) (hR : 0 < R) (hh : ∀ (u : U), |h u| ≤ ↑M)
+  (hf : Row.Mask F S) (hg : FloorRow.Grouped b P F r G) :
+  ‖Finset.univ.expect fun a => Finset.univ.expect fun z => G a ↑↑z‖ ≤ Row.envelope R M h (Depth.totalDirections r) F
+'Niceness.Audit.FloorRow.remove_grouped_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.strip_finite_cover {a δ : ℝ} (ha : 0 < a) (ha' : a < 1) (hδ : 0 < δ) :
+  ∃ n B,
+    ∀ b ≥ B,
+      (∀ i < n, RoundedStrip (stripDepth a i) (rootLen b)) ∧
+        ↑(stripOutside (rootLen b) 2 (stripDepth a n)).card + ↑(stripOutside (rootLen b) 3 (stripDepth a n)).card <
+            δ * ↑b / 2 ∧
+          ∀ (P : ℝ → ℝ → Prop), StripCovered P a → StripTransfer P → StripCovered P (stripDepth a n)
+'Niceness.Audit.strip_finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.square_frequency_separation {a a' : ℤ} {q E Q P Y : ℝ} (hne : a ≠ 0 ∨ a' ≠ 0) (hq : 1 ≤ q) (hQ : 0 < Q)
+  (hP : 0 < P) (hY : 0 < Y) (hscaleP : E * Q < 2 * P) (hscaleY : E * Q < 2 * Y) (hsmall : 4 * q * (|↑a| + |↑a'|) < Q) :
+  (a + a' ≠ 0 → ∀ (z : ℤ), E / P < |2 * q * ↑(a + a') / Q - ↑z|) ∧
+    (a + a' = 0 → ∀ (z : ℤ), E / Y < |2 * q * ↑a' / Q - ↑z|)
+'Niceness.Audit.square_frequency_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.strip_frequency_separation {a : ℤ} {qj E P T M Θ : ℝ} (ha : a ≠ 0) (hqj : 1 ≤ qj) (hP : 0 < P)
+  (hT : 0 < T) (hM : 0 < M) (hscale : 2 * E * T < P * M) (hsmall : 2 * qj * P * (|↑a| / T + |Θ|) < 1)
+  (hstrip : |Θ| ≤ 1 / (2 * T) ∨ ∃ d U z, a.natAbs < d ∧ 0 < U ∧ T = ↑d * U ∧ Θ = ↑z / U) (n : ℤ) :
+  E / M < |qj * P * (↑a / T + Θ) - ↑n|
+'Niceness.Audit.strip_frequency_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.Costs.cancellation_of_growth (s : ℕ) {C C₁ c₁ κ : ℝ} (hC : 0 ≤ C) (hC₁ : 0 ≤ C₁) (hc₁ : 0 < c₁)
+  (hκ : 0 < κ) (R V E : ℕ → ℝ) (n : ℕ → ℕ) (hR : ∀ᶠ (b : ℕ) in Filter.atTop, 0 < R b)
+  (hgrowth : Filter.Tendsto (fun b => Real.log (R b) / ↑b) Filter.atTop Filter.atTop)
+  (hcount : ∀ᶠ (b : ℕ) in Filter.atTop, κ * ↑b ≤ ↑(n b))
+  (hword : ∀ (η : ℝ), 0 < η → η < 1 → ∀ᶠ (b : ℕ) in Filter.atTop, 0 ≤ V b ∧ V b ≤ η ^ n b)
+  (hbound : ∀ (A : ℝ), 0 < A → ∀ᶠ (b : ℕ) in Filter.atTop, E b ≤ Costs.envelope s C₁ c₁ A (↑b) (R b) (V b)) :
+  ∀ᶠ (b : ℕ) in Filter.atTop, E b ≤ Real.exp (-C * ↑b)
+'Niceness.Audit.Costs.cancellation_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Energy.bounded_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.ShiftExpr.pin_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.cornerDiff_floor_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Pivot.strict_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Elimination.total_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Elimination.empty_at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Interval.cauchy_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Row.remove_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Row.remove_all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.sparse_sum_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.sparse_sum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.squarePhase_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.squarePhase_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.low_strip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.high_strip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Binary.discard_by_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Costs.sparse_fourier_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.niceList_length_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.not_conj2_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Joint.FixedError : Joint.Params → Prop :=
+fun p =>
+  ∃ B,
+    ∀ b ∈ powTwoFamily,
+      B ≤ b →
+        ∀ (t : Joint.Target b),
+          5 * |Joint.factor t * (Joint.actual b - Joint.projected p b).coeff (Joint.index b t)| ≤ mainTerm b
+def Niceness.Audit.Joint.Achievable : (Joint.Params → Prop) → Prop :=
+fun P => ∃ C, 1 ≤ C ∧ ∀ (η₀ : ℝ), 0 < η₀ → ∃ p, p.C₀ = C ∧ 0 < p.η ∧ p.η ≤ η₀ ∧ P p
+Niceness.Audit.Joint.mixing_exponential (C : ℝ) (hc : 1 ≤ C) :
+  ∃ η₀, 0 < η₀ ∧ η₀ ≤ 1 / 20 ∧ ∀ (p : Joint.Params), p.C₀ = C → 0 ≤ p.η → p.η ≤ η₀ → Joint.Mixing p
+'Niceness.Audit.Joint.mixing_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.permutation_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.Perm.dense_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.Perm.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.Perm.large_sieve_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.Low.eventual_exterior {p : Joint.Params} (h₀ : 0 < p.η) (h₁ : p.η ≤ 1 / 20) :
+  ∃ B,
+    ∀ b ∈ powTwoFamily,
+      B ≤ b →
+        ∀ (t : Joint.Target b),
+          5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+            Joint.expectedInjections b (Joint.exteriorSize p b)
+'Niceness.Audit.Low.eventual_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.coefficient_from_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.discrepancy_of_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.Joint.all_but_coefficient (C : ℝ) (hC : 1 ≤ C) :
+  ∃ η₀, 0 < η₀ ∧ η₀ ≤ 1 / 20 ∧ ∀ (p : Joint.Params), p.C₀ = C → 0 < p.η → p.η ≤ η₀ → Joint.FixedError p → conj1
+'Niceness.Audit.Joint.all_but_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.Joint.of_coefficient (h : Joint.Achievable Joint.FixedError) : conj1
+'Niceness.Audit.Joint.of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Circle.ManyEstimates : Joint.Params → Prop :=
+fun p =>
+  ∀ (lam rate : ℝ),
+    0 < lam →
+      0 < rate →
+        ∃ t d,
+          0 < d ∧
+            ∃ N,
+              ∀ b ∈ powTwoFamily,
+                N ≤ b → ∀ [inst : NeZero b], Contour.ManySmall (Circle.functional p b) (Circle.Uniform t d) lam rate
+def Niceness.Audit.Circle.FarEstimate : Joint.Params → Prop :=
+fun p =>
+  ∀ (ζ : ℝ),
+    0 < ζ →
+      ∃ ρ c,
+        0 < ρ ∧
+          0 < c ∧
+            ∃ N,
+              ∀ b ∈ powTwoFamily,
+                N ≤ b →
+                  ∀ (u : Fin b → ℂ),
+                    Contour.Bounded u →
+                      Circle.Far u ζ →
+                        ∀ (f : Fin b → Fin b → ℂ),
+                          (∀ (i : Fin b), Contour.Bounded (f i)) →
+                            ∀ (T : Finset (Fin b)),
+                              ↑T.card ≤ ρ * ↑b →
+                                (∀ i ∉ T, f i = u) →
+                                  ‖(Circle.functional p b) (Contour.wordProduct f)‖ ≤ Real.exp (-c * ↑b)
+def Niceness.Audit.Circle.SparseEstimate : Joint.Params → ℝ → Prop :=
+fun p ρ => ∃ N, ∀ b ∈ powTwoFamily, N ≤ b → Contour.SparseComparison (Circle.functional p b) Circle.Phased ρ
+Niceness.Audit.Joint.of_product_estimates
+  (h :
+    Joint.Achievable fun p =>
+      (∃ ρ, 0 < ρ ∧ Circle.SparseEstimate p ρ) ∧ Circle.FarEstimate p ∧ Circle.ManyEstimates p) :
+  conj1
+'Niceness.Audit.Joint.of_product_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Circle.ActualFar : Prop :=
+∀ (ζ : ℝ),
+  0 < ζ →
+    ∃ ρ c,
+      0 < ρ ∧
+        0 < c ∧
+          ∃ N,
+            ∀ b ∈ powTwoFamily,
+              N ≤ b →
+                ∀ (s : ℕ) (u : Fin b → ℂ),
+                  Contour.Bounded u →
+                    Circle.Far u ζ →
+                      ∀ (f : Fin b → Fin b → ℂ),
+                        (∀ (i : Fin b), Contour.Bounded (f i)) →
+                          ∀ (T : Finset (Fin b)),
+                            ↑T.card ≤ ρ * ↑b →
+                              (∀ i ∉ T, f i = u) → ‖Circle.bandSum b s f‖ ≤ Real.exp (-c * ↑b) * ↑(A b).card
+def Niceness.Audit.Circle.ActualMany : Prop :=
+∀ (lam rate : ℝ),
+  0 < lam →
+    0 < rate →
+      ∃ t d,
+        0 < d ∧
+          ∃ N,
+            ∀ b ∈ powTwoFamily,
+              N ≤ b →
+                ∀ [inst : NeZero b] (s : ℕ) (f : Fin b → Fin b → ℂ),
+                  (∀ (i : Fin b), Contour.Bounded (f i)) →
+                    ∀ (S : Finset (Fin b)),
+                      lam * ↑b ≤ ↑S.card →
+                        (∀ i ∈ S, Circle.Uniform t d (f i)) →
+                          ‖Circle.bandSum b s f‖ ≤ Real.exp (-rate * ↑b) * ↑(A b).card
+'Niceness.Audit.Weyl.masked_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.sparse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.discrepancy_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Carry.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Carry.word_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Many.eliminate_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Many.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperSlope.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperSlope.ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.of_original_products (hf : Circle.ActualFar) (hm : Circle.ActualMany) : conj1
+'Niceness.Audit.of_original_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Carry.word_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Core.power_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Core.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Core.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Core.actual_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Core.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperSlope.Blocks.dyadic_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Upper.compare_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Many.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Core.middle : Many.Region :=
+fun b s j => ∃ i, rootLen b ≤ 100 * i ∧ 100 * i ≤ 99 * rootLen b ∧ ↑j = s + (rootLen b + i)
+def Niceness.Audit.Many.Bound : {b : ℕ} → ℝ → ℕ → Many.Family b → Prop :=
+fun {b} B s f => ‖Circle.bandSum b s f‖ ≤ Real.exp (-B * ↑b) * ↑(A b).card
+def Niceness.Audit.Many.Local : Many.Region → (b : ℕ) → ℕ → [NeZero b] → ℝ → ℝ → ℝ → Prop :=
+fun P b r [NeZero b] lam B d =>
+  ∀ (s : ℕ) (f : Many.Family b),
+    (∀ (i : Fin b), Contour.Bounded (f i)) →
+      ∀ (S : Finset (Fin b)), lam * ↑b ≤ ↑S.card → (∀ i ∈ S, P b s i ∧ Circle.Uniform r d (f i)) → Many.Bound B s f
+def Niceness.Audit.Remaining : Prop :=
+∀ (lam B : ℝ),
+  0 < lam →
+    0 < B →
+      ∃ t d,
+        0 < d ∧
+          ∃ N, ∀ b ∈ powTwoFamily, N ≤ b → ∀ [inst : NeZero b], Many.Local (fun b s i => ¬Core.middle b s i) b t lam B d
+Niceness.Audit.of_many (h : Circle.ActualMany) : conj1
+'Niceness.Audit.of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Niceness.Audit.of_remaining (h : Remaining) : conj1
+'Niceness.Audit.of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Upper.cell_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperSlope.Selection.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Bucket.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperLayout.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperLayout.upper_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Many.actual_many_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Many.Localized : {b : ℕ} → ℕ → ℕ → Finset (Fin b) → (ℤ → ℂ) → Prop :=
+fun {b} r s T W =>
+  (∀ (z : ℤ), ‖W z‖ ≤ 1) ∧
+    (∀ (x h : ℤ), Many.Scalar 1 fun z => W (x + h * z)) ∧
+      ∀ i ∉ T,
+        ∃ c,
+          ∀ z ∈ Function.support W,
+            Int.fract (Polynomial.eval (↑z) (Many.argument b s 0 1 i)) ∈
+              Set.Icc c (c + 1 / 2 ^ (Depth.totalDirections r + 3))
+def Niceness.Audit.Many.LocalizedStep : Many.Region → Many.Region → ℕ → Prop :=
+fun P Q r =>
+  ∃ t ν,
+    0 < ν ∧
+      ∀ (lam B C : ℝ),
+        0 < lam →
+          0 < B →
+            1 ≤ C →
+              ∃ κ D,
+                0 < κ ∧
+                  0 < D ∧
+                    ∃ N,
+                      ∀ b ∈ powTwoFamily,
+                        N ≤ b →
+                          ∀ [inst : NeZero b] (s : ℕ),
+                            (Circle.band b s).Nonempty →
+                              ∀ (f : Many.Family b),
+                                (∀ (i : Fin b), Contour.Bounded (f i)) →
+                                  ∀ (S : Finset (Fin b)),
+                                    lam * ↑b ≤ ↑S.card →
+                                      (∀ i ∈ S, Q b s i ∧ ¬P b s i) →
+                                        ∀ (T : Finset (Fin b)),
+                                          ↑T.card ≤ ν * ↑b →
+                                            (∀ i ∉ T, P b s i → Many.Cost r C (f i)) →
+                                              Many.PacketSmall t κ D S f →
+                                                ∀ (W : ℤ → ℂ),
+                                                  Many.Localized r s T W →
+                                                    ‖Many.weighted s f W‖ ≤ Real.exp (-B * ↑b) * ↑(A b).card
+Niceness.Audit.of_two_windows {a : ℝ} (ha : 0 < a) (ha' : a < 1)
+  (paired : ∀ (r : ℕ), Many.LocalizedStep (Many.upper UpperLayout.radius) (Many.middle a) r)
+  (strips : ∀ (x : ℝ), 0 < x → x < 1 → ∀ (r : ℕ), Many.LocalizedStep (Many.middle x) (Many.middle (stripNext x)) r) :
+  conj1
+'Niceness.Audit.of_two_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.PairedLayout.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+Niceness.conjecture_one : Niceness.conj1
+'Niceness.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem last_two_labels : Niceness.conj1 :=
+Niceness.conjecture_one
+'last_two_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem last_two_labels_expanded : ∃ B,
+  ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0 :=
+last_two_labels
+'last_two_labels_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]

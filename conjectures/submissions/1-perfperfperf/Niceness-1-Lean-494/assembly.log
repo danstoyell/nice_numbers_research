@@ -1,0 +1,12 @@
+'Niceness.Audit.Strip.simplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Plan.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.StripLayout.Pick.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+Niceness.conjecture_one : Niceness.conj1
+'Niceness.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
