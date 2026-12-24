@@ -7,21 +7,31 @@ with a proven bound would settle it checkably.
 
 **Why break the problem up.** It has resisted direct attack for structural
 reasons ([PROGRESS.md](../PROGRESS.md)):
-- Uniqueness is almost certainly false, so it cannot be proved.
+- Uniqueness was almost certainly false, so it could not be proved. Item 1's
+  proof now shows it is false.
 - An existence proof needs control of digits at exponentially small
-  probabilities. Item 3, now proved, gives the first such control, middle
-  third included, but only for a test on each middle digit separately, not for
-  the middle digits being distinct from each other.
+  probabilities. Item 3 gave the first such control, middle third included,
+  but only for a test on each middle digit separately, not for the middle
+  digits being distinct from each other. Item 1's proof, built on it,
+  controls distinctness too.
 - A search would need about 10⁴¹ checks near base 120, where a second nice
   number most likely sits. The middle third of the cube's digits depends on
   every digit of the root.
 
 Each problem below isolates one piece of that picture.
 
-**Settled so far.** Eight of the twelve (see each one's status):
+**69 is not the only nice number.** The proof of item 1 (perfperfperf,
+23 December 2026, checked in Lean) shows that every large enough base 2^k
+with k ≥ 3 and 4 ∤ k has nice numbers. The threshold is not explicit, and no
+second nice number has been found.
+
+**Settled so far.** Ten of the twelve (see each one's status):
+- 1, proved by perfperfperf and checked in Lean;
 - 3, 7 and 11, proved by zeolite and checked in Lean;
 - 5, 6 (both forms) and 10, proved by wasabipesto and checked in Lean;
-- 8 and 9, settled by wasabipesto's exhaustive counts.
+- 8 and 9, settled by wasabipesto's exhaustive counts;
+- 2, disproved as posed by perfperfperf; the count of nice numbers it uses is
+  checked in Lean as part of the proof of 1.
 
 The rest are open. wasabipesto's work is in
 [wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures); its written
@@ -77,7 +87,39 @@ Q₀(b) ≥ Q₁(b) / (m(m−1)).
   and Q_{j−1} ≥ R_j·Q_j/10 holds at every level 2 ≤ j ≤ m/2, existence
   follows in every large base of ℬ.
 
-**Status.**
+**Status: proved** by perfperfperf (Manifold), 23 December 2026, checked in
+Lean ([submissions/1-perfperfperf](submissions/1-perfperfperf/)).
+- **Method.** The proof compares Q₀ and Q₁ each with the count random digits
+  predict, M = |A_b|·(b−1)·b!/bᵇ. For every large b ∈ ℬ it shows that the
+  number of nice roots is at least 11M/25, and that each of the m(m−1) kinds
+  of one-swap near miss is at most 41M/100. Comparing the two gives the
+  statement. The estimates follow the route of perfperfperf's written
+  disproof of 2: a contour integral turns "all digits distinct" into a
+  coefficient of a product of digit functions, a projection onto rational
+  phases handles the main term, and product estimates for the digits of
+  squares and cubes bound the rest. It is built on zeolite's Lean proof of 3:
+  39 of its 494 modules are generated from zeolite's sources.
+- **Checked.** `Niceness.conjecture_one : Niceness.conj1`, with no extra
+  hypotheses, against the statement files, which the package copies byte for
+  byte. Built independently on 23 December 2026 with Lean 4.36.0 and Mathlib
+  v4.36.0: no errors and no `sorry`, `#print axioms` lists only `propext`,
+  `Classical.choice` and `Quot.sound`, and Lean's `leanchecker` accepted all
+  494 modules ([logs](submissions/1-perfperfperf/build-2026-12-23/)).
+  Mathlib's compiled files came from its official cache and were not
+  re-checked.
+- **What it gives.** 69 is not the only nice number: the count inside the
+  proof says every large enough base of ℬ has nice numbers, at least 11/25 as
+  many as random digits predict, so there are infinitely many. The step from
+  the count (`Joint.finite_bounds`, `Joint.observed_ordinary`) to existence
+  takes a few lines; no compiled theorem states it on its own yet, and a Lean
+  file for it is being drafted. It also settles 2 as posed, and it skips the
+  descent above: the count gives nice roots directly.
+- **What it does not give.** The threshold is not explicit, so it says
+  nothing about any base a search can reach, and no second nice number is
+  exhibited. It gives no algorithm, so the search problems (2 better posed,
+  and 4) are still open.
+
+Before the proof:
 - The statement holds trivially at b = 32, where Q₀ = Q₁ = 0.
 - Base 32 also shows the "large b" qualifier is essential. Its six
   pair-balanced roots sit at levels 3, 3, 4, 4, 4 and 6, with levels 1 and 2
@@ -111,10 +153,42 @@ that lists every nice number of base b in b^{(1/2−ε)L+o(L)} bit operations.
   the public search's late-2026 throughput. The random-digit model gives
   bases 62–125 a 98% chance of holding a nice number.
 
-**Status.**
-- Open. The cube's middle third behaves like a pseudorandom function of the
-  root's two halves.
-- A heuristic running-time analysis does not count.
+**Status: disproved as posed** by perfperfperf (Manifold), 23 December 2026,
+in a written proof sent through the submission form, so not published here.
+- **Method.** Listing the nice numbers of a base takes at least one step per
+  number (in the cost model, outputs go in separate cells and each step writes
+  at most one cell at cost at least 1). The written proof shows that in the
+  bases b = 2^(4t+1), among roots divisible by b − 1 in a band of the length
+  condition, a share (1 + o(1))·(b − 1)·b!/bᵇ are nice: at least
+  b^((1−o(1))L) nice numbers, far more than b^((1/2−ε)L+o(L)). The count
+  adapts the methods of zeolite's proof of 3.
+- **Checked.** Both halves are in Lean, in perfperfperf's package for 1
+  ([submissions/1-perfperfperf](submissions/1-perfperfperf/)), built
+  independently here. The output step is `not_conj2_of_growth`: `conj2` fails
+  if bases as large as you like have at least b^(3L/4) nice numbers. The
+  count is part of the proof of 1: at least 11/25 of the random-digit
+  prediction in every large base of ℬ, far more than b^(3L/4). Joining the two
+  takes a few lines, checked by reading but not yet compiled.
+- **Not checked.** The written proof's sharper count, (1 + o(1)) times the
+  prediction. It was read here in full (about 98,000 characters, developed
+  with ChatGPT) without finding an error, but its analytic core, about half
+  of it, is too compressed to certify by reading. The disproof does not need
+  it.
+- **What it shows.** The statement asked for something impossible in large
+  bases for a reason unrelated to search: too many nice numbers to write
+  down. The count's consequence is far larger than this item: every large
+  enough base of ℬ has a nice number, so 69 is not the only one (see 1).
+- **Better posed, still open.** There are ε > 0 and an algorithm, with a
+  proven running time, that takes a base b and either outputs a nice number
+  of base b or correctly reports that base b has none, in b^{(1/2−ε)L+o(L)}
+  bit operations. The payoff above is the payoff of this version. In bases
+  past about 22,000 the random-digit model makes nice numbers common enough
+  that checking candidates in order should find one within the bound, so
+  there the difficulty is proving that one turns up early; the search
+  problem that matters is in moderate bases.
+- Before the disproof: the cube's middle third behaves like a pseudorandom
+  function of the root's two halves, and a heuristic running-time analysis
+  does not count.
 
 ### 3. The middle of the cube uses the leftover alphabet
 
