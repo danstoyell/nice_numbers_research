@@ -168,7 +168,9 @@ in a written proof sent through the submission form, so not published here.
   if bases as large as you like have at least b^(3L/4) nice numbers. The
   count is part of the proof of 1: at least 11/25 of the random-digit
   prediction in every large base of ℬ, far more than b^(3L/4). Joining the two
-  takes a few lines, checked by reading but not yet compiled.
+  is compiled in [submissions/1-perfperfperf/corollaries](submissions/1-perfperfperf/corollaries/)
+  as `not_conj2 : ¬ Niceness.conj2`, with the exponent 2/3 in place of 3/4.
+  It passes a fresh kernel replay that includes Mathlib.
 - **Not checked.** The written proof's sharper count, (1 + o(1)) times the
   prediction. It was read here in full (about 98,000 characters, developed
   with ChatGPT) without finding an error, but its analytic core, about half

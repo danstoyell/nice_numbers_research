@@ -1,0 +1,5 @@
+# leanchecker --fresh Corollaries
+started:  Thu Dec 24 01:18:27 UTC 2026
+finished: Thu Dec 24 01:53:20 UTC 2026
+exit status: 0 (leanchecker prints nothing on success without --verbose)
+environment: Lean 4.36.0, Mathlib fc4f59e5 from the official cache, 4 cores (single-threaded run), peak RSS about 7.7 GB

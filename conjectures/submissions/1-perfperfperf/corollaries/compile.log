@@ -1,0 +1,9 @@
+'Niceness.Audit.Corollaries.not_conj2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.nice_numbers_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.exists_other_nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Nice : ℕ → ℕ → Prop :=
+fun b n => Niceness.Pandigital b (Niceness.word b 2 3 n)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.Pandigital : ℕ → List ℕ → Prop :=
+fun b w => w.Perm (List.range b)

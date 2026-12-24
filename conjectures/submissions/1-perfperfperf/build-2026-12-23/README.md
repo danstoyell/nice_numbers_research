@@ -35,7 +35,9 @@ part of this package. zeolite's own Conjecture 3 project was also rebuilt; see
 ## What this does not cover
 
 - `leanchecker` checks each module against its imports and trusts the cached Mathlib
-  files. A full re-check of Mathlib as well (`leanchecker --fresh`) was not run.
+  files. A later fresh replay of everything from Lean core up, through Mathlib and the
+  modules that `conjecture_one` needs, was accepted on 24 December 2026; see
+  [`../corollaries/`](../corollaries/).
 - Lean confirms the formal statement `conj1` is proved. Whether `conj1` says what
   Conjecture 1 is meant to say depends on this repository's own statement files.
 - No theorem in the package states that nice numbers exist. The package's README

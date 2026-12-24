@@ -56,7 +56,10 @@ term M = |A_b|·(b−1)·b!/b^b. `Joint.finite_bounds` in `FiniteBound.lean` giv
 in base b. So it also shows that **every sufficiently large base 2^k with k ≥ 3 and 4 ∤ k
 has a nice number**. That makes 69 not the only nice number, and there are infinitely many.
 The threshold is not explicit, and no second nice number is exhibited. The last step, from
-these bounds to existence, takes a few lines and is not yet a compiled theorem of its own.
+these bounds to existence, is compiled in [`corollaries/`](corollaries/) for arbitrarily large
+bases: `∀ B, ∃ b ≥ B, ∃ n ≥ B` such that the base-b digits of n² and n³ use each digit once.
+That file also proves `¬ conj2`. The form "every large enough base of the family" also needs
+|A_b| > 0 in each such base, which is not yet compiled.
 
 ## Status
 
