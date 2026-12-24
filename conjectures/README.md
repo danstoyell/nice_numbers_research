@@ -30,8 +30,7 @@ second nice number has been found.
 - 3, 7 and 11, proved by zeolite and checked in Lean;
 - 5, 6 (both forms) and 10, proved by wasabipesto and checked in Lean;
 - 8 and 9, settled by wasabipesto's exhaustive counts;
-- 2, disproved as posed by perfperfperf; the count of nice numbers it uses is
-  checked in Lean as part of the proof of 1.
+- 2, disproved as posed by perfperfperf and checked in Lean.
 
 The rest are open. wasabipesto's work is in
 [wasabipesto-bot/niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures); its written
@@ -104,15 +103,17 @@ Lean ([submissions/1-perfperfperf](submissions/1-perfperfperf/)).
   byte. Built independently on 23 December 2026 with Lean 4.36.0 and Mathlib
   v4.36.0: no errors and no `sorry`, `#print axioms` lists only `propext`,
   `Classical.choice` and `Quot.sound`, and Lean's `leanchecker` accepted all
-  494 modules ([logs](submissions/1-perfperfperf/build-2026-12-23/)).
-  Mathlib's compiled files came from its official cache and were not
-  re-checked.
+  494 modules ([logs](submissions/1-perfperfperf/build-2026-12-23/)). On
+  24 December a fresh kernel replay accepted everything the proof uses, from
+  Lean's core through all of Mathlib
+  ([corollaries](submissions/1-perfperfperf/corollaries/)).
 - **What it gives.** 69 is not the only nice number: the count inside the
   proof says every large enough base of ℬ has nice numbers, at least 11/25 as
-  many as random digits predict, so there are infinitely many. The step from
-  the count (`Joint.finite_bounds`, `Joint.observed_ordinary`) to existence
-  takes a few lines; no compiled theorem states it on its own yet, and a Lean
-  file for it is being drafted. It also settles 2 as posed, and it skips the
+  many as random digits predict, so there are infinitely many. That is now a
+  compiled theorem of its own, `every_large_base`, derived from the package on
+  24 December ([corollaries](submissions/1-perfperfperf/corollaries/)): every
+  large enough base 2^k with k ≥ 3 and 4 ∤ k has an n whose square and cube
+  use each digit once. It also settles 2 as posed, and it skips the
   descent above: the count gives nice roots directly.
 - **What it does not give.** The threshold is not explicit, so it says
   nothing about any base a search can reach, and no second nice number is
@@ -154,7 +155,8 @@ that lists every nice number of base b in b^{(1/2−ε)L+o(L)} bit operations.
   bases 62–125 a 98% chance of holding a nice number.
 
 **Status: disproved as posed** by perfperfperf (Manifold), 23 December 2026,
-in a written proof sent through the submission form, so not published here.
+checked in Lean. The written proof was sent through the submission form, so
+it is not published here.
 - **Method.** Listing the nice numbers of a base takes at least one step per
   number (in the cost model, outputs go in separate cells and each step writes
   at most one cell at cost at least 1). The written proof shows that in the
