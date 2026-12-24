@@ -3,11 +3,16 @@
 All twelve conjectures of [../README.md](../README.md) stated in Lean 4 with
 Mathlib. Each is a `Prop`-valued definition `Niceness.conjN`, so settling
 conjecture N means proving `conjN` or `¬ conjN`. There is no `sorry` anywhere.
-Five have since been proved elsewhere and checked against these unmodified
+Seven have since been proved elsewhere and checked against these unmodified
 files (see the table):
 - `conj7` and `conj11`, by zeolite on 2 December 2026;
 - `conj10`, by wasabipesto, checked here on 11 December 2026;
-- `conj5` and `conj6`, by wasabipesto, checked here on 12 December 2026.
+- `conj5` and `conj6`, by wasabipesto, checked here on 12 December 2026, and
+  `conj6constructive`, by wasabipesto, on 16 December 2026;
+- `conj3`, by zeolite on 22 December 2026, rebuilt here on 23 December;
+- `conj1`, by perfperfperf on 23 December 2026, built here the same day.
+
+`conj2` is disproved as posed; see the note below.
 
 wasabipesto also has a second proof of `conj7`. `conj8` and `conj9` are
 settled by wasabipesto's exhaustive counts, which are not Lean proofs.
@@ -37,12 +42,12 @@ Pinned to Lean v4.36.0 and Mathlib v4.36.0. This is separate from
 
 | # | Conjecture | Lean | Notes |
 |---:|---|---|---|
-| 1 | Recover the last two labels | `conj1` | Written as Q₁ ≤ m(m−1)·Q₀, avoiding division |
-| 2 | Beat meet-in-the-middle | `conj2` | Uses the cost model |
-| 3 | Middle uses the leftover alphabet | `conj3` | `MiddleUsesLeftover` |
+| 1 | Recover the last two labels | `conj1` | Written as Q₁ ≤ m(m−1)·Q₀, avoiding division. **Proved**: `Niceness.conjecture_one` in [submissions/1-perfperfperf](../submissions/1-perfperfperf/), built here ([logs](../submissions/1-perfperfperf/build-2026-12-23/)) |
+| 2 | Beat meet-in-the-middle | `conj2` | Uses the cost model. **Disproved as posed**; see the note below |
+| 3 | Middle uses the leftover alphabet | `conj3` | `MiddleUsesLeftover`. **Proved**: `Niceness.C3.Cost.Mid.conjectureThree` in [zeolite311/Nice3-proof](https://github.com/zeolite311/Nice3-proof), rebuilt here ([logs](../submissions/3-zeolite/build-2026-12-23/)) |
 | 4 | Subquadratic join | `conj4` | Uses the cost model; `JoinPasses`, `JoinInput` |
 | 5 | k-nice numbers in a fixed base | `conj5` | `KNice`, `KFeasible`. **Proved**: `Conj5.conj5_holds` in [F5/conj5](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/F5/conj5), with b₀ = 4096 |
-| 6 | Atypically diverse roots | `conj6`, `conj6constructive` | **`conj6` proved**: `Conj6.conj6_holds` in [LEAN610/conj6](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN610/conj6), with θ = 0.633 and b ≥ 2^100. `conj6constructive` open |
+| 6 | Atypically diverse roots | `conj6`, `conj6constructive` | **`conj6` proved**: `Conj6.conj6_holds` in [LEAN610/conj6](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN610/conj6), with θ = 0.633 and b ≥ 2^100. **`conj6constructive` proved**: `Conj6Full.conj6constructive` in [F6FULL/conj6full](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/F6FULL/conj6full) |
 | 7 | Pandigital Fourier structure | `conj7` | `splits`, `splitFourier`, `phasesOutside`. **Proved**: [zeolite311/Nice7-proof](https://github.com/zeolite311/Nice7-proof); also [LEAN7/pkg](https://github.com/wasabipesto-bot/niceness-conjectures/tree/main/LEAN7/pkg) |
 | 8 | Last two labels for (n, n²) | `conj8` | The same `Q` with exponents (1, 2). True by exhaustive count, not a Lean proof: [C8](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/C8/README.md) |
 | 9 | Pandigital cube counts | `conj9` | E₃ as an exact rational. True by exhaustive count, not a Lean proof: [CUBE](https://github.com/wasabipesto-bot/niceness-conjectures/blob/main/CUBE/README.md) |
@@ -110,6 +115,28 @@ review found.
    2,338.1, the sum of the rounded terms. The exact value is 2,338.16. The
    Lean statement uses the exact rationals, so the window [0.9, 1.1] is
    unaffected.
+
+**Disproved as posed.**
+- **Conjecture 2 (23 December 2026).** `conj2` requires the program to output
+  every nice number, `RAM.outputList t = niceList b`. perfperfperf (Manifold)
+  disproved it in writing: in the bases 2^(4t+1) there are at least
+  b^((1−o(1))L) nice numbers, and each listed number costs at least one step.
+  Both halves are now in Lean, in perfperfperf's package for `conj1`:
+  `not_conj2_of_growth` is the output step, and the proof of `conj1` contains
+  a count of at least 11/25 of the random-digit prediction in every large base
+  of ℬ. No compiled theorem joins them yet. `conj2` is left as posed. The better-posed
+  version asks for one nice number or a correct report of none. It is not in
+  the statement files and has not been compiled; in Lean it would read
+
+  ```lean
+  def conj2find : Prop :=
+    ∃ ε : ℝ, 0 < ε ∧ ∃ p : RAM.Program, ∃ g : ℕ → ℝ,
+      g =o[atTop] (fun b => (rootLen b : ℝ)) ∧
+      ∀ b : ℕ, 2 ≤ b →
+        RAM.RunsWithin p [b] ((b : ℝ) ^ ((1 / 2 - ε) * rootLen b + g b))
+          (fun t => (RAM.outputList t = [] ∧ niceList b = []) ∨
+            ∃ n ∈ niceList b, RAM.outputList t = [n])
+  ```
 
 **Interpretations the README leaves open.**
 

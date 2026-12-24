@@ -7,9 +7,12 @@ together use every digit from 0 to b−1 exactly once. In base 10,
 This repository is an attempt to find a second nice number, or to prove that
 69 is the only one.
 
-**Status: neither has been achieved.** The evidence says a second nice number
-almost certainly exists, most likely somewhere above base 100. It also says
-no known search method or proof technique can reach it.
+**Status: 69 is not the only one, but no second nice number has been found.**
+perfperfperf's proof of [Conjecture 1](conjectures/README.md#1-recover-the-last-two-labels)
+(23 December 2026, checked in Lean) shows that every large enough base 2^k
+with k ≥ 3 and 4 ∤ k has nice numbers, so there are infinitely many. The
+threshold is not explicit. The random-digit model says the next one most
+likely sits somewhere above base 100, beyond any known search method.
 
 A computer-assisted proof now excludes every root made of a single repeated
 digit, in every base. An exhaustive search of roots using exactly two

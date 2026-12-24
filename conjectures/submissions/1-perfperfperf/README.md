@@ -3,8 +3,8 @@
 A copy of a Lean 4 proof package submitted on 23 December 2026 by the Manifold user
 @perfperfperf, claiming [Conjecture 1](../../README.md#1-recover-the-last-two-labels)
 ("Recover the last two labels"). It is kept here unchanged so it can be cited and
-checked; it is **not yet accepted** as a proof, though it has now been built and
-kernel-checked here (see [Status](#status)).
+checked. It has been built and kernel-checked here, and it is **accepted** as the proof of
+Conjecture 1 (see [Status](#status)).
 
 - **Original:** `https://last-two-labels-9ee919.brownnorth8.chatgpt.site/Niceness-1-Lean-494.zip`,
   retrieved 23 December 2026.
@@ -48,18 +48,18 @@ Checked by reading, before the build:
   `Quot.sound`, and that all 494 modules pass a kernel replay. These are their logs, not a
   build made here.
 
-## What it would prove
+## What it proves
 
 The proof does not compare Q₀ and Q₁ directly. It compares each with the random-digit main
 term M = |A_b|·(b−1)·b!/b^b. `Joint.finite_bounds` in `FiniteBound.lean` gives
 11·M ≤ 25·Q₀, and `Joint.observed_ordinary` identifies Q₀ with the number of nice numbers
-in base b. So if the package compiles, it also shows that **every sufficiently large base
-2^k with k ≥ 3 and 4 ∤ k has a nice number**. That makes 69 not the only nice number, and
-there would be infinitely many. The threshold is not explicit, and no second nice number is
-exhibited.
+in base b. So it also shows that **every sufficiently large base 2^k with k ≥ 3 and 4 ∤ k
+has a nice number**. That makes 69 not the only nice number, and there are infinitely many.
+The threshold is not explicit, and no second nice number is exhibited. The last step, from
+these bounds to existence, takes a few lines and is not yet a compiled theorem of its own.
 
 ## Status
 
 Built and kernel-checked independently on 23 December 2026; see
-[`build-2026-12-23/`](build-2026-12-23/). Not yet marked as accepted in
-[conjectures/README.md](../../README.md).
+[`build-2026-12-23/`](build-2026-12-23/). Accepted the same day: Conjecture 1 is marked
+proved by perfperfperf in [conjectures/README.md](../../README.md#1-recover-the-last-two-labels).

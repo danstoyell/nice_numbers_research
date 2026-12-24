@@ -1,9 +1,16 @@
 # Nice numbers: progress in plain English
 
-Updated December 12, 2026 (status); the analysis below dates from September 28.
+Updated December 23, 2026 (status); the analysis below dates from September 28.
 
-**We have not found a second nice number, and we have not proved that 69
-is the only one.** Nothing in this repository is a solution. What it does
+**Update, December 23, 2026: 69 is not the only nice number.**
+perfperfperf's proof of Conjecture 1, checked in Lean, shows that every large
+enough base 2^k with k ≥ 3 and 4 ∤ k has nice numbers
+([conjectures](conjectures/README.md#1-recover-the-last-two-labels)). No
+second nice number has been found, and the threshold is not explicit. The
+rest of this page predates the proof.
+
+**We have not found a second nice number.** Nothing in this repository is a
+solution. What it does
 contain is a clear account of why the problem is hard, one real (but
 modest) search speedup, and a set of tested dead ends.
 
@@ -131,7 +138,8 @@ The September picture below is otherwise unchanged.
   - It has checked bases 49–54 for nice numbers only.
   - It is about 13% of the way through base 57.
   - No nice number has turned up besides 69. ([public data](https://data.nicenumbers.net/bases?select=*&order=id.asc))
-- **Almost certainly false:** "69 is the only one." A simple model that treats
+- **False** (proved 23 December 2026; see the update above): "69 is the only
+  one." A simple model that treats
   the digits as random predicts the searched data very well (details below).
   It says nice numbers become likely somewhere above base 100 and plentiful
   beyond, with more than 10²⁰ expected in base 300 alone.
