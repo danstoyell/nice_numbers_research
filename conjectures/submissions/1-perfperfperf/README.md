@@ -58,8 +58,8 @@ has a nice number**. That makes 69 not the only nice number, and there are infin
 The threshold is not explicit, and no second nice number is exhibited. The last step, from
 these bounds to existence, is compiled in [`corollaries/`](corollaries/) for arbitrarily large
 bases: `∀ B, ∃ b ≥ B, ∃ n ≥ B` such that the base-b digits of n² and n³ use each digit once.
-That file also proves `¬ conj2`. The form "every large enough base of the family" also needs
-|A_b| > 0 in each such base, which is not yet compiled.
+That file also proves `¬ conj2`, and, with `SievePos.lean`, which shows |A_b| > 0, the form
+"every large enough base of the family has a nice number" (`every_large_base`).
 
 ## Status
 

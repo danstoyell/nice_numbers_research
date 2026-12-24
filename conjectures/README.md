@@ -170,7 +170,8 @@ in a written proof sent through the submission form, so not published here.
   prediction in every large base of ℬ, far more than b^(3L/4). Joining the two
   is compiled in [submissions/1-perfperfperf/corollaries](submissions/1-perfperfperf/corollaries/)
   as `not_conj2 : ¬ Niceness.conj2`, with the exponent 2/3 in place of 3/4.
-  It passes a fresh kernel replay that includes Mathlib.
+  The same file proves `every_large_base`: every large enough base 2^k of ℬ
+  has a nice number. Both pass a fresh kernel replay that includes Mathlib.
 - **Not checked.** The written proof's sharper count, (1 + o(1)) times the
   prediction. It was read here in full (about 98,000 characters, developed
   with ChatGPT) without finding an error, but its analytic core, about half

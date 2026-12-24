@@ -1,5 +1,6 @@
 import Joined
 import Consequences
+import SievePos
 
 /-!
 # Conjecture 2 is false, and nice numbers exist
@@ -128,11 +129,37 @@ theorem exists_other_nice : ∃ b n, Nice b n ∧ b ≠ 10 := by
   obtain ⟨b,hb,n,-,hn⟩ := nice_numbers_unbounded 11
   exact ⟨b,n,hn,by omega⟩
 
+/-- Every large enough base of the family has a nice number. `many_nice` gives
+`11·M ≤ 25·#nice`, and `SievePos.A_pos` gives `M > 0` from `|A_b| > 0`. -/
+theorem every_large_base :
+    ∃ B : ℕ, ∀ b ∈ powTwoFamily, B ≤ b → ∃ n, Nice b n := by
+  obtain ⟨D,hD⟩ := many_nice
+  refine ⟨max D (2^7), fun b hf hb => ?_⟩
+  have h7 : 2^7 ≤ b := (le_max_right _ _).trans hb
+  have hA := SievePos.A_pos hf h7
+  have h2 : 2 ≤ b := by omega
+  have hM : 0 < mainTerm b := by
+    unfold mainTerm
+    have hb1 : (0:ℝ) < (b:ℝ) - 1 := by
+      have : (1:ℝ) < b := by exact_mod_cast (show 1 < b by omega)
+      linarith
+    have ha : (0:ℝ) < (A b).card := by exact_mod_cast hA
+    have hfac : (0:ℝ) < b.factorial := by exact_mod_cast Nat.factorial_pos b
+    have hp : (0:ℝ) < (b:ℝ)^b := by positivity
+    exact mul_pos ha (div_pos (mul_pos hb1 hfac) hp)
+  have hl := hD b hf ((le_max_left _ _).trans hb)
+  have hpos : 0 < (niceList b).length := by
+    have : (0:ℝ) < (niceList b).length := by linarith
+    exact_mod_cast this
+  obtain ⟨n, hn⟩ := List.exists_mem_of_length_pos hpos
+  exact ⟨n, (mem_niceList h2).mp hn⟩
+
 end Niceness.Audit.Corollaries
 
 #print axioms Niceness.Audit.Corollaries.not_conj2
 #print axioms Niceness.Audit.Corollaries.nice_numbers_unbounded
 #print axioms Niceness.Audit.Corollaries.exists_other_nice
+#print axioms Niceness.Audit.Corollaries.every_large_base
 
 /-! ### The statements, spelled out with the repository's definitions -/
 
@@ -147,3 +174,10 @@ example : ∀ B : ℕ, ∃ b ≥ B, ∃ n ≥ B,
 #print Niceness.Nice
 #print Niceness.word
 #print Niceness.Pandigital
+
+/-- Every large enough base `2^k` with `k ≥ 3` and `4 ∤ k` has a root `n` whose
+square and cube, in that base, use every digit exactly once. -/
+example : ∃ B : ℕ, ∀ k : ℕ, 3 ≤ k → ¬ 4 ∣ k → B ≤ 2 ^ k → ∃ n : ℕ,
+    (Nat.digits (2 ^ k) (n ^ 2) ++ Nat.digits (2 ^ k) (n ^ 3)).Perm (List.range (2 ^ k)) := by
+  obtain ⟨B, hB⟩ := Niceness.Audit.Corollaries.every_large_base
+  exact ⟨B, fun k h3 h4 hb => hB (2 ^ k) ⟨k, h3, h4, rfl⟩ hb⟩

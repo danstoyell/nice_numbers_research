@@ -1,6 +1,6 @@
-# Corollaries of the Conjecture 1 package: ¬conj2, and nice numbers exist
+# Corollaries of the Conjecture 1 package: ¬conj2, and nice numbers exist in every large base of the family
 
-[`Corollaries.lean`](Corollaries.lean) was written here on 24 December 2026. It sits on
+[`Corollaries.lean`](Corollaries.lean) and [`SievePos.lean`](SievePos.lean) were written here on 24 December 2026. It sits on
 top of @perfperfperf's package in [`../Niceness-1-Lean-494/`](../Niceness-1-Lean-494/)
 and proves:
 
@@ -13,7 +13,8 @@ example : ∀ B : ℕ, ∃ b ≥ B, ∃ n ≥ B,
 ```
 
 The second statement uses only Mathlib's `Nat.digits` and `List.Perm`, not this
-repository's definitions. It also gives `exists_other_nice : ∃ b n, Nice b n ∧ b ≠ 10`.
+repository's definitions. It also gives `exists_other_nice : ∃ b n, Nice b n ∧ b ≠ 10`,
+and `every_large_base` (below).
 
 ## How
 
@@ -39,25 +40,39 @@ turns them into `conj1` with `Joint.fixed_accuracy`. The file:
 No explicit second nice number is produced. The bases are large powers of 2, with no
 explicit threshold.
 
-The existence result is for arbitrarily large bases: the bases b = 2^(4t+2) from
-`big_square_base`, where |A_b| ≥ b^(L−2). `many_nice` holds in every large base of the
-family. Turning it into "every large enough base of the family has a nice number" also
-needs M > 0, that is |A_b| > 0, in each of those bases, which is not proved here.
+**Every large enough base of the family.** [`SievePos.lean`](SievePos.lean) proves
+`A_pos : b ∈ powTwoFamily → 2^7 ≤ b → 0 < (A b).card`. Its witness, for b = 5m + r, is
+the least multiple of b − 1 that is at least c·b^m. Being a multiple of b − 1 passes
+the digit-sum test because b is even. The leading part c is a power of two chosen so
+that the lengths of n² and n³ add up to b:
+- b ≡ 2 (mod 5): c = 1;
+- b ≡ 3 (mod 5): c = 2^⌈k/3⌉;
+- b ≡ 4 (mod 5): c = 2^(k/2).
+
+With M > 0, `many_nice` gives `every_large_base`:
+
+```lean
+example : ∃ B : ℕ, ∀ k : ℕ, 3 ≤ k → ¬ 4 ∣ k → B ≤ 2 ^ k → ∃ n : ℕ,
+    (Nat.digits (2 ^ k) (n ^ 2) ++ Nat.digits (2 ^ k) (n ^ 3)).Perm (List.range (2 ^ k))
+```
+
+The threshold B is not explicit. It comes from the package's estimates.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| `lake env lean Corollaries.lean` inside the built package (see [`../build-2026-12-23/`](../build-2026-12-23/)) | Compiles ([`compile.log`](compile.log)). `#print axioms` for `not_conj2`, `nice_numbers_unbounded` and `exists_other_nice`: only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`. |
-| `leanchecker Corollaries` | Accepted |
-| `leanchecker --fresh Corollaries`, which replays every declaration from Lean core and Mathlib up, from scratch | **Accepted** in 35 minutes, single-threaded ([`fresh-check.log`](fresh-check.log)). This covers Lean core, all of Mathlib, and every package module that `Corollaries` imports, `conjecture_one` included. |
+| `lake env lean Corollaries.lean` inside the built package (see [`../build-2026-12-23/`](../build-2026-12-23/)) | Compiles ([`compile.log`](compile.log)). `#print axioms` for `SievePos.A_pos`, `not_conj2`, `nice_numbers_unbounded`, `exists_other_nice` and `every_large_base`: only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`. |
+| `leanchecker SievePos`, `leanchecker Corollaries` | Accepted |
+| `leanchecker --fresh Corollaries`, which replays every declaration from Lean core and Mathlib up, from scratch | **Accepted** in 35 minutes, single-threaded ([`fresh-check.log`](fresh-check.log)). This covers Lean core, all of Mathlib, and every package module that `Corollaries` imports, `SievePos` and `conjecture_one` included. |
 
 To reproduce: build the package as in [`../build-2026-12-23/`](../build-2026-12-23/),
-copy `Corollaries.lean` into the package directory, then run:
+copy `SievePos.lean` and `Corollaries.lean` into the package directory, then run:
 
 ```sh
 mkdir -p out
-lake env lean -o out/Corollaries.olean Corollaries.lean
+lake env lean -o out/SievePos.olean SievePos.lean
+lake env bash -c 'LEAN_PATH="$PWD/out:$LEAN_PATH" lean -o out/Corollaries.olean Corollaries.lean'
 lake env bash -c 'LEAN_PATH="$PWD/out:$LEAN_PATH" leanchecker --fresh Corollaries'
 ```
 
